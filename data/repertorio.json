@@ -6,7 +6,7 @@
       "titulo": "Celebramos",
       "audio": "assets/audio/01-celebramos-todos.mp3",
       "texto": "assets/lyrics/01-celebramos.txt",
-      "capa": null,
+      "capa": "assets/images/covers/01-celebramos.webp",
       "naipes": {},
       "duracao": 352
     },
@@ -15,7 +15,7 @@
       "titulo": "Povo Apostólico",
       "audio": "assets/audio/02-povo-apostolico-todos.mp3",
       "texto": "assets/lyrics/02-povo-apostolico.txt",
-      "capa": null,
+      "capa": "assets/images/covers/02-povo-apostolico.webp",
       "naipes": {},
       "duracao": 256
     },
@@ -24,7 +24,7 @@
       "titulo": "Conheço o Nome",
       "audio": "assets/audio/03-conheco-o-nome-todos.mp3",
       "texto": "assets/lyrics/03-conheco-o-nome.txt",
-      "capa": null,
+      "capa": "assets/images/covers/03-conheco-o-nome.webp",
       "naipes": {},
       "duracao": 353
     },
@@ -33,7 +33,7 @@
       "titulo": "Com Teu Fogo",
       "audio": "assets/audio/04-com-teu-fogo-todos.mp3",
       "texto": "assets/lyrics/04-com-teu-fogo.txt",
-      "capa": null,
+      "capa": "assets/images/covers/04-com-teu-fogo.webp",
       "naipes": {},
       "duracao": 277
     },
@@ -42,7 +42,7 @@
       "titulo": "Zero Chance",
       "audio": "assets/audio/05-zero-chance-todos.mp3",
       "texto": "assets/lyrics/textos/zero-chance.txt",
-      "capa": null,
+      "capa": "assets/images/covers/05-zero-chance.webp",
       "naipes": {},
       "duracao": 224
     },
@@ -51,7 +51,7 @@
       "titulo": "Aquele",
       "audio": "assets/audio/06-aquele-todos.mp3",
       "texto": "assets/lyrics/textos/aquele.txt",
-      "capa": null,
+      "capa": "assets/images/covers/06-aquele.webp",
       "naipes": {},
       "duracao": 313
     },
@@ -60,7 +60,7 @@
       "titulo": "Ele Fará",
       "audio": "assets/audio/07-ele-fara-todos.mp3",
       "texto": "assets/lyrics/textos/ele-fara.txt",
-      "capa": null,
+      "capa": "assets/images/covers/07-ele-fara.webp",
       "naipes": {},
       "duracao": 325
     },
@@ -69,7 +69,7 @@
       "titulo": "Plano Perfeito",
       "audio": "assets/audio/08-plano-perfeito-todos.mp3",
       "texto": "assets/lyrics/textos/plano-perfeito.txt",
-      "capa": null,
+      "capa": "assets/images/covers/08-plano-perfeito.webp",
       "naipes": {},
       "duracao": 464
     },
@@ -78,7 +78,7 @@
       "titulo": "Me Leva",
       "audio": "assets/audio/09-me-leva-todos.mp3",
       "texto": "assets/lyrics/textos/me-leva.txt",
-      "capa": null,
+      "capa": "assets/images/covers/09-me-leva.webp",
       "naipes": {},
       "duracao": 404
     },
@@ -87,16 +87,16 @@
       "titulo": "Deus do Sobrenatural",
       "audio": "assets/audio/10-deus-do-sobrenatural-todos.mp3",
       "texto": "assets/lyrics/textos/deus-do-sobrenatural.txt",
-      "capa": null,
+      "capa": "assets/images/covers/10-deus-do-sobrenatural.webp",
       "naipes": {},
       "duracao": 375
     },
     {
       "id": "pelo-sangue",
-      "titulo": "Pelo Sangue (aguardando áudio)",
+      "titulo": "Pelo Sangue",
       "audio": null,
       "texto": "assets/lyrics/textos/pelo-sangue.txt",
-      "capa": null,
+      "capa": "assets/images/covers/11-pelo-sangue.webp",
       "naipes": {}
     },
     {
@@ -104,7 +104,7 @@
       "titulo": "A Ti a Honra",
       "audio": "assets/audio/12-a-ti-a-honra-todos.mp3",
       "texto": "assets/lyrics/textos/a-ti-a-honra.txt",
-      "capa": null,
+      "capa": "assets/images/covers/12-a-ti-a-honra.webp",
       "naipes": {},
       "duracao": 407
     },
@@ -113,7 +113,7 @@
       "titulo": "Te Adoramos",
       "audio": "assets/audio/13-te-adoramos-todos.mp3",
       "texto": "assets/lyrics/textos/te-adoramos.txt",
-      "capa": null,
+      "capa": "assets/images/covers/13-te-adoramos.webp",
       "naipes": {},
       "duracao": 337
     },
@@ -122,7 +122,7 @@
       "titulo": "Adorador",
       "audio": "assets/audio/14-adorador-todos.mp3",
       "texto": "assets/lyrics/textos/adorador.txt",
-      "capa": null,
+      "capa": "assets/images/covers/14-adorador.webp",
       "naipes": {},
       "duracao": 337
     }

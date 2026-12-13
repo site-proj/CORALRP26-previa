@@ -949,7 +949,7 @@
         title: track.titulo,
         artist: 'Renascer Praise 26',
         album: 'Remember — Ensaio',
-        artwork: [{ src: new URL(track.capa || 'assets/images/logo-renascer-praise26.webp', location.href).href, sizes: '1743x636', type: 'image/webp' }],
+        artwork: [track.capa ? { src: new URL(track.capa, location.href).href, sizes: '240x240', type: 'image/webp' } : { src: new URL('assets/images/logo-renascer-praise26.webp', location.href).href, sizes: '1743x636', type: 'image/webp' }],
       });
     } catch (e) { /* sem suporte a MediaMetadata */ }
   }
@@ -996,12 +996,17 @@
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'home-song'; b.dataset.index = i; b.style.setProperty('--i', i);
-      b.innerHTML = '<span class="home-song__lead"><span class="home-song__num"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
-        '<span class="home-song__main"><span class="home-song__title"></span><span class="home-song__sub"></span><span class="home-song__tags" hidden></span></span>' +
-        '<span class="home-song__dur"></span><span class="home-song__go" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span>';
+      b.innerHTML = '<span class="home-song__lead"><span class="home-song__num"></span></span>' +
+        '<span class="home-song__capa-box">' + (t.capa ? '<img class="home-song__capa" alt="" width="56" height="56" decoding="async">' : '') +
+        '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
+        '<span class="home-song__main"><span class="home-song__title"></span><span class="home-song__sub"></span></span>' +
+        '<span class="home-song__favslot" aria-hidden="true"></span>' +
+        '<span class="home-song__dur"></span><span class="home-song__go" aria-hidden="true"><svg class="ico"><use href="#' + (t.audio ? 'i-play' : 'i-lyrics') + '"/></svg></span>';
       b.querySelector('.home-song__num').textContent = i + 1;
       b.querySelector('.home-song__title').textContent = t.titulo;
-      if (t.audio) b.querySelector('.home-song__sub').remove(); else b.querySelector('.home-song__sub').textContent = 'Só letra · áudio em breve';
+      const capa = b.querySelector('.home-song__capa');
+      if (capa) { capa.loading = i < 6 ? 'eager' : 'lazy'; capa.src = t.capa; }   // capa ligada ao id da música (repertorio.json), não à posição
+      if (!t.audio) b.classList.add('home-song--letra');
       // duração real (medida do arquivo); sem áudio, não inventa
       if (t.duracao > 0) b.querySelector('.home-song__dur').textContent = Lyrics.formatClock(t.duracao); // sem duração: a célula fica vazia para o play não sair da coluna
       b.dataset.rotulo = (i + 1) + '. ' + t.titulo + (t.duracao > 0 ? ', ' + Lyrics.formatClock(t.duracao) : '') + (t.audio ? '' : ', só letra');
@@ -1013,7 +1018,17 @@
         else if (audio.paused) togglePlay();
         hideHome();
       });
-      li.appendChild(b); list.appendChild(li);
+      // favorito: botão próprio (não abre nem toca a música)
+      const fav = document.createElement('button');
+      fav.type = 'button'; fav.className = 'song-fav'; fav.dataset.index = i;
+      fav.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>';
+      fav.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (prefs.favs[t.id]) delete prefs.favs[t.id]; else prefs.favs[t.id] = true;
+        save(); pintarMarcas(); if (filtro === 'fav') filtrarHome();
+      });
+      li.dataset.index = i;
+      li.appendChild(b); li.appendChild(fav); list.appendChild(li);
     });
     filtrarHome();
     pintarMarcas();
@@ -1049,11 +1064,14 @@
     $('btnStatus').setAttribute('aria-label', 'Progresso desta música: ' + ESTUDO[e] + '. Toque para alterar.');
     $('btnStatus').hidden = !t;
     document.querySelectorAll('#homeList .home-song').forEach((b) => {
-      const tt = st.tracks[b.dataset.index], tag = b.querySelector('.home-song__tags');
+      const tt = st.tracks[b.dataset.index], sub = b.querySelector('.home-song__sub');
       const fv = !!prefs.favs[tt.id], es = estadoDe(tt);
-      iconeStatus(b.querySelector('.home-song__title'), es);
-      tag.innerHTML = fv ? '<svg class="ico tag-fav" aria-hidden="true"><use href="#i-heart"/></svg>' : '';
-      tag.hidden = !fv;
+      const partes = [];
+      if (!tt.audio) partes.push('<span class="st st--letra">Só letra</span>');
+      if (es) partes.push('<span class="st st--' + es + '">' + ESTUDO[es] + '</span>');
+      sub.innerHTML = partes.join(''); sub.hidden = !partes.length;
+      const fb = b.parentNode.querySelector('.song-fav');
+      if (fb) { fb.setAttribute('aria-pressed', String(fv)); fb.setAttribute('aria-label', (fv ? 'Remover dos favoritos: ' : 'Favoritar: ') + tt.titulo); }
       b.setAttribute('aria-label', b.dataset.rotulo + (fv ? ', favorita' : '') + (es ? ', ' + ESTUDO[es] : ''));
     });
     document.querySelectorAll('#queueList .q-btn').forEach((b) => iconeStatus(b.querySelector('.q-title'), estadoDe(st.tracks[b.dataset.index])));
@@ -1066,6 +1084,13 @@
     $('toolsMsg').textContent = prefs.favs[t.id] ? '“' + t.titulo + '” agora aparece com ♥ no repertório.' : '';
   });
   audio.addEventListener('play', () => { const t = st.tracks[st.index]; if (t) { prefs.ouvido[t.id] = Date.now(); save(); } });
+  function iconesLista() {
+    document.querySelectorAll('#homeList .home-song').forEach((b) => {
+      const tt = st.tracks[b.dataset.index], u = b.querySelector('.home-song__go use');
+      if (u) u.setAttribute('href', !tt.audio ? '#i-lyrics' : (+b.dataset.index === st.index && !audio.paused ? '#i-pause' : '#i-play'));
+    });
+  }
+  ['play', 'pause', 'ended', 'emptied'].forEach((ev) => audio.addEventListener(ev, iconesLista));
 
   /* ---------- Meu progresso ---------- */
   const CAT_TITULO = { estudada: 'Estudadas', estudo: 'Em estudo', '': 'Para começar' };
@@ -1240,18 +1265,51 @@
   $('homeMiniPP').addEventListener('click', () => togglePlay());
   /* busca no repertório da abertura: tempo real, sem acento e sem maiúsculas; numeração original mantida */
   const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  let filtro = '';
+  const FILTRO_OK = { '': () => true, fav: (t) => !!prefs.favs[t.id], estudo: (t) => estadoDe(t) === 'estudo', estudada: (t) => estadoDe(t) === 'estudada', novo: (t) => estadoDe(t) === '' };
+  const FILTRO_VAZIO = { fav: 'Você ainda não possui músicas favoritas. Toque no coração ao lado de uma música.', estudo: 'Nenhuma música em estudo ainda.', estudada: 'Nenhuma música estudada ainda.', novo: 'Todas as músicas já foram iniciadas.' };
   function filtrarHome() {
-    const q = norm($('homeSearch').value);
+    const q = norm($('homeSearch').value), ok = FILTRO_OK[filtro] || FILTRO_OK[''];
     let vis = 0;
-    $('homeList').querySelectorAll('li').forEach((li) => { const ok = !q || li.dataset.busca.includes(q); li.hidden = !ok; if (ok) vis++; });
+    $('homeList').querySelectorAll('li').forEach((li) => { const t = st.tracks[li.dataset.index]; const v = (!q || li.dataset.busca.includes(q)) && ok(t); li.hidden = !v; if (v) vis++; });
     $('homeSearchClear').hidden = !q;
     $('homeEmpty').hidden = vis > 0;
-    if (!vis) $('homeEmptyTxt').textContent = 'Nenhuma música encontrada para “' + $('homeSearch').value.trim() + '”.';
+    if (!vis) {
+      $('homeEmptyTxt').textContent = q ? 'Nenhuma música encontrada para “' + $('homeSearch').value.trim() + '”' + (filtro ? ' neste filtro.' : '.') : (FILTRO_VAZIO[filtro] || 'Nenhuma música encontrada.');
+      $('homeEmptyClear').textContent = q ? 'Limpar busca' : 'Ver todas';
+    }
   }
+  function aplicaFiltro(f) {
+    filtro = f;
+    document.querySelectorAll('#repFiltros .chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
+    filtrarHome();
+  }
+  $('repFiltros').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) aplicaFiltro(c.dataset.f); });
   $('homeSearch').addEventListener('input', filtrarHome);
   const limparBusca = () => { $('homeSearch').value = ''; filtrarHome(); $('homeSearch').focus(); };
   $('homeSearchClear').addEventListener('click', limparBusca);
-  $('homeEmptyClear').addEventListener('click', limparBusca);
+  $('homeEmptyClear').addEventListener('click', () => { if ($('homeSearch').value.trim()) limparBusca(); else aplicaFiltro(''); });
+
+  /* menu ⋯ do repertório: ouvir sem internet e instalar (popover no computador, painel de baixo no celular) */
+  const repMenu = $('repMenu'), repMoreBtn = $('repMoreBtn');
+  function abreRepMenu() {
+    const caixa = repMenu.querySelector('.rep-menu__caixa');
+    repMenu.hidden = false; repMoreBtn.setAttribute('aria-expanded', 'true');
+    if (!mqMobile.matches) { const r = repMoreBtn.getBoundingClientRect(); caixa.style.top = Math.round(r.bottom + 8) + 'px'; caixa.style.right = Math.round(innerWidth - r.right) + 'px'; }
+    else { caixa.style.top = ''; caixa.style.right = ''; }
+    const p2 = $('offlinePanel'); if (p2.hidden) $('btnOffline').click();   // abre já com a explicação e o botão de baixar
+    requestAnimationFrame(() => $('btnOffline').focus());
+  }
+  function fechaRepMenu(devolveFoco) {
+    if (repMenu.hidden) return;
+    repMenu.hidden = true; repMoreBtn.setAttribute('aria-expanded', 'false');
+    if (devolveFoco) repMoreBtn.focus();
+  }
+  repMoreBtn.addEventListener('click', () => (repMenu.hidden ? abreRepMenu() : fechaRepMenu(true)));
+  repMenu.addEventListener('click', (e) => { if (e.target.closest('[data-fecha]')) fechaRepMenu(true); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !repMenu.hidden) { e.stopPropagation(); fechaRepMenu(true); } }, true);
+  home.addEventListener('scroll', () => { if (!mqMobile.matches) fechaRepMenu(false); }, { passive: true });
+  addEventListener('resize', () => fechaRepMenu(false));
   let homeGeo = null;
   function layoutHome() {
     const H = home.clientHeight, W = home.clientWidth, barH = homeBar.offsetHeight;
@@ -1319,7 +1377,8 @@
     ['progCard', 'progCardQ'].forEach((id) => io.observe($(id)));
   } else ['progCard', 'progCardQ'].forEach((id) => $(id).classList.add('visto'));
   $('homeHint').addEventListener('click', () => {
-    home.scrollTo({ top: $('homeListWrap').offsetTop - homeBar.offsetHeight + 4, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const alvo = home.scrollTop + $('repertorio').getBoundingClientRect().top - home.getBoundingClientRect().top - homeBar.offsetHeight - 12;
+    home.scrollTo({ top: Math.max(0, Math.round(alvo)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     home.classList.add('is-listed');
   });
   $('homeVideos').addEventListener('click', () => {
@@ -1338,7 +1397,9 @@
     const t = st.tracks[st.index];
     document.title = (t && home.classList.contains('is-hidden')) ? t.titulo + ' — Material de Estudo Praise 26' : 'Material de Estudo — Renascer Praise 26';
   }
+  let homeScrollSalvo = 0;
   function hideHome() {
+    homeScrollSalvo = home.scrollTop; fechaRepMenu(false);
     animarEntrada('entra-player');
     document.body.classList.add('em-player');
     app.classList.remove('no-choice');
@@ -1361,9 +1422,9 @@
     home.classList.remove('is-hidden'); home.removeAttribute('aria-hidden'); tituloAba();
     document.body.classList.remove('em-player');
     if (location.search) history.replaceState(history.state, '', location.pathname);
-    updateContinue(); pintarMini();
+    updateContinue(); pintarMini(); filtrarHome();   // um status pode ter mudado no player
     // volta mostrando a lista (o logo já pequeno)
-    requestAnimationFrame(() => { layoutHome(); if (home.scrollTop < homeGeo.range) home.scrollTop = $('homeListWrap').offsetTop - homeBar.offsetHeight + 4; onHomeScroll(); });
+    requestAnimationFrame(() => { layoutHome(); if (homeScrollSalvo > homeGeo.range) home.scrollTop = homeScrollSalvo; else if (home.scrollTop < homeGeo.range) home.scrollTop = $('homeListWrap').offsetTop - homeBar.offsetHeight + 4; onHomeScroll(); });
   }
   function updateContinue() {
     const t = st.tracks[st.index];
@@ -1413,6 +1474,7 @@
     else if (semRede) { estado = 'semrede'; rotulo = n ? 'Sem conexão · ' + n + ' de ' + total + ' salvas' : 'Sem conexão'; icone = '#i-wifi-off'; }
     else if (n) { estado = 'parcial'; rotulo = 'Parcialmente disponível · ' + n + ' de ' + total; icone = '#i-download'; }
     pill.dataset.estado = estado; ico.setAttribute('href', icone); txt.textContent = rotulo;
+    $('repMoreOk').hidden = estado !== 'ok';
     $('offlineBar').hidden = !b; $('offlineBarFill').style.width = (total ? (offline.i / total) * 100 : 0) + '%';
     const go = $('btnOfflineGo');
     go.hidden = completo && !b; go.disabled = b || semRede;
@@ -1442,7 +1504,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v19');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v20');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

@@ -83,6 +83,8 @@
       <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2.3-1.6"/><path d="M12 20h.01"/></symbol>
       <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></symbol>
       <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+      <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
       <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
       <symbol id="i-type" viewBox="0 0 24 24"><path d="M3 19 8 6l5 13"/><path d="M4.6 15h6.8"/><path d="M15 13.5a3 3 0 1 1 6 0V19"/><path d="M21 16.5c-.8-.6-1.8-1-3-1a2.5 2.5 0 0 0 0 5c1.2 0 2.2-.6 3-1.5"/></symbol>
@@ -148,31 +150,30 @@
             <p class="home__banner-sub">E você faz parte dela.</p>
           </div>
         </div>
-        <div class="home__listhead">
-          <h2 class="home__title">Repertório <span id="homeCount"></span></h2>
-        </div>
-        <label class="search search--home">
-          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
-          <span class="sr-only">Buscar música no repertório</span>
-          <input id="homeSearch" type="search" placeholder="Buscar música" autocomplete="off" enterkeyhint="search">
-          <button class="search__clear" id="homeSearchClear" type="button" aria-label="Limpar busca" hidden><svg class="ico"><use href="#i-x"/></svg></button>
-        </label>
         <button class="prog-card" id="progCard" type="button" aria-label="Meu progresso">
           <svg class="ico prog-card__ico" aria-hidden="true"><use href="#i-bars"/></svg>
           <span class="prog-card__txt"><strong>Meu progresso</strong><span class="prog-card__sub" data-prog="sub">0 de 0 estudadas</span><span class="prog-card__bar" aria-hidden="true"><i data-prog="bar"></i></span></span>
           <span class="prog-card__pct" data-prog="pct">0%</span>
           <svg class="ico prog-card__go" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>
-        <div class="status-row">
-          <button class="status-pill" id="btnOffline" type="button" aria-expanded="false" aria-controls="offlinePanel"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="offlineTxt">Ouvir sem internet</span><svg class="ico status-pill__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-          <button class="status-link" id="btnInstall" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Instalar no celular</span></button>
-        </div>
-        <p class="install-msg" id="installMsg" role="status" hidden></p>
-        <div class="offline-panel" id="offlinePanel" hidden>
-          <p class="offline-panel__txt" id="offlinePanelTxt">Baixe as músicas e as letras para este aparelho. Depois, o repertório toca mesmo sem internet.</p>
-          <div class="offline-bar" id="offlineBar" hidden><i id="offlineBarFill"></i></div>
-          <button class="btn-small" id="btnOfflineGo" type="button"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="offlineGoTxt">Baixar músicas</span></button>
-          <p class="offline-panel__msg" id="offlineMsg" aria-live="polite"></p>
+        <div class="rep" id="repertorio">
+          <div class="rep__head">
+            <h2 class="home__title rep__title">Repertório <span id="homeCount"></span></h2>
+            <label class="search search--home">
+              <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+              <span class="sr-only">Buscar música no repertório</span>
+              <input id="homeSearch" type="search" placeholder="Buscar música" autocomplete="off" enterkeyhint="search">
+              <button class="search__clear" id="homeSearchClear" type="button" aria-label="Limpar busca" hidden><svg class="ico"><use href="#i-x"/></svg></button>
+            </label>
+            <button class="rep__more" id="repMoreBtn" type="button" aria-label="Opções: ouvir sem internet e instalar" aria-haspopup="dialog" aria-expanded="false" aria-controls="repMenu"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><i class="rep__more-ok" id="repMoreOk" title="Disponível offline" hidden></i></button>
+          </div>
+          <div class="rep__filtros" id="repFiltros" role="group" aria-label="Filtrar músicas">
+            <button class="chip" type="button" data-f="" aria-pressed="true">Todas</button>
+            <button class="chip" type="button" data-f="fav" aria-pressed="false">Favoritas</button>
+            <button class="chip" type="button" data-f="estudo" aria-pressed="false">Em estudo</button>
+            <button class="chip" type="button" data-f="estudada" aria-pressed="false">Estudadas</button>
+            <button class="chip" type="button" data-f="novo" aria-pressed="false">Para começar</button>
+          </div>
         </div>
         <ol class="home__songs" id="homeList"></ol>
         <p class="home__empty" id="homeEmpty" hidden><span id="homeEmptyTxt">Nenhuma música encontrada.</span> <button class="text-link" id="homeEmptyClear" type="button">Limpar busca</button></p>
@@ -201,6 +202,23 @@
           </li>
         </ul>
         <footer class="home__foot"><div class="louvor-sig louvor-sig--foot"><img src="assets/images/logo-louvor.webp" alt="Louvor Nacional e Internacional" width="480" height="122" loading="lazy"><span>Nacional e Internacional</span></div></footer>
+      </div>
+      <div class="rep-menu" id="repMenu" hidden>
+        <div class="rep-menu__fundo" data-fecha></div>
+        <div class="rep-menu__caixa" role="dialog" aria-modal="true" aria-labelledby="repMenuTit">
+          <div class="rep-menu__topo"><p class="rep-menu__tit" id="repMenuTit">Opções do repertório</p><button class="rep-menu__x" type="button" data-fecha aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+            <div class="status-row">
+              <button class="status-pill" id="btnOffline" type="button" aria-expanded="false" aria-controls="offlinePanel"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="offlineTxt">Ouvir sem internet</span><svg class="ico status-pill__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+              <button class="status-link" id="btnInstall" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Instalar no celular</span></button>
+            </div>
+            <p class="install-msg" id="installMsg" role="status" hidden></p>
+            <div class="offline-panel" id="offlinePanel" hidden>
+              <p class="offline-panel__txt" id="offlinePanelTxt">Baixe as músicas e as letras para este aparelho. Depois, o repertório toca mesmo sem internet.</p>
+              <div class="offline-bar" id="offlineBar" hidden><i id="offlineBarFill"></i></div>
+              <button class="btn-small" id="btnOfflineGo" type="button"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="offlineGoTxt">Baixar músicas</span></button>
+              <p class="offline-panel__msg" id="offlineMsg" aria-live="polite"></p>
+            </div>
+        </div>
       </div>
       <div class="home-mini" id="homeMini" hidden>
         <button class="home-mini__open" id="homeMiniOpen" type="button">

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120705">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Praise 26">
+  <title>Material de Estudo — Renascer Praise 26</title>
+  <meta name="description" content="Músicas com letra e ensaios gravados para estudar o repertório do Renascer Praise 26.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Renascer Praise 26">
+  <meta property="og:title" content="Material de Estudo — Renascer Praise 26">
+  <meta property="og:description" content="Músicas com letra e ensaios gravados para estudar o repertório do Renascer Praise 26.">
+  <meta property="og:url" content="https://site-proj.github.io/CORALRP26/">
+  <meta property="og:image" content="https://site-proj.github.io/CORALRP26/assets/images/capa-whatsapp.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://site-proj.github.io/CORALRP26/assets/images/capa-whatsapp.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Renascer Praise 26 — Remember · Material de estudo">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://site-proj.github.io/CORALRP26/assets/images/capa-whatsapp.jpg?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Kalnia:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/background-palco.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ícones (traço no estilo Lucide) -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.3-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M19 20 9 12l10-8v16Z"/><path d="M5 19V5"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="m5 4 10 8-10 8V4Z"/><path d="M19 5v14"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-repeat-1" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/></symbol>
+      <symbol id="i-back10" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><text x="12.4" y="15.6" text-anchor="middle" font-size="8.2" font-weight="700" font-family="Inter,system-ui,sans-serif" fill="currentColor" stroke="none">10</text></symbol>
+      <symbol id="i-fwd10" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><text x="11.6" y="15.6" text-anchor="middle" font-size="8.2" font-weight="700" font-family="Inter,system-ui,sans-serif" fill="currentColor" stroke="none">10</text></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+      <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></symbol>
+      <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="i-fullscreen-exit" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+      <symbol id="i-immersive" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+      <symbol id="i-tools" viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+      <symbol id="i-locate" viewBox="0 0 24 24"><path d="M2 12h3"/><path d="M19 12h3"/><path d="M12 2v3"/><path d="M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+    </defs>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3.5v11L16 14"/></symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8"/><path d="M19 12.9a10 10 0 0 0-2.3-1.6"/><path d="M12 20h.01"/></symbol>
+      <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-type" viewBox="0 0 24 24"><path d="M3 19 8 6l5 13"/><path d="M4.6 15h6.8"/><path d="M15 13.5a3 3 0 1 1 6 0V19"/><path d="M21 16.5c-.8-.6-1.8-1-3-1a2.5 2.5 0 0 0 0 5c1.2 0 2.2-.6 3-1.5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-4"/><path d="M10 20v-8"/><path d="M15 20v-12"/><path d="M20 20V4"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#200B05" stroke-width="2.4"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></symbol>
+  </svg>
+
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <a class="skip" href="#player">Pular para o player</a>
+
+    <header class="topbar">
+      <button class="brand-btn" id="btnHome" type="button" aria-label="Ver todas as músicas" title="Todas as músicas"><img class="brand" src="assets/images/logo-renascer-praise26-higuen.webp" width="1190" height="473" alt="Renascer Praise 26 — Remember"></button>
+      <div class="topbar__meta">
+        <button class="topbar__songs" id="btnHome2" type="button"><svg class="ico"><use href="#i-chevron-left"/></svg><span>Repertório</span></button>
+        <span class="badge" id="demoBadge" hidden>Demonstração</span>
+      </div>
+      <button class="icon-btn topbar__immersive" id="btnImmersiveTop" type="button" aria-label="Modo foco: só a letra e os controles" title="Modo foco">
+        <svg class="ico"><use href="#i-focus"/></svg>
+      </button>
+    </header>
+
+    <section class="home com-arte" id="home" aria-label="Início — repertório">
+      <div class="home__bar" id="homeBar">
+        <button class="home__up" id="homeUp" type="button" aria-label="Voltar ao início"><svg class="ico"><use href="#i-chevron-left"/></svg></button>
+        <img class="home__logo" id="homeLogo" src="assets/images/logo-renascer-praise26-higuen.webp" width="1190" height="473" alt="Renascer Praise 26 — Remember">
+      </div>
+      <div class="home__hero" id="homeHero">
+        <div class="home__arte" id="homeArte" role="img" aria-label="Renascer Praise — Remember"><i class="home__arte-fundo"></i><i class="home__arte-img"></i></div>
+        <div class="home__intro" id="homeIntro">
+          <img class="home__xxvi" src="assets/images/xxvi.webp" width="814" height="263" alt="XXVI">
+          <p class="home__tag">Material de estudo</p>
+          <div class="home__actions">
+            <button class="btn-primary" id="homeHint" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Acessar repertório</span></button>
+            <button class="btn-secondary home__continue" id="homeContinue" type="button" hidden>
+              <span class="home__continue-ico" aria-hidden="true"><svg class="ico"><use href="#i-history"/></svg></span>
+              <span class="home__continue-txt"><span class="home__continue-lbl">Continuar ouvindo</span><strong id="homeContinueName"></strong></span>
+            </button>
+            <button class="btn-ghost home__alt" id="homeVideos" type="button"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg><span>Ensaios gravados</span></button>
+          </div>
+          <div class="louvor-sig louvor-sig--hero"><img src="assets/images/logo-louvor.webp" alt="Louvor Nacional e Internacional" width="480" height="122" loading="lazy"><span>Nacional e Internacional</span></div>
+          <span class="home__more" aria-hidden="true"><svg class="ico"><use href="#i-chevron-down"/></svg></span>
+        </div>
+      </div>
+      <div class="home__list" id="homeListWrap">
+        <div class="home__banner" role="img" aria-label="Renascer Praise XXVI"></div>
+        <div class="home__listhead">
+          <h2 class="home__title">Repertório <span id="homeCount"></span></h2>
+        </div>
+        <label class="search search--home">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="sr-only">Buscar música no repertório</span>
+          <input id="homeSearch" type="search" placeholder="Buscar música" autocomplete="off" enterkeyhint="search">
+          <button class="search__clear" id="homeSearchClear" type="button" aria-label="Limpar busca" hidden><svg class="ico"><use href="#i-x"/></svg></button>
+        </label>
+        <button class="prog-card" id="progCard" type="button" aria-label="Meu progresso">
+          <svg class="ico prog-card__ico" aria-hidden="true"><use href="#i-bars"/></svg>
+          <span class="prog-card__txt"><strong>Meu progresso</strong><span class="prog-card__sub" data-prog="sub">0 de 0 estudadas</span><span class="prog-card__bar" aria-hidden="true"><i data-prog="bar"></i></span></span>
+          <span class="prog-card__pct" data-prog="pct">0%</span>
+          <svg class="ico prog-card__go" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </button>
+        <div class="status-row">
+          <button class="status-pill" id="btnOffline" type="button" aria-expanded="false" aria-controls="offlinePanel"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="offlineTxt">Ouvir sem internet</span><svg class="ico status-pill__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <button class="status-link" id="btnInstall" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Instalar no celular</span></button>
+        </div>
+        <p class="install-msg" id="installMsg" role="status" hidden></p>
+        <div class="offline-panel" id="offlinePanel" hidden>
+          <p class="offline-panel__txt" id="offlinePanelTxt">Baixe as músicas e as letras para este aparelho. Depois, o repertório toca mesmo sem internet.</p>
+          <div class="offline-bar" id="offlineBar" hidden><i id="offlineBarFill"></i></div>
+          <button class="btn-small" id="btnOfflineGo" type="button"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="offlineGoTxt">Baixar músicas</span></button>
+          <p class="offline-panel__msg" id="offlineMsg" aria-live="polite"></p>
+        </div>
+        <ol class="home__songs" id="homeList"></ol>
+        <p class="home__empty" id="homeEmpty" hidden><span id="homeEmptyTxt">Nenhuma música encontrada.</span> <button class="text-link" id="homeEmptyClear" type="button">Limpar busca</button></p>
+
+        <h2 class="home__title home__title--videos" id="ensaios">Ensaios gravados</h2>
+        <ul class="videos">
+          <li class="video">
+            <h3 class="video__title">Ensaio 1</h3>
+            <div class="video__frame">
+              <button class="video__poster" type="button" data-yt="2RpSHi7jypg" aria-label="Assistir ao ensaio 1">
+                <img src="https://i.ytimg.com/vi/2RpSHi7jypg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="video__play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span>
+              </button>
+            </div>
+            <a class="video__link" href="https://www.youtube.com/watch?v=2RpSHi7jypg" target="_blank" rel="noopener">Abrir no YouTube</a>
+          </li>
+          <li class="video">
+            <h3 class="video__title">Ensaio 2</h3>
+            <div class="video__frame">
+              <button class="video__poster" type="button" data-yt="GWb9P1NPs5U" aria-label="Assistir ao ensaio 2">
+                <img src="https://i.ytimg.com/vi/GWb9P1NPs5U/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="video__play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span>
+              </button>
+            </div>
+            <a class="video__link" href="https://www.youtube.com/watch?v=GWb9P1NPs5U" target="_blank" rel="noopener">Abrir no YouTube</a>
+          </li>
+        </ul>
+        <footer class="home__foot"><div class="louvor-sig louvor-sig--foot"><img src="assets/images/logo-louvor.webp" alt="Louvor Nacional e Internacional" width="480" height="122" loading="lazy"><span>Nacional e Internacional</span></div></footer>
+      </div>
+      <div class="home-mini" id="homeMini" hidden>
+        <button class="home-mini__open" id="homeMiniOpen" type="button">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="home-mini__txt"><strong id="homeMiniTitle">—</strong><span class="home-mini__bar" aria-hidden="true"><i id="homeMiniFill"></i></span></span>
+        </button>
+        <button class="home-mini__pp" id="homeMiniPP" type="button" aria-label="Reproduzir"><svg class="ico"><use href="#i-play" id="homeMiniIco"/></svg></button>
+      </div>
+    </section>
+
+    <main class="stage">
+      <section class="lyrics-panel" aria-labelledby="trackTitle">
+        <div class="now">
+          <div class="now__row">
+            <h1 class="now__title" id="trackTitle">Carregando…</h1>
+            <button class="icon-btn share-btn" id="btnShare" type="button" aria-label="Compartilhar link desta música" title="Compartilhar esta música"><svg class="ico"><use href="#i-share"/></svg></button>
+            <div class="font-ctl" role="group" aria-label="Tamanho da letra">
+              <button class="font-ctl__btn" id="btnFontDown" type="button" aria-label="Diminuir letra"><span class="font-ctl__a font-ctl__a--sm">A</span>−</button>
+              <span class="font-ctl__val" id="fontVal" aria-live="polite">100%</span>
+              <button class="font-ctl__btn" id="btnFontUp" type="button" aria-label="Aumentar letra"><span class="font-ctl__a">A</span>+</button>
+            </div>
+          </div>
+          <p class="now__sub" id="trackSub"></p>
+          <div class="now__line">
+            <div class="voice-tabs" id="voiceTabs" role="radiogroup" aria-label="Vozes"></div>
+            <button class="status-btn" id="btnStatus" type="button" aria-haspopup="dialog" aria-controls="statusSheet"><span id="statusTxt">Para começar</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          </div>
+        </div>
+        <div class="lyrics" id="lyrics" tabindex="0" aria-label="Letra da música"></div>
+        <button class="resync" id="btnResync" type="button" hidden>
+          <svg class="ico"><use href="#i-locate"/></svg><span>Voltar à letra</span>
+        </button>
+        <div class="notice" id="notice" role="status" hidden></div>
+      </section>
+
+      <aside class="queue" id="queue" aria-labelledby="queueTitle">
+        <div class="queue__grip" aria-hidden="true"></div>
+        <div class="queue__head">
+          <h2 class="queue__title" id="queueTitle">Repertório</h2>
+          <button class="icon-btn queue__close" id="btnQueueClose" type="button" aria-label="Fechar repertório">
+            <svg class="ico"><use href="#i-x"/></svg>
+          </button>
+        </div>
+        <label class="search">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="sr-only">Buscar música</span>
+          <input id="search" type="search" placeholder="Buscar música" autocomplete="off">
+        </label>
+        <button class="prog-card prog-card--side" id="progCardQ" type="button" aria-label="Meu progresso">
+          <svg class="ico prog-card__ico" aria-hidden="true"><use href="#i-bars"/></svg>
+          <span class="prog-card__txt"><strong>Meu progresso</strong><span class="prog-card__sub" data-prog="sub">0 de 0 estudadas</span><span class="prog-card__bar" aria-hidden="true"><i data-prog="bar"></i></span></span>
+          <span class="prog-card__pct" data-prog="pct">0%</span>
+          <svg class="ico prog-card__go" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </button>
+        <ul class="queue__list" id="queueList"></ul>
+        <p class="queue__empty" id="queueEmpty" hidden>Nenhuma música encontrada.</p>
+      </aside>
+    </main>
+
+    <footer class="player" id="player" aria-label="Player">
+      <div class="player__track">
+        <div class="art" aria-hidden="true">
+          <span class="eq eq--art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="player__names">
+          <span class="player__title" id="playerTitle">—</span>
+          <span class="player__status" id="playerStatus">Pausado</span>
+        </div>
+        <div class="player__quick">
+          <button class="pill-btn tools-btn" id="btnToolsM" type="button" aria-label="Ferramentas de ensaio" aria-haspopup="dialog" aria-controls="tools">
+            <svg class="ico"><use href="#i-tools"/></svg><span>Ferramentas</span>
+          </button>
+          <button class="pill-btn" id="btnQueueM" type="button" aria-controls="queue" aria-expanded="false">
+            <svg class="ico"><use href="#i-list"/></svg><span>Repertório</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="player__center">
+        <div class="controls">
+          <button class="icon-btn toggle" id="btnShuffle" type="button" aria-pressed="false" aria-label="Reprodução aleatória" title="Aleatório">
+            <svg class="ico"><use href="#i-shuffle"/></svg>
+          </button>
+          <button class="icon-btn" id="btnBack10" type="button" aria-label="Voltar 10 segundos" title="−10 s">
+            <svg class="ico"><use href="#i-back10"/></svg>
+          </button>
+          <button class="icon-btn" id="btnPrev" type="button" aria-label="Música anterior" title="Anterior">
+            <svg class="ico"><use href="#i-prev"/></svg>
+          </button>
+          <button class="play-btn" id="btnPlay" type="button" aria-label="Reproduzir">
+            <svg class="ico ico--play"><use href="#i-play"/></svg>
+            <svg class="ico ico--pause"><use href="#i-pause"/></svg>
+          </button>
+          <button class="icon-btn" id="btnNext" type="button" aria-label="Próxima música" title="Próxima">
+            <svg class="ico"><use href="#i-next"/></svg>
+          </button>
+          <button class="icon-btn" id="btnFwd10" type="button" aria-label="Avançar 10 segundos" title="+10 s">
+            <svg class="ico"><use href="#i-fwd10"/></svg>
+          </button>
+          <button class="icon-btn toggle" id="btnRepeat" type="button" aria-label="Repetição: desligada" title="Repetir">
+            <svg class="ico"><use href="#i-repeat" id="repeatIcon"/></svg>
+            <span class="toggle__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="progress">
+          <span class="time" id="timeCur">0:00</span>
+          <div class="seek">
+            <div class="seek__ab" id="abRange" hidden></div>
+            <input id="seek" class="range" type="range" min="0" max="100" step="0.01" value="0" aria-label="Posição da música" aria-valuetext="0:00 de 0:00">
+          </div>
+          <span class="time" id="timeDur">0:00</span>
+        </div>
+      </div>
+
+      <div class="player__foot">
+        <button class="foot-btn" id="btnToolsF" type="button" aria-haspopup="dialog" aria-controls="tools"><svg class="ico" aria-hidden="true"><use href="#i-tools"/></svg><span>Ferramentas</span></button>
+        <span class="foot-sep" aria-hidden="true"></span>
+        <button class="foot-btn foot-btn--ico toggle" id="btnRepeatF" type="button" aria-label="Repetição: desligada"><svg class="ico"><use href="#i-repeat" id="repeatIconF"/></svg></button>
+      </div>
+
+      <div class="player__extras">
+        <button class="chip-btn" id="btnSpeed" type="button" aria-label="Velocidade: 1x" title="Velocidade">1x</button>
+        <button class="chip-btn" id="btnAB" type="button" aria-label="Repetir trecho: marcar ponto A" title="Repetição A/B">A·B</button>
+        <button class="pill-btn tools-btn" id="btnTools" type="button" aria-label="Ferramentas de ensaio" aria-haspopup="dialog" aria-controls="tools" title="Ferramentas de ensaio">
+          <svg class="ico"><use href="#i-tools"/></svg><span>Ferramentas</span>
+        </button>
+        <button class="icon-btn" id="btnQueue" type="button" aria-controls="queue" aria-expanded="true" aria-label="Repertório" title="Repertório">
+          <svg class="ico"><use href="#i-list"/></svg>
+        </button>
+        <div class="volume">
+          <button class="icon-btn" id="btnMute" type="button" aria-label="Silenciar" title="Volume">
+            <svg class="ico"><use href="#i-volume" id="volIcon"/></svg>
+          </button>
+          <input id="volume" class="range range--vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+        </div>
+        <button class="icon-btn" id="btnImmersive" type="button" aria-label="Modo foco" title="Modo foco">
+          <svg class="ico"><use href="#i-immersive"/></svg>
+        </button>
+        <button class="icon-btn" id="btnFullscreen" type="button" aria-label="Tela cheia" title="Tela cheia">
+          <svg class="ico"><use href="#i-fullscreen" id="fsIcon"/></svg>
+        </button>
+      </div>
+    </footer>
+
+    <div class="focus-head" id="focusHead">
+      <strong id="focusTitle"></strong>
+      <span class="focus-ab" id="focusAB" hidden><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span>A–B</span><span id="focusABTxt"></span></span>
+    </div>
+    <button class="exit-immersive icon-btn" id="btnExitImmersive" type="button" aria-label="Sair do modo foco" title="Sair do modo foco (Esc)">
+      <svg class="ico"><use href="#i-focus"/></svg>
+    </button>
+
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <!-- Meu progresso -->
+    <div class="prog-backdrop" id="progBackdrop" hidden></div>
+    <section class="prog" id="progPage" role="dialog" aria-modal="true" aria-labelledby="progTitle" hidden>
+      <div class="prog__scroll">
+        <div class="prog__head">
+          <button class="tools__back" id="btnProgBack" type="button"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Repertório</span></button>
+        </div>
+        <h2 class="prog__title" id="progTitle">Meu progresso</h2>
+        <div class="prog__sum">
+          <div class="ring" id="progRing">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring__bg" cx="60" cy="60" r="52"/><circle class="ring__fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+            <strong class="ring__pct" data-prog="pct">0%</strong>
+          </div>
+          <p class="prog__count"><span data-prog="sub">0 de 0 estudadas</span></p>
+        </div>
+        <div class="prog__msg" id="progMsg" hidden><strong id="progMsgT"></strong><span id="progMsgS"></span></div>
+        <div class="prog__cats" role="group" aria-label="Filtrar por situação">
+          <button class="pcat pcat--estudada" type="button" data-cat="estudada" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Estudadas</span><strong data-cnt="estudada">0</strong><svg class="ico pcat__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <button class="pcat pcat--estudo" type="button" data-cat="estudo" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Em estudo</span><strong data-cnt="estudo">0</strong><svg class="ico pcat__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <button class="pcat pcat--comecar" type="button" data-cat="" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-circle"/></svg><span>Para começar</span><strong data-cnt="">0</strong><svg class="ico pcat__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        </div>
+        <h3 class="prog__listtitle" id="progListTitle">Em estudo</h3>
+        <ul class="prog__list" id="progList"></ul>
+        <p class="prog__empty" id="progEmpty" hidden></p>
+        <p class="prog__note">Seu progresso fica salvo neste aparelho.</p>
+      </div>
+      <div class="prog__foot">
+        <button class="btn-primary prog__go" id="btnProgGo" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span id="progGoTxt">Continuar ensaio</span></button>
+      </div>
+    </section>
+
+    <div class="sheet-backdrop" id="statusBackdrop" hidden></div>
+    <section class="sheet" id="statusSheet" role="dialog" aria-modal="true" aria-labelledby="statusTitle" hidden>
+      <div class="tools__grip" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <h2 id="statusTitle">Progresso desta música</h2>
+        <button class="icon-btn" id="btnStatusClose" type="button" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button>
+      </div>
+      <p class="sheet__song" id="statusSong"></p>
+      <div class="sheet__opts" role="radiogroup" aria-labelledby="statusTitle">
+        <button class="sopt" type="button" role="radio" data-estudo="" aria-checked="false"><span class="sopt__dot" aria-hidden="true"></span>Para começar</button>
+        <button class="sopt" type="button" role="radio" data-estudo="estudo" aria-checked="false"><span class="sopt__dot" aria-hidden="true"></span>Em estudo</button>
+        <button class="sopt" type="button" role="radio" data-estudo="estudada" aria-checked="false"><span class="sopt__dot" aria-hidden="true"></span>Estudada</button>
+      </div>
+      <button class="btn-primary sheet__save" id="btnStatusSave" type="button">Salvar</button>
+      <p class="tool__hint sheet__note">Seu progresso fica salvo neste aparelho.</p>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Ferramentas de ensaio: lista; cada item abre a sua tela -->
+    <section class="tools" id="tools" role="dialog" aria-modal="false" aria-labelledby="toolsTitle" data-view="menu" hidden>
+      <div class="tools__grip" aria-hidden="true"></div>
+      <div class="tools__head">
+        <button class="tools__back" id="btnToolsBack" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Ferramentas</span></button>
+        <h2 id="toolsTitle">Ferramentas de ensaio</h2>
+        <button class="icon-btn" id="btnToolsClose" type="button" aria-label="Fechar ferramentas"><svg class="ico"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="tv" data-v="menu">
+        <ul class="tmenu">
+          <li><button class="trow" type="button" data-go="ab"><svg class="ico trow__ico" aria-hidden="true"><use href="#i-repeat"/></svg><span class="trow__lbl">Repetir trecho A–B</span><span class="trow__val" id="tvAB"></span><svg class="ico trow__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></li>
+          <li><button class="trow" type="button" data-go="speed"><svg class="ico trow__ico" aria-hidden="true"><use href="#i-gauge"/></svg><span class="trow__lbl">Velocidade</span><span class="trow__val" id="tvSpeed">1x</span><svg class="ico trow__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></li>
+          <li><button class="trow" type="button" data-go="font"><svg class="ico trow__ico" aria-hidden="true"><use href="#i-type"/></svg><span class="trow__lbl">Tamanho da letra</span><span class="trow__val" id="tvFont">100%</span><svg class="ico trow__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></li>
+          <li><button class="trow" type="button" id="tFocus"><svg class="ico trow__ico" aria-hidden="true"><use href="#i-focus"/></svg><span class="trow__lbl">Modo foco</span><span class="trow__val"></span><svg class="ico trow__go" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></li>
+          <li id="tWakeRow" hidden><div class="trow trow--switch"><svg class="ico trow__ico" aria-hidden="true"><use href="#i-sun"/></svg><span class="trow__lbl" id="wakeLbl">Manter tela ligada</span><button class="switch" id="btnWake" type="button" role="switch" aria-checked="false" aria-labelledby="wakeLbl"><span></span></button></div></li>
+          <li><div class="trow trow--switch"><svg class="ico trow__ico" aria-hidden="true"><use href="#i-shuffle"/></svg><span class="trow__lbl" id="shufLbl">Ordem aleatória</span><button class="switch" id="btnShuffleT" type="button" role="switch" aria-checked="false" aria-labelledby="shufLbl"><span></span></button></div></li>
+          <li><button class="trow" type="button" id="tFav" aria-pressed="false"><svg class="ico trow__ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="trow__lbl" id="tFavLbl">Favoritar música</span><span class="trow__val" id="tvFav"></span><span></span></button></li>
+        </ul>
+        <p class="tool__hint tmenu__msg" id="toolsMsg" aria-live="polite"></p>
+        <div class="tools__reset">
+          <button class="text-btn text-btn--ghost" id="btnResetTools" type="button">Restaurar padrão</button>
+          <span class="tool__hint">Velocidade 1x, sem trecho repetindo e letra em 100%.</span>
+        </div>
+      </div>
+
+      <div class="tv" data-v="speed" hidden>
+        <div class="vel">
+          <output class="vel__val" id="speedVal" aria-live="polite">1,00x</output>
+          <div class="vel__row">
+            <button class="vel__btn" id="speedMinus" type="button" aria-label="Mais lento">−</button>
+            <input class="vel__range" id="speedRange" type="range" min="0.5" max="2" step="0.05" value="1" aria-label="Velocidade da reprodução">
+            <button class="vel__btn" id="speedPlus" type="button" aria-label="Mais rápido">+</button>
+          </div>
+          <div class="seg vel__chips" id="speedSeg" role="radiogroup" aria-label="Velocidades prontas"></div>
+        </div>
+        <p class="tool__hint" id="pitchHint"></p>
+      </div>
+
+      <div class="tv" data-v="font" hidden>
+        <div class="tfont" role="group" aria-label="Tamanho da letra">
+          <button class="tfont__btn" id="tFontDown" type="button" aria-label="Diminuir letra">A−</button>
+          <strong class="tfont__val" id="tFontVal" aria-live="polite">100%</strong>
+          <button class="tfont__btn tfont__btn--big" id="tFontUp" type="button" aria-label="Aumentar letra">A+</button>
+        </div>
+        <p class="tool__hint">Vale para todas as músicas. Também dá para usar A− e A+ ao lado do título.</p>
+      </div>
+
+      <div class="tv tv--ab" data-v="ab" hidden>
+        <p class="ab__song" id="abSong"></p>
+        <div class="wave" id="wave">
+          <canvas id="waveCv" aria-hidden="true"></canvas>
+          <button class="wave__h" id="hA" type="button" aria-label="Início do trecho (A). Use as setas para ajustar." hidden><span>A</span></button>
+          <button class="wave__h" id="hB" type="button" aria-label="Fim do trecho (B). Use as setas para ajustar." hidden><span>B</span></button>
+        </div>
+        <div class="wave__times"><span id="waveIni">0:00</span><button class="wave__zoom" id="waveZoom" type="button" hidden>Ver música inteira</button><span id="waveFim">0:00</span><span id="abDur" hidden></span></div>
+        <div class="ab-cards">
+          <div class="ab-card">
+            <label class="ab-card__lbl" for="abIni">Início · A</label>
+            <input class="ab-card__t" id="abIni" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="—:—">
+            <div class="ab-card__btns"><button class="ab-step" id="aMinus" type="button" aria-label="Início 1 segundo antes">−</button><button class="ab-step" id="aPlus" type="button" aria-label="Início 1 segundo depois">+</button></div>
+            <button class="ab-card__now" id="btnSetA" type="button">Marcar agora</button>
+          </div>
+          <div class="ab-card">
+            <label class="ab-card__lbl" for="abFim">Fim · B</label>
+            <input class="ab-card__t" id="abFim" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="—:—">
+            <div class="ab-card__btns"><button class="ab-step" id="bMinus" type="button" aria-label="Fim 1 segundo antes">−</button><button class="ab-step" id="bPlus" type="button" aria-label="Fim 1 segundo depois">+</button></div>
+            <button class="ab-card__now" id="btnSetB" type="button">Marcar agora</button>
+          </div>
+        </div>
+        <p class="ab__len" id="abLen" aria-live="polite"></p>
+        <div class="ab__ctl">
+          <button class="icon-btn ab__skip" id="abBack10" type="button" aria-label="Voltar 10 segundos"><svg class="ico"><use href="#i-back10"/></svg></button>
+          <button class="ab__play" id="abPlay" type="button" aria-label="Reproduzir"><svg class="ico"><use href="#i-play"/></svg></button>
+          <button class="icon-btn ab__skip" id="abFwd10" type="button" aria-label="Avançar 10 segundos"><svg class="ico"><use href="#i-fwd10"/></svg></button>
+        </div>
+        <button class="ab__go" id="abGo" type="button" aria-pressed="false" disabled><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span id="abGoTxt">Ativar repetição</span></button>
+        <button class="text-link ab__clear" id="btnClearAB" type="button">Limpar marcações</button>
+        <p class="tool__hint ab-msg" id="abMsg" aria-live="polite"></p>
+        <span id="abNow" hidden></span>
+      </div>
+
+      <div class="tool" id="voiceTool" hidden>
+        <h3 class="tool__label" id="voiceLabel">Vozes</h3>
+        <div class="seg" id="voiceSeg" role="radiogroup" aria-labelledby="voiceLabel"></div>
+      </div>
+      <div hidden>
+        <button class="switch" id="btnAuto" type="button" role="switch" aria-checked="true" aria-label="Rolagem automática"><span></span></button>
+        <button id="btnSyncDown" type="button">−100 ms</button><span id="syncVal">0 ms</span><button id="btnSyncUp" type="button">+100 ms</button><button id="btnSyncReset" type="button">Restaurar</button>
+      </div>
+    </section>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="js/lyrics.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>

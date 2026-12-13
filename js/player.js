@@ -174,7 +174,7 @@
     pintarMarcas(); pintarMini();
     if (!$('tools').hidden && $('tools').dataset.view === 'ab') $('abSong').textContent = track.titulo;
     $('demoBadge').hidden = !track.demo;
-    document.title = track.titulo + ' — Material de Estudo Praise 26';
+    tituloAba();
     if (home.classList.contains('is-hidden')) history.replaceState(history.state, '', '?musica=' + encodeURIComponent(track.id));
     $('seek').value = 0; setFill($('seek'), 0);
     $('timeCur').textContent = '0:00'; $('timeDur').textContent = '0:00';
@@ -1323,11 +1323,16 @@
     document.body.classList.add(cls); clearTimeout(entraTimer);
     entraTimer = setTimeout(() => document.body.classList.remove(cls), 450);
   }
+  // título da aba: na página inicial, o nome do site; o nome da música só com o player aberto
+  function tituloAba() {
+    const t = st.tracks[st.index];
+    document.title = (t && home.classList.contains('is-hidden')) ? t.titulo + ' — Material de Estudo Praise 26' : 'Material de Estudo — Renascer Praise 26';
+  }
   function hideHome() {
     animarEntrada('entra-player');
     document.body.classList.add('em-player');
     app.classList.remove('no-choice');
-    home.classList.add('is-hidden'); home.setAttribute('aria-hidden', 'true');
+    home.classList.add('is-hidden'); home.setAttribute('aria-hidden', 'true'); tituloAba();
     // botão Voltar do celular/navegador traz de volta a lista
     const t = st.tracks[st.index], q = t ? '?musica=' + encodeURIComponent(t.id) : location.search;
     if (!history.state || history.state.view !== 'letra') history.pushState({ view: 'letra' }, '', q);
@@ -1343,7 +1348,7 @@
   function showHome() {
     if (app.classList.contains('is-immersive')) return;
     animarEntrada('entra-home');
-    home.classList.remove('is-hidden'); home.removeAttribute('aria-hidden');
+    home.classList.remove('is-hidden'); home.removeAttribute('aria-hidden'); tituloAba();
     document.body.classList.remove('em-player');
     if (location.search) history.replaceState(history.state, '', location.pathname);
     updateContinue(); pintarMini();
@@ -1427,7 +1432,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v14');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v15');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

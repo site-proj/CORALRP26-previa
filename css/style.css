@@ -1580,7 +1580,6 @@ body.entra-player .player { animation: controlesEntram 380ms var(--ease-out) bot
 @media (max-width: 600px) { .home__banner { aspect-ratio: 16 / 9; background-position: 78% 50%; border-radius: 16px; } }
 /* celular e tablet pequeno: versões leves das fotos */
 @media (max-width: 900px) {
-  .home.com-arte .home__arte-img, .home.com-arte .home__arte-fundo { background-image: url("../assets/images/abertura-remember-960.webp"); }
   .home__banner { background-image: url("../assets/images/banner-xxvi-800.webp"); }
 }
 /* abaixo da foto o fundo é preto quente contínuo (sem segunda imagem), com luz ambiente bem leve nas bordas */

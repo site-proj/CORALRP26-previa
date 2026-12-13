@@ -1,9 +1,9 @@
 // Material de Estudo Praise 26 — funciona sem internet.
 // Páginas/letras: rede primeiro (sempre a versão nova), cópia guardada se estiver sem internet.
 // Músicas: só ficam no aparelho quando a pessoa toca em "Baixar músicas"; o player lê do aparelho, inclusive em trechos (Range).
-const APP = 'praise26previa-app-v4';
+const APP = 'praise26previa-app-v5';
 const AUDIO = 'praise26-audio';
-const BASE = ['./', 'index.html', 'css/style.css', 'js/lyrics.js', 'js/player.js', 'data/repertorio.json', 'data/ondas.json', 'manifest.webmanifest',
+const BASE = ['./', 'index.html', 'css/style.css', 'js/lyrics.js', 'js/player.js', 'js/intro.js', 'data/repertorio.json', 'data/ondas.json', 'manifest.webmanifest',
   'assets/images/marca-renascer-praise26.webp', 'assets/images/background-palco.webp', 'assets/images/abertura-remember.webp', 'assets/images/abertura-remember-960.webp', 'assets/images/titulo-rp.webp', 'assets/images/titulo-xxvi.webp', 'assets/images/banner-xxvi.webp', 'assets/images/banner-xxvi-800.webp', 'assets/images/logo-louvor.webp', 'assets/images/icone-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -52,6 +52,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // YouTube, fontes etc.: deixa com o navegador
+  if (/\/assets\/video\//i.test(url.pathname)) return; // vídeo da abertura: o navegador busca por partes (Range) sem passar pelo cache
   if (/\/assets\/audio\/.+\.mp3$/i.test(url.pathname)) { e.respondWith(deAudio(req)); return; }
   e.respondWith(redePrimeiro(req));
 });

@@ -3,7 +3,13 @@
 <head>
   <meta name="robots" content="noindex, nofollow">
   <style>/* sem clarão branco */html,body{background:#100B09;color:#FAF7F5}</style>
-  <script>try{if(!sessionStorage.getItem("rp26:abertura")&&!/[?&]musica=/.test(location.search))document.documentElement.classList.add("abertura-anim")}catch(e){}</script>
+  <script>/* abertura: vídeo (1ª vez na sessão) ou animação leve; nunca em link de música, rota interna, movimento reduzido ou economia de dados */
+  (function(){var r=document.documentElement,q=location.search,ss=null;try{ss=sessionStorage}catch(e){}
+  var direto=/[?&]musica=/.test(q)||!!location.hash,forca=/[?&]intro=1(&|$)/.test(q);
+  var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches,c=navigator.connection||{},leve=c.saveData||/(^|-)2g$/.test(c.effectiveType||"");
+  var visto=false;try{visto=!!(ss&&ss.getItem("rp26_intro_played_v1"))}catch(e){}
+  if(!direto&&!calmo&&!leve&&ss&&(forca||!visto)){r.classList.add("intro-on");return}
+  try{if(ss&&!ss.getItem("rp26:abertura")&&!direto)r.classList.add("abertura-anim")}catch(e){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100B09">
@@ -34,6 +40,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/images/background-palco.webp">
+  <link rel="preload" as="image" href="assets/images/abertura-remember.webp" media="(min-width: 901px)">
+  <link rel="preload" as="image" href="assets/images/abertura-remember-960.webp" media="(max-width: 900px)">
+  <link rel="preload" as="image" href="assets/images/titulo-rp.webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -102,6 +111,9 @@
     </header>
 
     <section class="home com-arte" id="home" aria-label="Início — repertório">
+      <div class="intro" id="intro" aria-hidden="true"><i class="intro__fundo"></i><video class="intro__video" id="introVideo" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video><i class="intro__escuro"></i><i class="intro__luz" id="introLuz"></i></div>
+      <button class="intro__pular" id="introPular" type="button" aria-label="Pular abertura"><span>Pular</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+      <script src="js/intro.js"></script>
       <div class="home__bar" id="homeBar">
         <button class="home__up" id="homeUp" type="button" aria-label="Voltar ao início"><svg class="ico"><use href="#i-chevron-left"/></svg></button>
         <img class="home__logo" id="homeLogo" src="assets/images/marca-renascer-praise26.webp" width="1183" height="476" alt="Renascer Praise 26 — Remember">

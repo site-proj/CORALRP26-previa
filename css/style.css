@@ -1615,3 +1615,30 @@ html.abertura-anim .home .home__remember { animation: marcaRem 850ms var(--ease-
   .home__remember { font-size: clamp(18px, 1.85vw, 34px); }
   .home__marca { row-gap: clamp(16px, 1.5vw, 26px); }
 }
+
+/* ---------- Abertura cinematográfica (vídeo + luz dourada → página inicial) ---------- */
+.intro, .intro__pular { display: none; }
+html.intro-on .home { z-index: 1000; overflow: hidden; }
+html.intro-on .intro { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
+  z-index: 1; isolation: isolate; background: transparent; contain: strict; }
+.intro > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro__fundo { background: #100B09; }
+.intro__video { object-fit: cover; opacity: 0; background: #100B09; }
+.intro__escuro { opacity: 0; background:
+  radial-gradient(ellipse min(62vw, 760px) clamp(90px, 16vh, 170px) at 50% var(--my, 46%), rgba(16, 11, 9, .5) 0%, rgba(16, 11, 9, .28) 55%, rgba(16, 11, 9, 0) 100%),
+  radial-gradient(ellipse 90% 70% at 50% 46%, rgba(16, 11, 9, 0) 35%, rgba(16, 11, 9, .55) 100%); }
+.intro__luz { opacity: 0; mix-blend-mode: screen; transform-origin: var(--ox, 50%) var(--oy, 48%); will-change: transform, opacity;
+  background: radial-gradient(ellipse at var(--ox, 50%) var(--oy, 48%), rgba(255, 244, 205, .95) 0%, rgba(255, 224, 163, .72) 10%, rgba(255, 182, 92, .42) 25%, rgba(255, 138, 50, .20) 42%, rgba(255, 101, 4, .07) 58%, transparent 78%); }
+/* a página real fica montada por baixo, só invisível até sua vez */
+html.intro-on .home__marca, html.intro-on .home__tag, html.intro-on .home__actions > *, html.intro-on .louvor-sig--hero,
+html.intro-on .home__more, html.intro-on .home__list, html.intro-on .home__bar { opacity: 0; }
+html.intro-on .home__intro { pointer-events: none; }
+html.intro-on .intro__pular { display: inline-flex; align-items: center; gap: 4px; position: fixed; z-index: 5;
+  top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px));
+  min-height: 44px; min-width: 44px; padding: 0 12px 0 16px; border-radius: 999px; cursor: pointer;
+  font: 500 13px/1 var(--font); color: #FAF7F5; background: rgba(16, 11, 9, .55); border: 1px solid rgba(255, 255, 255, .12);
+  animation: pularEntra 300ms ease 400ms both; }
+html.intro-on .intro__pular .ico { width: 16px; height: 16px; }
+@media (hover: hover) { html.intro-on .intro__pular:hover { background: rgba(16, 11, 9, .75); } }
+html.intro-on .intro__pular:focus-visible { outline: 2px solid var(--brand-primary, #F58239); outline-offset: 2px; }
+@keyframes pularEntra { from { opacity: 0; } to { opacity: 1; } }

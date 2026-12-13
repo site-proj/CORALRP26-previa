@@ -8,7 +8,10 @@
   var direto=/[?&]musica=/.test(q)||!!location.hash,forca=/[?&]intro=1(&|$)/.test(q);
   var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches,c=navigator.connection||{},leve=c.saveData||/(^|-)2g$/.test(c.effectiveType||"");
   var visto=false;try{visto=!!(ss&&ss.getItem("rp26_intro_played_v1"))}catch(e){}
-  if(!direto&&!calmo&&!leve&&ss&&(forca||!visto)){r.classList.add("intro-on");return}
+  if(!direto&&!calmo&&!leve&&ss&&(forca||!visto)){r.classList.add("intro-on");
+    /* o vídeo começa a baixar já aqui, em paralelo com CSS e fontes (um arquivo só: vertical ou 16:9) */
+    try{var ret=innerHeight>innerWidth,v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";
+    v.src="assets/video/intro-"+(ret?"mobile":"desktop")+".mp4";window.__rp26intro={v:v,ret:ret,ini:performance.now()}}catch(e){}return}
   try{if(ss&&!ss.getItem("rp26:abertura")&&!direto)r.classList.add("abertura-anim")}catch(e){}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

@@ -14,12 +14,14 @@
   if (!box || !video) { raiz.classList.remove('intro-on'); return; }
 
   // só um arquivo: retrato → versão vertical; paisagem → 16:9
-  var retrato = innerHeight > innerWidth;
+  // o <head> já criou o vídeo e começou o download; aqui ele só entra no lugar da camada (mover não reinicia o carregamento)
+  var pre = window.__rp26intro, inicio = pre ? pre.ini : performance.now();
+  var retrato = pre ? pre.ret : innerHeight > innerWidth;
+  if (pre && pre.v) { pre.v.className = video.className; pre.v.id = video.id; pre.v.setAttribute('disablepictureinpicture', ''); pre.v.setAttribute('disableremoteplayback', ''); video.replaceWith(pre.v); video = pre.v; }
   var VW = retrato ? 540 : 1280, VH = retrato ? 960 : 720;
   var ORIGEM = retrato ? [0.36, 0.47] : [0.47, 0.47];   // centro do palco no último trecho da panorâmica
   video.muted = true; video.defaultMuted = true; video.playsInline = true;
-  video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
-  video.src = 'assets/video/intro-' + (retrato ? 'mobile' : 'desktop') + '.mp4';
+  if (!pre) { video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.src = 'assets/video/intro-' + (retrato ? 'mobile' : 'desktop') + '.mp4'; }
 
   function posicionaLuz() {   // ponto do palco no vídeo (object-fit: cover) → pixels da tela
     var W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight, s = Math.max(W / VW, H / VH);
@@ -100,8 +102,8 @@
   function tecla(e) { if (e.key === 'Escape') encerra(true); }
   function aba() { if (document.hidden) encerra(true); }   // trocou de aba: não reinicia, só libera a página
 
-  // se em ~1 s o vídeo não começou, a página aparece sem a abertura
-  var limite = setTimeout(function () { if (!comecou) encerra(true); }, 1000);
+  // se o vídeo não começou ~1,2 s depois de pedido, a página aparece sem a abertura
+  var limite = setTimeout(function () { if (!comecou) encerra(true); }, Math.max(200, 1200 - (performance.now() - inicio)));
   video.addEventListener('error', function () { encerra(true); });
   video.addEventListener('waiting', function () { if (comecou) { clearTimeout(espera); espera = setTimeout(function () { if (video.readyState < 3 && !video.ended) encerra(true); }, 700); } });
   video.addEventListener('playing', function () { clearTimeout(espera); });
@@ -111,6 +113,7 @@
   document.addEventListener('keydown', tecla);
   document.addEventListener('visibilitychange', aba);
   addEventListener('resize', posicionaLuz);
-  var p = video.play();
-  if (p && p.catch) p.catch(function () { encerra(true); });   // autoplay bloqueado → página direto
+  // o play só sai com a página montada: assim o 1º quadro do vídeo é o instante zero da timeline
+  function toca() { if (acabou) return; var p = video.play(); if (p && p.catch) p.catch(function () { encerra(true); }); }   // autoplay bloqueado → página direto
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', toca, { once: true }); else toca();
 })();

@@ -164,7 +164,7 @@
     ctx.globalAlpha = 1;
   }
 
-  var montado = false, artImg = null, fotoAnim = null;
+  var montado = false, artImg = null, fotoAnim = null, desf = null;
   function monta() {
     if (montado) return; montado = true;
     ajusta();   // agora a marca já está no lugar: o foco da luz passa a ser o centro dela
@@ -216,6 +216,10 @@
     for (var i = 0; i < acoes.length; i++) sobe(acoes[i], 4750, 5150, 8);
     surge($('.louvor-sig--hero'), 4800, 5200); surge($('.home__more'), 4800, 5200); surge($('.home__list'), 4800, 5200); surge($('.home__bar'), 4800, 5200);
     artImg = $('.home__arte-img');
+    // atrás do flare a foto aparece levemente desfocada e entra em foco quando a luz se dissipa
+    // (cópia já desfocada por cima, só a opacidade anima: sem filtro ao vivo, sem trancos)
+    if (artImg) { desf = document.createElement('i'); desf.className = 'home__arte-desfoque'; artImg.appendChild(desf);
+      anima(desf, [[0, { opacity: 1 }, 'linear'], [4300, { opacity: 1 }, E_FADE], [4900, { opacity: 0 }]]); }
   }
   function posiciona(t) { for (var i = 0; i < anims.length; i++) anims[i].currentTime = Math.min(FIM, t); }
   // continuidade: a foto oficial respira 1,00 → 1,02 em 12 s, uma vez, ancorada no rosto; para se a pessoa navegar
@@ -260,7 +264,7 @@
     var some = function () {
       try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {}
       try { cv.width = cv.height = 0; } catch (e) {}
-      box.remove(); if (pular) pular.remove();
+      box.remove(); if (pular) pular.remove(); if (desf) { desf.remove(); desf = null; }
     };
     if (rapido) {        // pular / falha: tudo vai para a posição definitiva em ≤200 ms, sem resíduo
       for (var i = 0; i < anims.length; i++) anims[i].cancel();

@@ -1842,3 +1842,7 @@ html.intro-on .home__marca > * { opacity: 0; }
   .home__banner { transform: none; filter: none; }
   .home__banner-texto { opacity: 1; transform: none; }
 }
+
+/* abertura: cópia desfocada da foto, por cima dela, só enquanto o flare passa (intro.js cria e remove) */
+.home.com-arte .home__arte-desfoque { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: url("../assets/images/abertura-remember-desfoque.webp") center top / cover no-repeat; }

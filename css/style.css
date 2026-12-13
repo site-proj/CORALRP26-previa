@@ -1591,3 +1591,7 @@ body.entra-player .player { animation: controlesEntram 380ms var(--ease-out) bot
 .home.com-arte .home__xxvi { display: block; width: clamp(120px, 24vw, 210px); height: auto; margin: 0 auto 12px; opacity: .9; mix-blend-mode: screen; }
 html.abertura-anim .home .home__xxvi { animation: sobe8 700ms var(--ease-out) 650ms both; }
 @media (prefers-reduced-motion: reduce) { html.abertura-anim .home .home__xxvi { animation: none; } }
+/* XXVI na mesma linha de RENASCER PRAISE quando há espaço à direita (computador/tablet largo) */
+.home__xxvi-linha { display: none; }
+.home.com-arte.xxvi-na-linha .home__xxvi-linha { display: block; position: absolute; width: auto; opacity: .95; mix-blend-mode: screen; }
+.home.com-arte.xxvi-na-linha .home__xxvi { display: none; }

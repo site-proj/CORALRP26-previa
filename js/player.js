@@ -1267,8 +1267,24 @@
       // abertura com a arte do Remember: a arte já traz o nome; o logo só aparece na barra ao rolar
       const artH = Math.round(Math.min(util * 0.96, W * 1.3, 1100)); // celular: corta as laterais e mantém o título inteiro
       // a foto (1672×884) cobre a largura e a altura da área; o REMEMBER da arte termina em ~60% da altura da foto desenhada
-      const fotoH = 884 * Math.max(W / 1672, artH / 884);
+      // XXVI na mesma linha de RENASCER PRAISE, conjunto centralizado na tela.
+      // Na foto (1672×884) o título vai de x 523 a 1136, maiúsculas em y 417–467; com o XXVI o conjunto vai até ~1323.
+      // Para centralizar, a foto desliza 87 unidades para a esquerda e amplia o mínimo para não sobrar borda.
+      const SHIFT = 87, XXV_X = 1158;
+      const escL = Math.max(W / (1672 - 2 * SHIFT), artH / 884);
+      const x0L = (W - 1672 * escL) / 2 - SHIFT * escL;
+      const xxH = 50 * escL * 263 / 247, xxW = xxH * 814 / 263, xxL = x0L + XXV_X * escL;
+      const cabe = W >= 700 && xxL + xxW <= W - 16 && xxL >= 0;
+      const esc = cabe ? escL : Math.max(W / 1672, artH / 884);
+      const fotoH = 884 * esc;
       const introTop = Math.round(Math.max(artH * 0.64, fotoH * 0.605 + 6));
+      home.classList.toggle("xxvi-na-linha", cabe);
+      const xl = $("xxviLinha"), artImg = homeHero.querySelector(".home__arte-img");
+      if (cabe) {
+        artImg.style.backgroundSize = Math.round(1672 * escL) + "px auto";
+        artImg.style.backgroundPosition = Math.round(x0L) + "px 0";
+        xl.style.left = Math.round(xxL) + "px"; xl.style.top = Math.round(417 * escL - xxH * 8 / 263) + "px"; xl.style.height = Math.round(xxH) + "px";
+      } else { artImg.style.backgroundSize = ""; artImg.style.backgroundPosition = ""; }
       const heroH = Math.max(introTop + introH + 28, artH) - barH;
       homeHero.style.height = Math.round(heroH) + "px";
       homeHero.style.setProperty("--arte-h", artH + "px");
@@ -1436,7 +1452,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v2');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v3');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

@@ -1,7 +1,7 @@
 // Material de Estudo Praise 26 — funciona sem internet.
 // Páginas/letras: rede primeiro (sempre a versão nova), cópia guardada se estiver sem internet.
 // Músicas: só ficam no aparelho quando a pessoa toca em "Baixar músicas"; o player lê do aparelho, inclusive em trechos (Range).
-const APP = 'praise26previa-app-v18';
+const APP = 'praise26previa-app-v19';
 const AUDIO = 'praise26-audio';
 const BASE = ['./', 'index.html', 'css/style.css', 'js/lyrics.js', 'js/player.js', 'js/intro.js', 'data/repertorio.json', 'data/ondas.json', 'manifest.webmanifest',
   'assets/images/marca-renascer-praise26.webp', 'assets/images/background-palco.webp', 'assets/images/abertura-remember.webp', 'assets/images/abertura-remember-desfoque.webp', 'assets/images/titulo-rp.webp', 'assets/images/titulo-xxvi.webp', 'assets/images/banner-xxvi.webp', 'assets/images/banner-xxvi-800.webp', 'assets/images/logo-louvor.webp', 'assets/images/icone-192.png'];
@@ -36,7 +36,10 @@ async function deAudio(req) {
 async function redePrimeiro(req) {
   const cache = await caches.open(APP);
   try {
-    const r = await fetch(req);
+    // página, CSS, JS e dados: sempre confere com o servidor (ignora a cópia de 10 min do navegador),
+    // assim uma versão nova aparece no primeiro recarregamento; vídeo e imagens seguem normais
+    const u = new URL(req.url), pagina = u.origin === location.origin && /(\/|\.html|\.css|\.js|\.json|\.webmanifest)$/.test(u.pathname);
+    const r = await (pagina ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req));
     if (r && r.ok && r.type === 'basic') cache.put(req, r.clone());
     return r;
   } catch (e) {

@@ -219,7 +219,7 @@
     // atrás do flare a foto aparece levemente desfocada e entra em foco quando a luz se dissipa
     // (cópia já desfocada por cima, só a opacidade anima: sem filtro ao vivo, sem trancos)
     if (artImg) { desf = document.createElement('i'); desf.className = 'home__arte-desfoque'; artImg.appendChild(desf);
-      anima(desf, [[0, { opacity: 1 }, 'linear'], [4300, { opacity: 1 }, E_FADE], [4900, { opacity: 0 }]]); }
+      anima(desf, [[0, { opacity: 1 }, 'linear'], [4550, { opacity: 1 }, E_FADE], [5200, { opacity: 0 }]]); }
   }
   function posiciona(t) { for (var i = 0; i < anims.length; i++) anims[i].currentTime = Math.min(FIM, t); }
   // continuidade: a foto oficial respira 1,00 → 1,02 em 12 s, uma vez, ancorada no rosto; para se a pessoa navegar

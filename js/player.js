@@ -81,6 +81,7 @@
       $('homeContinue').hidden = false;
       $('homeContinueName').textContent = st.tracks[i].titulo + (pos0 > 5 ? ' · ' + Lyrics.formatClock(pos0) : '');
     }
+    pintarRepCont();
     const pedida = new URLSearchParams(location.search).get('musica');
     const j = pedida ? st.tracks.findIndex((t) => t.id === pedida) : -1;
     if (j >= 0) {
@@ -997,15 +998,13 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'home-song'; b.dataset.index = i; b.style.setProperty('--i', i);
       b.innerHTML = '<span class="home-song__lead"><span class="home-song__num"></span></span>' +
-        '<span class="home-song__capa-box">' + (t.capa ? '<img class="home-song__capa" alt="" width="56" height="56" decoding="async">' : '') +
-        '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
+        // sem capa: no lugar, uma animação de áudio (barras); forte só na música que está tocando
+        '<span class="home-song__capa-box home-song__onda" aria-hidden="true"><span class="onda"><i></i><i></i><i></i><i></i><i></i></span></span>' +
         '<span class="home-song__main"><span class="home-song__title"></span><span class="home-song__sub"></span></span>' +
         '<span class="home-song__favslot" aria-hidden="true"></span>' +
         '<span class="home-song__dur"></span><span class="home-song__go" aria-hidden="true"><svg class="ico"><use href="#' + (t.audio ? 'i-play' : 'i-lyrics') + '"/></svg></span>';
       b.querySelector('.home-song__num').textContent = i + 1;
       b.querySelector('.home-song__title').textContent = t.titulo;
-      const capa = b.querySelector('.home-song__capa');
-      if (capa) { capa.loading = i < 6 ? 'eager' : 'lazy'; capa.src = t.capa; }   // capa ligada ao id da música (repertorio.json), não à posição
       if (!t.audio) b.classList.add('home-song--letra');
       // duração real (medida do arquivo); sem áudio, não inventa
       if (t.duracao > 0) b.querySelector('.home-song__dur').textContent = Lyrics.formatClock(t.duracao); // sem duração: a célula fica vazia para o play não sair da coluna
@@ -1105,6 +1104,8 @@
     document.querySelectorAll('[data-prog="bar"]').forEach((el) => { el.style.width = pct + '%'; });
     ['progCard', 'progCardQ'].forEach((id) => $(id).setAttribute('aria-label', 'Meu progresso: ' + sub + ', ' + pct + '%. Abrir.'));
     document.querySelectorAll('[data-cnt]').forEach((el) => { el.textContent = c[el.dataset.cnt]; });
+    const AN = 2 * Math.PI * 20;   // anel pequeno do card: anima só a diferença (transição do CSS)
+    document.querySelectorAll('[data-prog="anel"]').forEach((el) => { el.style.strokeDasharray = AN.toFixed(2); el.style.strokeDashoffset = (AN * (1 - pct / 100)).toFixed(2); el.classList.toggle('is-zero', pct === 0); });
     const fg = $('ringFg');
     fg.style.strokeDasharray = RING_C.toFixed(2);
     fg.style.strokeDashoffset = (RING_C * (1 - pct / 100)).toFixed(2);
@@ -1426,7 +1427,25 @@
     // volta mostrando a lista (o logo já pequeno)
     requestAnimationFrame(() => { layoutHome(); if (homeScrollSalvo > homeGeo.range) home.scrollTop = homeScrollSalvo; else if (home.scrollTop < homeGeo.range) home.scrollTop = $('homeListWrap').offsetTop - homeBar.offsetHeight + 4; onHomeScroll(); });
   }
+  /* card "Continue de onde parou": só com histórico real (já tocou algo); dados vêm do que está salvo neste aparelho */
+  function pintarRepCont() {
+    const c = $('repCont'); if (!c) return;
+    const jaEscolheu = !app.classList.contains('no-choice');
+    const t = jaEscolheu ? st.tracks[st.index] : st.tracks.find((x) => x.id === prefs.last);
+    const some = !prefs.tocou || !t || !t.audio || (jaEscolheu && !audio.paused);
+    c.hidden = some; $('repTopo').classList.toggle('so-progresso', some);
+    if (some) return;
+    const pos = jaEscolheu ? audio.currentTime : (prefs.pos[t.id] || 0);
+    const dur = t.duracao || (jaEscolheu && isFinite(audio.duration) ? audio.duration : 0);
+    $('repContNome').textContent = t.titulo;
+    $('repContTempo').textContent = Lyrics.formatClock(pos) + (dur ? ' / ' + Lyrics.formatClock(dur) : '');
+    $('repContBarra').style.width = (dur ? Math.min(100, pos / dur * 100) : 0).toFixed(1) + '%';
+    const foto = t.capaLarga || t.capa || '', img = $('repContFoto');
+    if (img.getAttribute('src') !== foto) img.src = foto;
+    c.setAttribute('aria-label', 'Continuar ensaio: ' + t.titulo + ', parado em ' + Lyrics.formatClock(pos) + (dur ? ' de ' + Lyrics.formatClock(dur) : ''));
+  }
   function updateContinue() {
+    pintarRepCont();
     const t = st.tracks[st.index];
     const b = $('homeContinue');
     const jaEscolheu = !app.classList.contains('no-choice');
@@ -1504,7 +1523,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v20');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v21');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {
@@ -1525,6 +1544,7 @@
   else $('btnOffline').hidden = true;
 
   $('homeContinue').addEventListener('click', () => { hideHome(); if (st.tracks[st.index] && st.tracks[st.index].audio && audio.paused) togglePlay(); });
+  $('repCont').addEventListener('click', () => { hideHome(); if (st.tracks[st.index] && st.tracks[st.index].audio && audio.paused) togglePlay(); });   // mesmo áudio, mesma posição salva
   $('btnHome').addEventListener('click', goHome);
   $('btnHome2').addEventListener('click', goHome);
 

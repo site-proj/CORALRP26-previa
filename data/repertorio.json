@@ -8,7 +8,8 @@
       "texto": "assets/lyrics/01-celebramos.txt",
       "capa": "assets/images/covers/01-celebramos.webp",
       "naipes": {},
-      "duracao": 352
+      "duracao": 352,
+      "capaLarga": "assets/images/covers/wide/01-celebramos.webp"
     },
     {
       "id": "povo-apostolico",
@@ -17,7 +18,8 @@
       "texto": "assets/lyrics/02-povo-apostolico.txt",
       "capa": "assets/images/covers/02-povo-apostolico.webp",
       "naipes": {},
-      "duracao": 256
+      "duracao": 256,
+      "capaLarga": "assets/images/covers/wide/02-povo-apostolico.webp"
     },
     {
       "id": "conheco-o-nome",
@@ -26,7 +28,8 @@
       "texto": "assets/lyrics/03-conheco-o-nome.txt",
       "capa": "assets/images/covers/03-conheco-o-nome.webp",
       "naipes": {},
-      "duracao": 353
+      "duracao": 353,
+      "capaLarga": "assets/images/covers/wide/03-conheco-o-nome.webp"
     },
     {
       "id": "com-teu-fogo",
@@ -35,7 +38,8 @@
       "texto": "assets/lyrics/04-com-teu-fogo.txt",
       "capa": "assets/images/covers/04-com-teu-fogo.webp",
       "naipes": {},
-      "duracao": 277
+      "duracao": 277,
+      "capaLarga": "assets/images/covers/wide/04-com-teu-fogo.webp"
     },
     {
       "id": "zero-chance",
@@ -44,7 +48,8 @@
       "texto": "assets/lyrics/textos/zero-chance.txt",
       "capa": "assets/images/covers/05-zero-chance.webp",
       "naipes": {},
-      "duracao": 224
+      "duracao": 224,
+      "capaLarga": "assets/images/covers/wide/05-zero-chance.webp"
     },
     {
       "id": "aquele",
@@ -53,7 +58,8 @@
       "texto": "assets/lyrics/textos/aquele.txt",
       "capa": "assets/images/covers/06-aquele.webp",
       "naipes": {},
-      "duracao": 313
+      "duracao": 313,
+      "capaLarga": "assets/images/covers/wide/06-aquele.webp"
     },
     {
       "id": "ele-fara",
@@ -62,7 +68,8 @@
       "texto": "assets/lyrics/textos/ele-fara.txt",
       "capa": "assets/images/covers/07-ele-fara.webp",
       "naipes": {},
-      "duracao": 325
+      "duracao": 325,
+      "capaLarga": "assets/images/covers/wide/07-ele-fara.webp"
     },
     {
       "id": "plano-perfeito",
@@ -71,7 +78,8 @@
       "texto": "assets/lyrics/textos/plano-perfeito.txt",
       "capa": "assets/images/covers/08-plano-perfeito.webp",
       "naipes": {},
-      "duracao": 464
+      "duracao": 464,
+      "capaLarga": "assets/images/covers/wide/08-plano-perfeito.webp"
     },
     {
       "id": "me-leva",
@@ -80,7 +88,8 @@
       "texto": "assets/lyrics/textos/me-leva.txt",
       "capa": "assets/images/covers/09-me-leva.webp",
       "naipes": {},
-      "duracao": 404
+      "duracao": 404,
+      "capaLarga": "assets/images/covers/wide/09-me-leva.webp"
     },
     {
       "id": "deus-do-sobrenatural",
@@ -89,7 +98,8 @@
       "texto": "assets/lyrics/textos/deus-do-sobrenatural.txt",
       "capa": "assets/images/covers/10-deus-do-sobrenatural.webp",
       "naipes": {},
-      "duracao": 375
+      "duracao": 375,
+      "capaLarga": "assets/images/covers/wide/10-deus-do-sobrenatural.webp"
     },
     {
       "id": "pelo-sangue",
@@ -97,7 +107,8 @@
       "audio": null,
       "texto": "assets/lyrics/textos/pelo-sangue.txt",
       "capa": "assets/images/covers/11-pelo-sangue.webp",
-      "naipes": {}
+      "naipes": {},
+      "capaLarga": "assets/images/covers/wide/11-pelo-sangue.webp"
     },
     {
       "id": "a-ti-a-honra",
@@ -106,7 +117,8 @@
       "texto": "assets/lyrics/textos/a-ti-a-honra.txt",
       "capa": "assets/images/covers/12-a-ti-a-honra.webp",
       "naipes": {},
-      "duracao": 407
+      "duracao": 407,
+      "capaLarga": "assets/images/covers/wide/12-a-ti-a-honra.webp"
     },
     {
       "id": "te-adoramos",
@@ -115,7 +127,8 @@
       "texto": "assets/lyrics/textos/te-adoramos.txt",
       "capa": "assets/images/covers/13-te-adoramos.webp",
       "naipes": {},
-      "duracao": 337
+      "duracao": 337,
+      "capaLarga": "assets/images/covers/wide/13-te-adoramos.webp"
     },
     {
       "id": "adorador",
@@ -124,7 +137,8 @@
       "texto": "assets/lyrics/textos/adorador.txt",
       "capa": "assets/images/covers/14-adorador.webp",
       "naipes": {},
-      "duracao": 337
+      "duracao": 337,
+      "capaLarga": "assets/images/covers/wide/14-adorador.webp"
     }
   ]
 }

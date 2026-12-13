@@ -2105,3 +2105,7 @@ html.intro-on .home__marca > * { opacity: 0; }
 /* abertura no computador: a mistura "screen" das luzes sobre vídeo + foto travava a placa de vídeo entre 4,0 e 5,1 s
    (a imagem congelava e depois pulava). Mistura normal: o brilho fica praticamente igual e sem trancos */
 .intro__luz, .intro__luzes { mix-blend-mode: normal; }
+
+/* fim da abertura sem pulo: durante a abertura a .home fica sem rolagem; ao terminar a barra do Windows (≈10 px)
+   surgia e espremia foto/marca/botões para o lado. Espaço da barra reservado desde o início */
+.home { scrollbar-gutter: stable; }

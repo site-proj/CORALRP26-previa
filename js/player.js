@@ -589,7 +589,7 @@
         for (let k = Math.floor(t0 * porSeg), kf = Math.max(k + 1, Math.ceil(t1 * porSeg)); k < kf && k < picos.length; k++) v = Math.max(v, picos[k]);
         const tm = (t0 + t1) / 2;
         const dentro = st.a != null && st.b != null && tm >= st.a && tm <= st.b;
-        g.fillStyle = dentro ? '#FFB65C' : '#947D74'; // trecho escolhido em dourado, resto em cinza quente
+        g.fillStyle = dentro ? '#FF5A2A' : '#947D74'; // trecho A–B na cor principal, resto em cinza quente
         const bh = Math.max(3, v / 100 * alto);
         g.fillRect(i * bw + bw * 0.2, meio - bh / 2, Math.max(1.5, bw * 0.6), bh);
       }
@@ -1435,7 +1435,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v6');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v7');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

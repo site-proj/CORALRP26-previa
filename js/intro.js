@@ -53,8 +53,10 @@
     anima(luz, [[3140, { opacity: 0, transform: 'scale(0.65)' }], [3570, { opacity: 1, transform: 'scale(1.05)' }, 'cubic-bezier(0.4, 0, 0.2, 1)'], [4200, { opacity: 0, transform: 'scale(1.25)' }]]);
     sobe($('.home__marca'), 2750, 420, 14);                     // a mesma marca do hero, já na posição definitiva
     sobe($('.home__tag'), 3550, 350, 8);
-    var acoes = document.querySelectorAll('.home__actions > *');
-    for (var i = 0; i < acoes.length; i++) sobe(acoes[i], i === 0 ? 3650 : 3750, 400, 10);
+    // botão principal: sobe 12px e cresce de 0,98; acessos secundários (link de ensaios, continuar ouvindo): sobem 8px
+    anima($('#homeHint'), [[3650, { opacity: 0, transform: 'translateY(12px) scale(0.98)' }], [4070, { opacity: 1, transform: 'none' }]]);
+    var acoes = document.querySelectorAll('.home__actions > :not(#homeHint)');
+    for (var i = 0; i < acoes.length; i++) sobe(acoes[i], 3750, 400, 8);
     surge($('.louvor-sig--hero'), 3850, 350);
     surge($('.home__more'), 3850, 350); surge($('.home__list'), 3850, 350); surge($('.home__bar'), 3850, 350);
   }

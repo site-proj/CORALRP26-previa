@@ -1324,6 +1324,7 @@
     const util = H - peek;
     if (home.classList.contains("com-arte")) {
       const heroH = window.rp26PosicionaArte(home, homeBar, homeHero, intro);   // mesma conta usada antes da 1ª pintura (index.html)
+      home.classList.add('pos-ok');
       homeGeo = { s0: 1, dy0: 0, range: Math.max(120, heroH * 0.7), arte: true };
       onHomeScroll();
       return;
@@ -1523,7 +1524,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v21');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v22');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

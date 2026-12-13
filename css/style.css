@@ -2097,3 +2097,7 @@ html.intro-on .home__marca > * { opacity: 0; }
 @media (hover: hover) { .home .home-song:hover .onda i { background: rgba(232, 120, 66, .85); } }
 .home-song--letra .onda i { background: rgba(255, 255, 255, .28); }
 @media (prefers-reduced-motion: reduce) { .onda i, .is-playing .home .home-song[aria-current="true"] .onda i { animation: none; } .onda i:nth-child(odd) { transform: scaleY(.45); } .onda i:nth-child(even) { transform: scaleY(.7); } }
+
+/* sem salto na abertura: a foto e a marca só aparecem depois de posicionadas (script logo após elas, no index.html).
+   O navegador pode pintar a página antes de ler o script; sem isto, elas surgiam no alto e pulavam ~150 px */
+.home.com-arte:not(.pos-ok) .home__hero { visibility: hidden; }

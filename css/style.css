@@ -1734,7 +1734,7 @@ html.intro-on .intro__pular:focus-visible { outline: 2px solid var(--brand-prima
 @media (min-width: 1024px) { .home.com-arte .home__marca { --rpw: min(50vw, 1050px); } }
 .home.com-arte .home__marca-xx { grid-area: xx; height: calc(var(--rph) * .8) !important; width: auto; max-width: none; margin-bottom: 10px; }
 .home.com-arte .home__marca-rp { grid-area: rp; height: var(--rph) !important; width: auto; max-width: none; }
-.home.com-arte .home__remember { grid-area: rem; font: 500 calc(var(--rph) * .419)/1 var(--font); letter-spacing: .5em; margin: 14px -.5em 0 0; color: #FAF7F5; text-transform: uppercase; }
+.home.com-arte .home__remember { grid-area: rem; font: 300 calc(var(--rph) * .419)/1 var(--font); letter-spacing: .5em; margin: 14px -.5em 0 0; color: #FAF7F5; text-transform: uppercase; }
 @media (min-width: 700px) { .home.com-arte .home__marca-xx { margin-bottom: 13px; } .home.com-arte .home__remember { margin-top: 15px; } }
 @media (min-width: 1024px) { .home.com-arte .home__marca-xx { margin-bottom: 15px; } .home.com-arte .home__remember { margin-top: 20px; } }
 /* durante a abertura cada plano da marca é animado separadamente */
@@ -1801,7 +1801,7 @@ html.intro-on .home__marca > * { opacity: 0; }
 /* =========================================================
    MARCA: ESPAÇO VISUAL ENTRE AS LETRAS (medido no desenho, não na caixa)
    folga transparente no topo das imagens: XXVI 31,5% e RENASCER PRAISE 31,25% da altura; base 0.
-   REMEMBER (Geist 500, line-height 1): 14,5% da fonte acima das maiúsculas = 0,0608 × --rph.
+   REMEMBER (Geist 300, line-height 1): 14,5% da fonte acima das maiúsculas = 0,0608 × --rph.
    margem = espaço visual desejado − folga.  XXVI continua no mesmo lugar; RENASCER PRAISE sobe.
    ========================================================= */
 .home.com-arte .home__marca-xx { margin-bottom: calc(14px - var(--rph) * .3125); }

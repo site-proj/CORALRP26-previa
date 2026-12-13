@@ -28,19 +28,19 @@
   <meta property="og:site_name" content="Renascer Praise 26">
   <meta property="og:title" content="Material de Estudo — Renascer Praise 26">
   <meta property="og:description" content="Músicas com letra e ensaios gravados para estudar o repertório do Renascer Praise 26.">
-  <meta property="og:url" content="https://site-proj.github.io/CORALRP26/">
-  <meta property="og:image" content="https://site-proj.github.io/CORALRP26/assets/images/capa-whatsapp.jpg?v=2">
-  <meta property="og:image:secure_url" content="https://site-proj.github.io/CORALRP26/assets/images/capa-whatsapp.jpg?v=2">
+  <meta property="og:url" content="https://site-proj.github.io/CORALRP26-previa/">
+  <meta property="og:image" content="https://site-proj.github.io/CORALRP26-previa/assets/images/capa-whatsapp.jpg?v=3">
+  <meta property="og:image:secure_url" content="https://site-proj.github.io/CORALRP26-previa/assets/images/capa-whatsapp.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Renascer Praise 26 — Remember · Material de estudo">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://site-proj.github.io/CORALRP26/assets/images/capa-whatsapp.jpg?v=2">
+  <meta name="twitter:image" content="https://site-proj.github.io/CORALRP26-previa/assets/images/capa-whatsapp.jpg?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/images/background-palco.webp">
   <link rel="preload" as="image" href="assets/images/abertura-remember.webp" media="(min-width: 901px)">
   <link rel="preload" as="image" href="assets/images/abertura-remember-960.webp" media="(max-width: 900px)">
@@ -204,6 +204,33 @@
         </button>
         <button class="home-mini__pp" id="homeMiniPP" type="button" aria-label="Reproduzir"><svg class="ico"><use href="#i-play" id="homeMiniIco"/></svg></button>
       </div>
+    <script>/* posiciona a abertura da página ANTES da primeira pintura (a mesma função é usada depois pelo player.js):
+       sem isso a marca e a foto apareciam num lugar e pulavam para outro quando o JS terminava de carregar */
+    (function () {
+      window.rp26PosicionaArte = function (home, bar, hero, intro) {
+        var H = home.clientHeight, W = home.clientWidth, barH = bar.offsetHeight, introH = intro.offsetHeight;
+        var peek = H > 640 ? Math.round(Math.min(72, H * 0.07)) : 0, util = H - peek;
+        var artH = Math.round(Math.min(util * 0.96, W * 1.3, 1100));      // celular: corta as laterais e mantém o título inteiro
+        var fotoH = 884 * Math.max(W / 1672, artH / 884);                 // foto sem textos 1672×884
+        var introTop = Math.round(Math.max(fotoH * 0.44, artH * 0.40));   // nunca sobe para cima do rosto
+        var heroH = Math.max(introTop + introH + 28, artH) - barH;
+        hero.style.height = Math.round(heroH) + "px";
+        hero.style.setProperty("--arte-h", artH + "px");
+        hero.style.setProperty("--bar-h", barH + "px");
+        intro.style.top = (introTop - barH) + "px";
+        return heroH;
+      };
+      try {
+        var home = document.getElementById("home"), app = document.getElementById("app");
+        // tela inicial: o player só aparece depois de escolher uma música (o player.js faz o mesmo ao iniciar);
+        // marcando já aqui, a área inicial nasce com a altura certa em vez de encolher 120 px depois
+        if (app && !/[?&]musica=/.test(location.search) && !location.hash) {
+          app.classList.add("no-choice"); document.documentElement.style.setProperty("--player-h", "0px");
+        }
+        if (home && home.classList.contains("com-arte")) window.rp26PosicionaArte(home, document.getElementById("homeBar"), document.getElementById("homeHero"), document.getElementById("homeIntro"));
+      } catch (e) {}
+    })();
+    </script>
     </section>
 
     <main class="stage">

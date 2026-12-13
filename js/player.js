@@ -1264,15 +1264,7 @@
     const peek = H > 640 ? Math.round(Math.min(72, H * 0.07)) : 0;
     const util = H - peek;
     if (home.classList.contains("com-arte")) {
-      const artH = Math.round(Math.min(util * 0.96, W * 1.3, 1100)); // celular: corta as laterais e mantém o título inteiro
-      // foto sem textos (1672×884): o título vem em HTML, centralizado; começa onde ficava o título original (~46% da foto desenhada)
-      const fotoH = 884 * Math.max(W / 1672, artH / 884);
-      const introTop = Math.round(Math.max(fotoH * 0.44, artH * 0.40)); // nunca sobe para cima do rosto (telas deitadas rolam um pouco)
-      const heroH = Math.max(introTop + introH + 28, artH) - barH;
-      homeHero.style.height = Math.round(heroH) + "px";
-      homeHero.style.setProperty("--arte-h", artH + "px");
-      homeHero.style.setProperty("--bar-h", barH + "px");
-      intro.style.top = (introTop - barH) + "px";
+      const heroH = window.rp26PosicionaArte(home, homeBar, homeHero, intro);   // mesma conta usada antes da 1ª pintura (index.html)
       homeGeo = { s0: 1, dy0: 0, range: Math.max(120, heroH * 0.7), arte: true };
       onHomeScroll();
       return;
@@ -1435,7 +1427,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v11');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v12');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

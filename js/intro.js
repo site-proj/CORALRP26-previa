@@ -30,9 +30,16 @@
     var d = tela(), s = Math.max(d[0] / VW, d[1] / VH);
     return [(d[0] - VW * s) / 2 + p[0] * VW * s, (d[1] - VH * s) / 2 + p[1] * VH * s];
   }
-  var escCv = 0.5;
+  var escCv = 0.5, FOCO = null;
+  // foco da luz (lens flare + convergência dos feixes do clímax): no eixo central, atrás da marca;
+  // antes de a marca existir no DOM, o centro do palco serve de reserva
+  function foco() {
+    var m = document.querySelector('.home__marca'), d = tela();
+    if (m) { var r0 = m.getBoundingClientRect(); if (r0.height) return [d[0] / 2, r0.top + r0.height / 2]; }
+    return noVideo(PALCO);
+  }
   function ajusta() {
-    var o = noVideo(PALCO), r = noVideo(ROSTO);
+    var o = FOCO = foco(), r = noVideo(ROSTO);
     luz.style.setProperty('--ox', Math.round(o[0]) + 'px'); luz.style.setProperty('--oy', Math.round(o[1]) + 'px');
     video.style.transformOrigin = Math.round(r[0]) + 'px ' + Math.round(r[1]) + 'px';
     var d = tela(); escCv = d[0] > 1400 ? 0.5 : 0.6;   // canvas em resolução reduzida: fachos são difusos por natureza
@@ -78,7 +85,7 @@
   /* ---------- Moving heads (canvas 2D, composição aditiva) ----------
      Cada refletor tem origem fixa e a mira animada (PAN/TILT): o facho gira em torno da origem, nunca desliza.
      [origem, mira inicial, mira final, t0, t1 (movimento), entra até, sai de, sai até, cor, intensidade, abertura°, nível]
-     Nível: 1 = todos os aparelhos, 2 = tablet e desktop, 3 = só desktop. 'P' = centro do palco no vídeo. */
+     Nível: 1 = todos os aparelhos, 2 = tablet e desktop, 3 = só desktop. 'P' = foco da luz (centro da marca, no eixo da tela). */
   var COR = { wq: '255,245,229', w: '255,255,255', ch: '242,213,190', am: '255,182,92', or: '255,90,42', oi: '255,112,46', vq: '185,54,33' };
   var FEIXES = [
     // cena 1 — Bispa: dois brancos suaves e um âmbar pelas bordas, longe do rosto
@@ -127,7 +134,7 @@
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
     if (t > 4800) return;
     ctx.globalCompositeOperation = 'lighter';
-    var pal = noVideo(PALCO), d = tela(); pal = [pal[0] / d[0], pal[1] / d[1]];
+    var pal = FOCO || noVideo(PALCO), d = tela(); pal = [pal[0] / d[0], pal[1] / d[1]];
     var L = Math.hypot(W, H) * 1.2;
     for (var i = 0; i < FEIXES.length; i++) {
       var f = FEIXES[i]; if (f[11] > nivel || t < f[3] || t > f[7]) continue;
@@ -160,6 +167,7 @@
   var montado = false, artImg = null, fotoAnim = null;
   function monta() {
     if (montado) return; montado = true;
+    ajusta();   // agora a marca já está no lugar: o foco da luz passa a ser o centro dela
     var marca = $('.home__marca');
     if (marca) { var rr = marca.getBoundingClientRect(); box.style.setProperty('--my', Math.round(rr.top + rr.height / 2) + 'px'); }
     var d = tela(), cel = d[0] < 700, leve = d[0] < 1024 || nivel === 1;   // desfoque só no computador: em celular/tablet ele derrubava quadros durante as palavras

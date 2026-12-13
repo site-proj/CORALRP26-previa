@@ -1003,7 +1003,7 @@
       b.querySelector('.home-song__title').textContent = t.titulo;
       if (t.audio) b.querySelector('.home-song__sub').remove(); else b.querySelector('.home-song__sub').textContent = 'Só letra · áudio em breve';
       // duração real (medida do arquivo); sem áudio, não inventa
-      if (t.duracao > 0) b.querySelector('.home-song__dur').textContent = Lyrics.formatClock(t.duracao); else b.querySelector('.home-song__dur').remove();
+      if (t.duracao > 0) b.querySelector('.home-song__dur').textContent = Lyrics.formatClock(t.duracao); // sem duração: a célula fica vazia para o play não sair da coluna
       b.dataset.rotulo = (i + 1) + '. ' + t.titulo + (t.duracao > 0 ? ', ' + Lyrics.formatClock(t.duracao) : '') + (t.audio ? '' : ', só letra');
       b.setAttribute('aria-label', b.dataset.rotulo);
       li.dataset.busca = norm(t.titulo + ' ' + (t.subtitulo || ''));
@@ -1294,7 +1294,17 @@
     home.classList.toggle('is-up', p > 0.6);
     home.classList.toggle('luz-off', p > 0.95);
   }
-  home.addEventListener('scroll', () => requestAnimationFrame(onHomeScroll), { passive: true });
+  // banner XXVI: ao subir a página ele cresce e ganha destaque (--bp: 0 quando aparece embaixo, 1 quando chega ao terço de cima)
+  const banner = document.querySelector('.home__banner');
+  function bannerScroll() {
+    if (!banner) return;
+    const r = banner.getBoundingClientRect(), H = home.clientHeight || innerHeight;
+    const centro = r.top + r.height / 2;
+    const bp = Math.min(1, Math.max(0, (H - centro) / (H * 0.55)));
+    banner.style.setProperty('--bp', bp.toFixed(3));
+  }
+  home.addEventListener('scroll', () => requestAnimationFrame(() => { onHomeScroll(); bannerScroll(); }), { passive: true });
+  addEventListener('resize', bannerScroll); bannerScroll();
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => layoutHome()).observe(home);
   homeLogo.addEventListener('load', layoutHome);
   try {
@@ -1432,7 +1442,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v16');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v17');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

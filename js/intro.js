@@ -176,8 +176,9 @@
       [1266, { opacity: 1, transform: 'scale(1.035)' }, 'linear'], [1270, { opacity: 1, transform: 'scale(1)' }, 'linear'],
       [3850, { opacity: 1, transform: 'scale(1)' }, E_LUZ], [4100, { opacity: 0, transform: 'scale(1)' }]]);   // some antes do último quadro do vídeo (4,13 s)
     anima(cv, [[0, { opacity: 1 }, 'linear'], [4600, { opacity: 1 }, E_LUZ], [4850, { opacity: 0 }]]);
-    anima($('.intro__escuro'), [[1950, { opacity: 0 }, E_LUZ], [2300, { opacity: 1 }, 'linear'], [4300, { opacity: 1 }, E_LUZ], [4850, { opacity: 0 }]]);
-    anima($('.intro__fundo'), [[4050, { opacity: 1 }, E_LUZ], [4750, { opacity: 0 }]]);   // a foto oficial aparece dentro da luz
+    anima($('.intro__escuro'), [[1950, { opacity: 0 }, E_LUZ], [2300, { opacity: 1 }, 'linear'], [3900, { opacity: 1 }, E_LUZ], [4450, { opacity: 0 }]]);
+    // a foto (levemente desfocada) já está atrás do flare desde que ele começa a subir: o flare nunca aparece sozinho no escuro
+    anima($('.intro__fundo'), [[3850, { opacity: 1 }, E_LUZ], [4150, { opacity: 0 }]]);
     anima(luz, [[3850, { opacity: 0, transform: 'scale(0.6, 0.55)' }, E_LUZ], [4150, { opacity: 1, transform: 'scale(1.15, 1)' }, E_LUZ], [4700, { opacity: 0, transform: 'scale(1.45, 1.15)' }]]);   // dissipa junto com o fim do REMEMBER
     /* ---------- Tipografia: uma câmera que se afasta ----------
        Só translate + scale (frontal, sem translateZ, sem rotação). A escala é interpolada em escala
@@ -216,6 +217,8 @@
     for (var i = 0; i < acoes.length; i++) sobe(acoes[i], 4750, 5150, 8);
     surge($('.louvor-sig--hero'), 4800, 5200); surge($('.home__more'), 4800, 5200); surge($('.home__list'), 4800, 5200); surge($('.home__bar'), 4800, 5200);
     artImg = $('.home__arte-img');
+    // a foto e a cópia desfocada já decodificadas antes de aparecerem atrás do flare (evita a travada na troca)
+    ['assets/images/abertura-remember.webp', 'assets/images/abertura-remember-desfoque.webp'].forEach(function (u) { try { var im = new Image(); im.src = u; if (im.decode) im.decode().catch(function () {}); } catch (e) {} });
     // atrás do flare a foto aparece levemente desfocada e entra em foco quando a luz se dissipa
     // (cópia já desfocada por cima, só a opacidade anima: sem filtro ao vivo, sem trancos)
     if (artImg) { desf = document.createElement('i'); desf.className = 'home__arte-desfoque'; artImg.appendChild(desf);

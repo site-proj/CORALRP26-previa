@@ -2101,3 +2101,7 @@ html.intro-on .home__marca > * { opacity: 0; }
 /* sem salto na abertura: a foto e a marca só aparecem depois de posicionadas (script logo após elas, no index.html).
    O navegador pode pintar a página antes de ler o script; sem isto, elas surgiam no alto e pulavam ~150 px */
 .home.com-arte:not(.pos-ok) .home__hero { visibility: hidden; }
+
+/* abertura no computador: a mistura "screen" das luzes sobre vídeo + foto travava a placa de vídeo entre 4,0 e 5,1 s
+   (a imagem congelava e depois pulava). Mistura normal: o brilho fica praticamente igual e sem trancos */
+.intro__luz, .intro__luzes { mix-blend-mode: normal; }

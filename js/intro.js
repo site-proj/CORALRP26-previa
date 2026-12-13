@@ -170,7 +170,7 @@
     ajusta();   // agora a marca já está no lugar: o foco da luz passa a ser o centro dela
     var marca = $('.home__marca');
     if (marca) { var rr = marca.getBoundingClientRect(); box.style.setProperty('--my', Math.round(rr.top + rr.height / 2) + 'px'); }
-    var d = tela(), cel = d[0] < 700, leve = d[0] < 1024 || nivel === 1;   // desfoque só no computador: em celular/tablet ele derrubava quadros durante as palavras
+    var d = tela(), cel = d[0] < 700, leve = true;   // sem desfoque nas palavras: num elemento tão ampliado ele derrubava quadros (trancos) em todos os aparelhos
     // camadas do vídeo e da luz
     anima(video, [[0, { opacity: 0, transform: 'scale(1)' }, 'linear'], [120, { opacity: 1, transform: 'scale(1)' }, 'linear'],
       [1266, { opacity: 1, transform: 'scale(1.035)' }, 'linear'], [1270, { opacity: 1, transform: 'scale(1)' }, 'linear'],
@@ -237,15 +237,18 @@
     if (!video.ended && !video.paused && video.readyState >= 2) { t = Math.max(t, video.currentTime * 1000); tIni = agora - t; }
     else if (video.ended || t >= 3900) t = agora - tIni;       // vídeo terminou: o relógio segue sozinho até o fim
     posiciona(t); desenha(t);
-    if (t >= 4050) respira();
+    if (t >= FIM - 60) respira();   // o zoom lento da foto começa no fim da abertura, não no meio da troca (menos peso no momento mais carregado)
     if (t >= FIM) return encerra(false);
     raf = requestAnimationFrame(quadro);
   }
+  // o relógio começa no 1º quadro do vídeo; as animações da marca e da página são montadas quando o HTML
+  // estiver pronto (em celular isso pode levar 2–4 s) e entram já no ponto certo, pois seguem o tempo do vídeo
   function começa() {
     if (comecou || acabou) return;
-    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', começa, { once: true }); return; }
     comecou = true; clearTimeout(limite);
-    monta(); tIni = performance.now() - video.currentTime * 1000;
+    tIni = performance.now() - video.currentTime * 1000;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (!acabou) monta(); }, { once: true });
+    else monta();
     raf = requestAnimationFrame(quadro);
   }
   function encerra(rapido) {
@@ -275,9 +278,11 @@
   function tecla(e) { if (e.key === 'Escape') encerra(true); }
   function aba() { if (document.hidden) encerra(true); }   // trocou de aba: não reinicia, só libera a página
 
-  // se o vídeo não começou ~1,2 s depois de pedido, a página aparece sem a abertura
-  var limite = setTimeout(function () { if (!comecou) encerra(true); }, Math.max(200, 1200 - (performance.now() - inicio)));
+  // se o vídeo não começou até ~3,5 s depois de pedido (rede muito lenta), a página aparece sem a abertura.
+  // 1,2 s era pouco: num celular comum em 4G o vídeo só fica pronto entre 1,5 e 3 s e a abertura era sempre pulada
+  var limite = setTimeout(function () { if (!comecou) encerra(true); }, Math.max(200, 3500 - (performance.now() - inicio)));
   video.addEventListener('error', function () { encerra(true); });
+  if (video.error || video.networkState === 3) encerra(true);   // o erro pode ter acontecido antes deste script (o vídeo nasce no <head>)
   video.addEventListener('waiting', function () { if (comecou) { clearTimeout(espera); espera = setTimeout(function () { if (video.readyState < 3 && !video.ended) encerra(true); }, 700); } });
   video.addEventListener('playing', function () { clearTimeout(espera); });
   if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(começa);   // primeiro quadro na tela
@@ -286,7 +291,9 @@
   document.addEventListener('keydown', tecla);
   document.addEventListener('visibilitychange', aba);
   addEventListener('resize', ajusta);
-  // o play só sai com a página montada: assim o 1º quadro do vídeo é o instante zero da timeline
-  function toca() { if (acabou) return; var p = video.play(); if (p && p.catch) p.catch(function () { encerra(true); }); }   // autoplay bloqueado → página direto
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', toca, { once: true }); else toca();
+  // o play sai assim que o vídeo tem dados para tocar até o fim (sem esperar o resto da página):
+  // o 1º quadro exibido é o instante zero da timeline, e o vídeo não engasga no meio
+  function toca() { if (acabou || tocou) return; tocou = true; var p = video.play(); if (p && p.catch) p.catch(function () { encerra(true); }); }   // autoplay bloqueado → página direto
+  var tocou = false;
+  if (video.readyState >= 4) toca(); else { video.addEventListener('canplaythrough', toca, { once: true }); video.addEventListener('loadeddata', function () { if (video.readyState >= 4) toca(); }, { once: true }); }
 })();

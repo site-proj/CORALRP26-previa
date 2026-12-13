@@ -1723,3 +1723,77 @@ html.intro-on .intro__pular:focus-visible { outline: 2px solid var(--brand-prima
   .home__remember { font-size: 17px; }
   .home.com-arte .home__tag { font-size: 18px; margin-bottom: 14px; }
 }
+
+/* =========================================================
+   MARCA EM TRÊS PLANOS: XXVI / RENASCER PRAISE / R E M E M B E R (todos os tamanhos)
+   --rpw = largura de RENASCER PRAISE; --rph = altura da linha (limitada pela altura da tela)
+   ========================================================= */
+.home.com-arte .home__marca { display: grid; grid-template-areas: "xx" "rp" "rem"; justify-items: center; align-items: end; row-gap: 0; column-gap: 0;
+  --rpw: min(90vw, 100vw - 40px); --rph: min(calc(var(--rpw) / 8.46), 11vh); }
+@media (min-width: 700px) { .home.com-arte .home__marca { --rpw: min(80vw, 780px); } }
+@media (min-width: 1024px) { .home.com-arte .home__marca { --rpw: min(50vw, 1050px); } }
+.home.com-arte .home__marca-xx { grid-area: xx; height: calc(var(--rph) * .8) !important; width: auto; max-width: none; margin-bottom: 10px; }
+.home.com-arte .home__marca-rp { grid-area: rp; height: var(--rph) !important; width: auto; max-width: none; }
+.home.com-arte .home__remember { grid-area: rem; font: 500 calc(var(--rph) * .419)/1 var(--font); letter-spacing: .5em; margin: 14px -.5em 0 0; color: #FAF7F5; text-transform: uppercase; }
+@media (min-width: 700px) { .home.com-arte .home__marca-xx { margin-bottom: 13px; } .home.com-arte .home__remember { margin-top: 15px; } }
+@media (min-width: 1024px) { .home.com-arte .home__marca-xx { margin-bottom: 15px; } .home.com-arte .home__remember { margin-top: 20px; } }
+/* durante a abertura cada plano da marca é animado separadamente */
+html.intro-on .home__marca { opacity: 1 !important; }
+html.intro-on .home__marca > * { opacity: 0; }
+.intro__luzes { pointer-events: none; mix-blend-mode: screen; }
+.intro__escuro { background:
+  radial-gradient(ellipse min(62vw, 760px) clamp(110px, 20vh, 220px) at 50% var(--my, 46%), rgba(16, 11, 9, .5) 0%, rgba(16, 11, 9, .26) 55%, rgba(16, 11, 9, 0) 100%),
+  radial-gradient(ellipse 70% 42% at 50% 50%, rgba(16, 11, 9, .32) 0%, rgba(16, 11, 9, 0) 100%),
+  radial-gradient(ellipse 90% 70% at 50% 46%, rgba(16, 11, 9, 0) 35%, rgba(16, 11, 9, .55) 100%); }
+.intro__luz { background: radial-gradient(ellipse at var(--ox, 50%) var(--oy, 48%), rgba(255, 245, 229, .82) 0%, rgba(255, 224, 163, .6) 10%, rgba(255, 182, 92, .36) 25%, rgba(255, 112, 46, .17) 42%, rgba(255, 90, 42, .06) 58%, transparent 78%); }
+.intro > * { pointer-events: none; }
+/* telas baixas (celular deitado, notebook de 600 px): menos espaço e marca um pouco menor para os acessos caberem */
+@media (min-width: 700px) and (max-height: 720px) {
+  .home.com-arte .home__marca { --rph: min(calc(var(--rpw) / 8.46), 9vh); }
+  .home.com-arte .home__marca-xx { margin-bottom: 8px; } .home.com-arte .home__remember { margin-top: 10px; }
+}
+@media (min-width: 700px) and (max-height: 480px) {
+  .home.com-arte .home__marca { --rph: min(calc(var(--rpw) / 8.46), 8vh); margin-bottom: 10px; }
+  .home.com-arte .home__tag { margin-bottom: 10px; }
+  .home.com-arte .home__actions .btn-primary { min-height: 48px; }
+}
+
+/* =========================================================
+   LARANJA DOS BOTÕES #E87842 + BRILHOS DE VOLTA
+   ========================================================= */
+/* só os botões mudam de cor; o resto do app continua com os tokens anteriores */
+.btn-primary, .play-btn, .pill-btn.tools-btn, #btnToolsF, .ab-go, .ab-now__play, .video__play { background: #E87842; border-color: #E87842; }
+@media (hover: hover) { .btn-primary:hover, .play-btn:hover, .pill-btn.tools-btn:hover, #btnToolsF:hover, .ab-go:hover, .ab-now__play:hover, .video__play:hover { background: #F08B58; border-color: #F08B58; } }
+.btn-primary:active, .play-btn:active, .pill-btn.tools-btn:active, #btnToolsF:active, .ab-go:active, .ab-now__play:active { background: #D0652F; }
+@keyframes brilhoPassa { 0%, 62% { transform: translateX(-130%) skewX(-22deg); } 100% { transform: translateX(260%) skewX(-22deg); } }
+@keyframes auraPulsa { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 120, 66, 0), 0 10px 30px -8px rgba(232, 120, 66, .55); }
+                       50% { box-shadow: 0 0 0 6px rgba(232, 120, 66, .12), 0 14px 44px -6px rgba(232, 120, 66, .85); } }
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes bordaGira { to { --ang: 360deg; } }
+
+/* reflexo que atravessa os botões principais */
+.btn-primary, .pill-btn.tools-btn, #btnToolsF, .play-btn, .ab-go, .ab__go { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::after, .pill-btn.tools-btn::after, #btnToolsF::after, .play-btn::after, .ab-go::after, .ab__go::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; pointer-events: none; z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent);
+  animation: brilhoPassa 3.6s ease-in-out infinite; }
+.pill-btn.tools-btn::after, #btnToolsF::after { animation-delay: 1.2s; }
+.play-btn::after { animation-delay: .6s; width: 60%; }
+.btn-primary > *, .pill-btn.tools-btn > *, #btnToolsF > *, .play-btn > *, .ab-go > *, .ab__go > * { position: relative; z-index: 2; }
+/* aura: botão principal sempre, play só quando está tocando, ferramentas leve e fixa */
+.btn-primary { animation: auraPulsa 2.8s ease-in-out infinite; }
+.is-playing .play-btn { animation: auraPulsa 2.2s ease-in-out infinite; }
+.pill-btn.tools-btn, #btnToolsF { box-shadow: 0 6px 22px -8px rgba(232, 120, 66, .7); }
+/* botões de contorno: borda de luz que gira no hover/foco */
+.btn-ghost, .btn-secondary { position: relative; }
+.btn-ghost::before, .btn-secondary::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
+  background: conic-gradient(from var(--ang), transparent 0 70%, #F0A070 82%, #FFF1E0 88%, #E87842 94%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: bordaGira 2.6s linear infinite; transition: opacity 220ms ease; }
+@media (hover: hover) { .btn-ghost:hover::before, .btn-secondary:hover::before { opacity: 1; } }
+.btn-ghost:focus-visible::before, .btn-secondary:focus-visible::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .is-playing .play-btn { animation: none; }
+  .btn-primary::after, .pill-btn.tools-btn::after, #btnToolsF::after, .play-btn::after, .ab-go::after, .ab__go::after, .btn-ghost::before, .btn-secondary::before { animation: none; display: none; }
+}

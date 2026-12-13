@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
   <style>/* sem clarão branco */html,body{background:#100B09;color:#FAF7F5}</style>
   <script>/* abertura: vídeo (1ª vez na sessão) ou animação leve; nunca em link de música, rota interna, movimento reduzido ou economia de dados */
   (function(){var r=document.documentElement,q=location.search,ss=null;try{ss=sessionStorage}catch(e){}
   var direto=/[?&]musica=/.test(q)||!!location.hash,forca=/[?&]intro=1(&|$)/.test(q);
   var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches,c=navigator.connection||{},leve=c.saveData||/(^|-)2g$/.test(c.effectiveType||"");
-  var visto=false;try{visto=!!(ss&&ss.getItem("rp26_intro_played_v1"))}catch(e){}
-  if(!direto&&!calmo&&!leve&&ss&&(forca||!visto)){r.classList.add("intro-on");
+  if(!direto&&!calmo&&!leve){r.classList.add("intro-on");   /* a abertura aparece a cada carregamento da página */
     /* o vídeo começa a baixar já aqui, em paralelo com CSS e fontes (um arquivo só: vertical ou 16:9) */
     try{var ret=innerHeight>innerWidth,v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";
     v.src="assets/video/intro-"+(ret?"mobile":"desktop")+".mp4";window.__rp26intro={v:v,ret:ret,ini:performance.now()}}catch(e){}return}
@@ -114,7 +113,7 @@
     </header>
 
     <section class="home com-arte" id="home" aria-label="Início — repertório">
-      <div class="intro" id="intro" aria-hidden="true"><i class="intro__fundo"></i><video class="intro__video" id="introVideo" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video><i class="intro__escuro"></i><i class="intro__luz" id="introLuz"></i></div>
+      <div class="intro" id="intro" aria-hidden="true"><i class="intro__fundo"></i><video class="intro__video" id="introVideo" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video><canvas class="intro__luzes" id="introLuzes"></canvas><i class="intro__escuro"></i><i class="intro__luz" id="introLuz"></i></div>
       <button class="intro__pular" id="introPular" type="button" aria-label="Pular abertura"><span>Pular</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
       <script src="js/intro.js"></script>
       <div class="home__bar" id="homeBar">
@@ -125,9 +124,9 @@
         <div class="home__arte" id="homeArte" aria-hidden="true"><i class="home__arte-fundo"></i><i class="home__arte-img"></i><i class="home__luz" aria-hidden="true"></i></div>
         <div class="home__intro" id="homeIntro">
           <h1 class="home__marca" aria-label="Renascer Praise XXVI — Remember">
-            <img class="home__marca-rp" src="assets/images/titulo-rp.webp" width="1015" height="120" alt="">
-            <img class="home__marca-xx" src="assets/images/titulo-xxvi.webp" width="258" height="120" alt="">
-            <span class="home__remember" aria-hidden="true">Remember</span>
+            <img class="home__marca-xx brand-xxvi" src="assets/images/titulo-xxvi.webp" width="1544" height="720" alt="">
+            <img class="home__marca-rp brand-renascer-praise" src="assets/images/titulo-rp.webp" width="1015" height="120" alt="">
+            <span class="home__remember brand-remember" aria-hidden="true">Remember</span>
           </h1>
           <p class="home__tag">Material de estudo</p>
           <div class="home__actions">

@@ -1,80 +1,223 @@
-/* Abertura cinematográfica (≈4,2 s) — uma vez por sessão.
+/* Abertura cinematográfica (≈5,1 s) — a cada carregamento da página inicial.
    Um único relógio: o tempo do próprio vídeo (currentTime / requestVideoFrameCallback); depois que o vídeo
-   termina, o relógio segue pelo tempo real até 4,2 s. Todas as animações são Web Animations pausadas e
-   posicionadas nesse relógio a cada quadro, então nada perde a sincronia se o vídeo travar ou atrasar. */
+   termina, o relógio segue pelo tempo real até o fim. Todas as animações são Web Animations pausadas e
+   posicionadas nesse relógio a cada quadro; os moving heads são desenhados num canvas no mesmo quadro.
+   A marca é a real do hero: cada plano (XXVI, RENASCER PRAISE, REMEMBER) parte de um estado calculado
+   a partir da sua posição definitiva (FLIP) e volta a transform nenhum — sem salto ao terminar. */
 (function () {
   var raiz = document.documentElement;
   if (!raiz.classList.contains('intro-on')) {   // sem abertura nesta visita: tira as camadas da página
     ['intro', 'introPular'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
     return;
   }
-  var CHAVE = 'rp26_intro_played_v1', FIM = 4200;
+  var CHAVE = 'rp26_intro_played_v1', FIM = 5100;
   var $ = function (s) { return document.querySelector(s); };
-  var box = $('#intro'), video = $('#introVideo'), luz = $('#introLuz'), pular = $('#introPular');
-  if (!box || !video) { raiz.classList.remove('intro-on'); return; }
+  var box = $('#intro'), video = $('#introVideo'), luz = $('#introLuz'), pular = $('#introPular'), cv = $('#introLuzes');
+  if (!box || !video || !cv) { raiz.classList.remove('intro-on'); return; }
 
-  // só um arquivo: retrato → versão vertical; paisagem → 16:9
   // o <head> já criou o vídeo e começou o download; aqui ele só entra no lugar da camada (mover não reinicia o carregamento)
   var pre = window.__rp26intro, inicio = pre ? pre.ini : performance.now();
   var retrato = pre ? pre.ret : innerHeight > innerWidth;
   if (pre && pre.v) { pre.v.className = video.className; pre.v.id = video.id; pre.v.setAttribute('disablepictureinpicture', ''); pre.v.setAttribute('disableremoteplayback', ''); video.replaceWith(pre.v); video = pre.v; }
   var VW = retrato ? 540 : 1280, VH = retrato ? 960 : 720;
-  var ORIGEM = retrato ? [0.36, 0.47] : [0.47, 0.47];   // centro do palco no último trecho da panorâmica
+  var PALCO = retrato ? [0.36, 0.47] : [0.47, 0.47];   // centro do palco no fim da panorâmica (coordenadas do vídeo)
+  var ROSTO = retrato ? [0.38, 0.40] : [0.46, 0.44];   // rosto da Bispa na cena 1: âncora da aproximação
   video.muted = true; video.defaultMuted = true; video.playsInline = true;
   if (!pre) { video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.src = 'assets/video/intro-' + (retrato ? 'mobile' : 'desktop') + '.mp4'; }
 
-  function posicionaLuz() {   // ponto do palco no vídeo (object-fit: cover) → pixels da tela
-    var W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight, s = Math.max(W / VW, H / VH);
-    var x = (W - VW * s) / 2 + ORIGEM[0] * VW * s, y = (H - VH * s) / 2 + ORIGEM[1] * VH * s;
-    luz.style.setProperty('--ox', Math.round(x) + 'px'); luz.style.setProperty('--oy', Math.round(y) + 'px');
+  function tela() { return [box.clientWidth || innerWidth, box.clientHeight || innerHeight]; }
+  function noVideo(p) {   // ponto do vídeo (object-fit: cover) → pixels da tela
+    var d = tela(), s = Math.max(d[0] / VW, d[1] / VH);
+    return [(d[0] - VW * s) / 2 + p[0] * VW * s, (d[1] - VH * s) / 2 + p[1] * VH * s];
   }
-  posicionaLuz();
+  var escCv = 0.5;
+  function ajusta() {
+    var o = noVideo(PALCO), r = noVideo(ROSTO);
+    luz.style.setProperty('--ox', Math.round(o[0]) + 'px'); luz.style.setProperty('--oy', Math.round(o[1]) + 'px');
+    video.style.transformOrigin = Math.round(r[0]) + 'px ' + Math.round(r[1]) + 'px';
+    var d = tela(); escCv = d[0] > 1400 ? 0.5 : 0.6;   // canvas em resolução reduzida: fachos são difusos por natureza
+    cv.width = Math.round(d[0] * escCv); cv.height = Math.round(d[1] * escCv);
+  }
+  ajusta();
 
-  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)', anims = [];
-  // anima(el, [[ms, {props}], …]) → uma animação de 4,2 s com keyframes nos tempos da timeline
+  var E_IN = 'cubic-bezier(0.16, 1, 0.3, 1)', E_REC = 'cubic-bezier(0.22, 1, 0.36, 1)', E_LUZ = 'cubic-bezier(0.45, 0, 0.25, 1)';
+  var anims = [];
+  // anima(el, [[ms, {props}, easing do trecho que começa aqui], …]) → uma animação do tamanho da timeline
   function anima(el, pontos) {
     if (!el) return;
-    var kf = pontos.map(function (p) { var k = {}; for (var c in p[1]) k[c] = p[1][c]; k.offset = p[0] / FIM; k.easing = p[2] || EASE; return k; });
-    if (kf[0].offset > 0) { var a = {}; for (var c in pontos[0][1]) a[c] = pontos[0][1][c]; a.offset = 0; kf.unshift(a); }
+    var kf = pontos.map(function (p) { var k = {}; for (var c in p[1]) k[c] = p[1][c]; k.offset = p[0] / FIM; k.easing = p[2] || E_REC; return k; });
+    if (kf[0].offset > 0) { var a = {}; for (var c in pontos[0][1]) a[c] = pontos[0][1][c]; a.offset = 0; a.easing = 'linear'; kf.unshift(a); }
     if (kf[kf.length - 1].offset < 1) { var z = {}; for (var d in pontos[pontos.length - 1][1]) z[d] = pontos[pontos.length - 1][1][d]; z.offset = 1; kf.push(z); }
     var an = el.animate(kf, { duration: FIM, fill: 'both' }); an.pause(); an.currentTime = 0; anims.push(an);
   }
-  function sobe(el, ini, dur, dy) { anima(el, [[ini, { opacity: 0, transform: 'translateY(' + dy + 'px)' }], [ini + dur, { opacity: 1, transform: 'none' }]]); }
-  function surge(el, ini, dur) { anima(el, [[ini, { opacity: 0 }], [ini + dur, { opacity: 1 }]]); }
+  function sobe(el, ini, fim, dy, extra) {
+    anima(el, [[ini, { opacity: 0, transform: 'translateY(' + dy + 'px)' + (extra || '') }, E_IN], [fim, { opacity: 1, transform: 'none' }]]);
+  }
+  function surge(el, ini, fim) { anima(el, [[ini, { opacity: 0 }, E_IN], [fim, { opacity: 1 }]]); }
 
-  var montado = false;
+  /* ---------- FLIP da tipografia ----------
+     First: centro da tela, grande e próximo da câmera. Last: posição real do layout. Invert: perspective +
+     translateZ + scale combinados (a ampliação da perspectiva f = P/(P−Z) é descontada do scale e do translate,
+     para a soma dar exatamente o tamanho desejado). Play: volta a perspective(P) translate3d(0,0,0) scale(1). */
+  var P = 1400, FINAL = 'perspective(1400px) translate3d(0px, 0px, 0px) scale(1)';
+  function inicio3d(el, larguraTela, cy, Z) {
+    var r = el.getBoundingClientRect(), d = tela(), f = P / (P - Z);
+    var s0 = Math.min(larguraTela * d[0] / r.width, 0.42 * d[1] / r.height);
+    var dx = d[0] / 2 - (r.left + r.width / 2), dy = d[1] * cy - (r.top + r.height / 2);
+    return 'perspective(1400px) translate3d(' + (dx / f).toFixed(1) + 'px, ' + (dy / f).toFixed(1) + 'px, ' + Z + 'px) scale(' + (s0 / f).toFixed(4) + ')';
+  }
+
+  /* ---------- Moving heads (canvas 2D, composição aditiva) ----------
+     Cada refletor tem origem fixa e a mira animada (PAN/TILT): o facho gira em torno da origem, nunca desliza.
+     [origem, mira inicial, mira final, t0, t1 (movimento), entra até, sai de, sai até, cor, intensidade, abertura°, nível]
+     Nível: 1 = todos os aparelhos, 2 = tablet e desktop, 3 = só desktop. 'P' = centro do palco no vídeo. */
+  var COR = { wq: '255,245,229', w: '255,255,255', ch: '242,213,190', am: '255,182,92', or: '255,90,42', oi: '255,112,46', vq: '185,54,33' };
+  var FEIXES = [
+    // cena 1 — Bispa: dois brancos suaves e um âmbar pelas bordas, longe do rosto
+    [[0.04, -0.06], [0.14, 1.05], [0.22, 1.05], 0, 1300, 350, 1050, 1300, 'wq', 0.16, 3, 1],
+    [[0.96, -0.06], [0.86, 1.05], [0.78, 1.05], 0, 1300, 350, 1050, 1300, 'w', 0.14, 3, 1],
+    [[0.70, -0.06], [0.98, 0.75], [0.92, 1.05], 0, 1300, 400, 1000, 1300, 'am', 0.13, 4, 2],
+    // cena 2 — espetáculo: brancos cruzando pelo alto, laranja subindo, leque âmbar
+    [[0.02, -0.06], [0.25, 1.10], [0.70, 1.10], 1270, 2350, 1500, 2150, 2450, 'w', 0.32, 3, 1],
+    [[0.98, -0.06], [0.75, 1.10], [0.30, 1.10], 1270, 2350, 1500, 2150, 2450, 'wq', 0.32, 3, 1],
+    [[0.22, 1.06], [0.05, -0.10], [0.42, -0.10], 1270, 2300, 1550, 2150, 2450, 'or', 0.30, 3.5, 1],
+    [[0.78, 1.06], [0.95, -0.10], [0.58, -0.10], 1270, 2300, 1550, 2150, 2450, 'oi', 0.30, 3.5, 1],
+    [[0.50, 1.08], [0.35, 0.00], [0.12, 0.05], 1300, 2300, 1600, 2100, 2400, 'am', 0.20, 4, 3],
+    [[0.50, 1.08], [0.65, 0.00], [0.88, 0.05], 1300, 2300, 1600, 2100, 2400, 'am', 0.20, 4, 3],
+    // cena 3 — XXVI: dois brancos e dois laranja se cruzam no centro quando o numeral nasce
+    [[-0.02, -0.06], [0.38, 0.80], [0.62, 0.25], 1950, 2700, 2120, 2650, 3100, 'w', 0.40, 2.6, 1],
+    [[1.02, -0.06], [0.62, 0.80], [0.38, 0.25], 1950, 2700, 2120, 2650, 3100, 'wq', 0.40, 2.6, 1],
+    [[0.06, 1.06], [0.42, 0.25], [0.60, 0.70], 1950, 2700, 2150, 2650, 3100, 'or', 0.34, 3, 1],
+    [[0.94, 1.06], [0.58, 0.25], [0.40, 0.70], 1950, 2700, 2150, 2650, 3100, 'oi', 0.34, 3, 2],
+    // cena 4 — RENASCER PRAISE: laranja em direções opostas, brancos abrindo para os lados
+    [[-0.04, 0.62], [1.00, 0.25], [1.00, 0.80], 2750, 3750, 2950, 3550, 3900, 'or', 0.30, 2.8, 1],
+    [[1.04, 0.62], [0.00, 0.25], [0.00, 0.80], 2750, 3750, 2950, 3550, 3900, 'oi', 0.30, 2.8, 2],
+    [[0.50, -0.08], [0.46, 1.00], [0.08, 1.00], 2800, 3700, 3000, 3500, 3850, 'wq', 0.36, 2.6, 1],
+    [[0.50, -0.08], [0.54, 1.00], [0.92, 1.00], 2800, 3700, 3000, 3500, 3850, 'w', 0.36, 2.6, 1],
+    // cena 6 — clímax: cruzamentos diagonais que convergem para o palco…
+    [[0.08, -0.06], [0.95, 1.00], 'P', 3550, 4050, 3700, 4250, 4600, 'wq', 0.40, 2.4, 1],
+    [[0.92, -0.06], [0.05, 1.00], 'P', 3550, 4050, 3700, 4250, 4600, 'w', 0.40, 2.4, 1],
+    [[0.08, 1.06], [0.95, 0.00], 'P', 3550, 4050, 3700, 4250, 4600, 'or', 0.34, 2.6, 2],
+    [[0.92, 1.06], [0.05, 0.00], 'P', 3550, 4050, 3700, 4250, 4600, 'oi', 0.34, 2.6, 2],
+    // …e o leque que nasce do palco
+    ['P', [0.50, -0.10], [0.05, -0.05], 4000, 4550, 4150, 4350, 4750, 'wq', 0.30, 2, 1],
+    ['P', [0.50, -0.10], [0.95, -0.05], 4000, 4550, 4150, 4350, 4750, 'w', 0.30, 2, 1],
+    ['P', [0.50, -0.10], [0.28, -0.10], 4000, 4550, 4150, 4350, 4750, 'am', 0.26, 2.2, 3],
+    ['P', [0.50, -0.10], [0.72, -0.10], 4000, 4550, 4150, 4350, 4750, 'or', 0.26, 2.2, 3],
+    ['P', [0.50, -0.10], [-0.10, 0.25], 4000, 4550, 4150, 4350, 4750, 'vq', 0.28, 2.4, 3]
+  ];
+  var d0 = tela();
+  var nivel = d0[0] < 700 ? 1 : d0[0] < 1024 ? 2 : 3;
+  if ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2) nivel = 1;   // aparelhos modestos: menos fachos
+  var ctx = cv.getContext('2d');
+  function suave(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function emOut(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function ponto(p, pal) { return p === 'P' ? pal : p; }
+  var CAM = [[2.6, 0.12], [1.7, 0.22], [1.0, 0.4], [0.4, 0.9]];   // cone em camadas: halo largo e fraco → núcleo estreito
+  function desenha(t) {
+    var W = cv.width, H = cv.height;
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+    if (t > 4800) return;
+    ctx.globalCompositeOperation = 'lighter';
+    var pal = noVideo(PALCO), d = tela(); pal = [pal[0] / d[0], pal[1] / d[1]];
+    var L = Math.hypot(W, H) * 1.2;
+    for (var i = 0; i < FEIXES.length; i++) {
+      var f = FEIXES[i]; if (f[11] > nivel || t < f[3] || t > f[7]) continue;
+      var env = suave((t - f[3]) / Math.max(1, f[5] - f[3])) * (1 - suave((t - f[6]) / Math.max(1, f[7] - f[6])));
+      if (env < 0.004) continue;
+      var o = ponto(f[0], pal), a0 = ponto(f[1], pal), a1 = ponto(f[2], pal), k = emOut((t - f[3]) / (f[4] - f[3]));
+      var ox = o[0] * W, oy = o[1] * H, ax = (a0[0] + (a1[0] - a0[0]) * k) * W, ay = (a0[1] + (a1[1] - a0[1]) * k) * H;
+      var ang = Math.atan2(ay - oy, ax - ox), I = f[9] * env * (1 + 0.06 * Math.sin(t * 0.004 + i * 1.7));   // leve variação natural
+      var g = ctx.createRadialGradient(ox, oy, 0, ox, oy, L), c = COR[f[8]];
+      g.addColorStop(0, 'rgba(' + c + ',1)'); g.addColorStop(0.05, 'rgba(' + c + ',.8)'); g.addColorStop(0.3, 'rgba(' + c + ',.34)');
+      g.addColorStop(0.65, 'rgba(' + c + ',.1)'); g.addColorStop(1, 'rgba(' + c + ',0)');
+      ctx.fillStyle = g;
+      for (var j = 0; j < CAM.length; j++) {
+        var s = f[10] * CAM[j][0] * Math.PI / 180;
+        ctx.globalAlpha = Math.min(1, I * CAM[j][1]);
+        ctx.beginPath(); ctx.moveTo(ox, oy);
+        ctx.lineTo(ox + L * Math.cos(ang - s), oy + L * Math.sin(ang - s));
+        ctx.lineTo(ox + L * Math.cos(ang + s), oy + L * Math.sin(ang + s));
+        ctx.closePath(); ctx.fill();
+      }
+      if (ox > -20 && ox < W + 20 && oy > -20 && oy < H + 20) {   // lente do refletor visível: pequeno brilho na origem
+        var raio = 52 * escCv, rg = ctx.createRadialGradient(ox, oy, 0, ox, oy, raio);
+        rg.addColorStop(0, 'rgba(' + c + ',1)'); rg.addColorStop(1, 'rgba(' + c + ',0)');
+        ctx.globalAlpha = Math.min(1, I * 1.2); ctx.fillStyle = rg; ctx.fillRect(ox - raio, oy - raio, raio * 2, raio * 2);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  var montado = false, artImg = null, fotoAnim = null;
   function monta() {
     if (montado) return; montado = true;
-    var mr = document.querySelector(".home__marca");   // a sombra de integração fica atrás da marca, onde ela realmente está
-    if (mr) { var rr = mr.getBoundingClientRect(); box.style.setProperty("--my", Math.round(rr.top + rr.height / 2) + "px"); }
-    anima(video, [[0, { opacity: 0 }, 'linear'], [160, { opacity: 1 }], [3250, { opacity: 1 }, 'ease-in-out'], [3850, { opacity: 0 }]]);
-    anima($('.intro__escuro'), [[2750, { opacity: 0 }], [3170, { opacity: 1 }], [3520, { opacity: 1 }], [4200, { opacity: 0 }]]);
-    anima($('.intro__fundo'), [[3520, { opacity: 1 }], [4200, { opacity: 0 }]]);   // revela a foto oficial do hero (680 ms)
-    anima(luz, [[3140, { opacity: 0, transform: 'scale(0.65)' }], [3570, { opacity: 1, transform: 'scale(1.05)' }, 'cubic-bezier(0.4, 0, 0.2, 1)'], [4200, { opacity: 0, transform: 'scale(1.25)' }]]);
-    sobe($('.home__marca'), 2750, 420, 14);                     // a mesma marca do hero, já na posição definitiva
-    sobe($('.home__tag'), 3550, 350, 8);
-    // botão principal: sobe 12px e cresce de 0,98; acessos secundários (link de ensaios, continuar ouvindo): sobem 8px
-    anima($('#homeHint'), [[3650, { opacity: 0, transform: 'translateY(12px) scale(0.98)' }], [4070, { opacity: 1, transform: 'none' }]]);
+    var marca = $('.home__marca');
+    if (marca) { var rr = marca.getBoundingClientRect(); box.style.setProperty('--my', Math.round(rr.top + rr.height / 2) + 'px'); }
+    var d = tela(), cel = d[0] < 700, leve = cel || nivel === 1;
+    // camadas do vídeo e da luz
+    anima(video, [[0, { opacity: 0, transform: 'scale(1)' }, 'linear'], [120, { opacity: 1, transform: 'scale(1)' }, 'linear'],
+      [1266, { opacity: 1, transform: 'scale(1.035)' }, 'linear'], [1270, { opacity: 1, transform: 'scale(1)' }, 'linear'],
+      [3850, { opacity: 1, transform: 'scale(1)' }, E_LUZ], [4100, { opacity: 0, transform: 'scale(1)' }]]);   // some antes do último quadro do vídeo (4,13 s)
+    anima(cv, [[0, { opacity: 1 }, 'linear'], [4600, { opacity: 1 }, E_LUZ], [4850, { opacity: 0 }]]);
+    anima($('.intro__escuro'), [[1950, { opacity: 0 }, E_LUZ], [2300, { opacity: 1 }, 'linear'], [4300, { opacity: 1 }, E_LUZ], [4850, { opacity: 0 }]]);
+    anima($('.intro__fundo'), [[4050, { opacity: 1 }, E_LUZ], [4750, { opacity: 0 }]]);   // a foto oficial aparece dentro da luz
+    anima(luz, [[3850, { opacity: 0, transform: 'scale(0.6, 0.55)' }, E_LUZ], [4150, { opacity: 1, transform: 'scale(1.15, 1)' }, E_LUZ], [4850, { opacity: 0, transform: 'scale(1.45, 1.15)' }]]);
+    // XXVI: nasce monumental no centro, sustenta, recua no eixo Z até ficar acima de RENASCER PRAISE
+    var xx = $('.brand-xxvi'), rp = $('.brand-renascer-praise'), rem = $('.brand-remember');
+    if (xx) {
+      // no celular o desfoque (caro num elemento tão ampliado) dá lugar só ao fade + profundidade
+      var B6 = leve ? 'none' : 'blur(6px)', B0 = leve ? 'none' : 'blur(0px)';
+      var T0 = inicio3d(xx, cel ? 0.8 : d[0] < 1024 ? 0.7 : 0.6, 0.5, 260);
+      anima(xx, [[2000, { opacity: 0, filter: B6, transform: T0 }, E_IN], [2300, { opacity: 1, filter: B0, transform: T0 }, 'linear'],
+        [2480, { opacity: 1, filter: B0, transform: T0 }, E_REC], [3150, { opacity: 1, filter: B0, transform: FINAL }]]);
+    }
+    // RENASCER PRAISE: surge grande perto da câmera e recua até encaixar sob o XXVI
+    if (rp) {
+      var w = rp.getBoundingClientRect().width, alvo = Math.min(w * (cel ? 1.12 : d[0] < 1024 ? 1.4 : 1.65), d[0] * 0.94) / d[0];
+      var T1 = inicio3d(rp, alvo, cel ? 0.56 : 0.55, cel ? 320 : 220);
+      var B5 = leve ? 'none' : 'blur(5px)', Z0 = leve ? 'none' : 'blur(0px)';
+      anima(rp, [[2750, { opacity: 0, filter: B5, transform: T1 }, E_IN], [3100, { opacity: 1, filter: Z0, transform: T1 }, E_REC],
+        [3950, { opacity: 1, filter: Z0, transform: FINAL }]]);
+    }
+    // REMEMBER: só fade, já no lugar (espaço reservado no layout)
+    anima(rem, [[3750, { opacity: 0, letterSpacing: '0.65em', marginRight: '-0.65em', transform: 'translateY(4px)' }, E_REC],
+      [4450, { opacity: 1, letterSpacing: '0.5em', marginRight: '-0.5em', transform: 'none' }]]);
+    // interface
+    sobe($('.home__tag'), 4350, 4750, 8);
+    sobe($('#homeHint'), 4450, 4900, 12, ' scale(0.98)');
     var acoes = document.querySelectorAll('.home__actions > :not(#homeHint)');
-    for (var i = 0; i < acoes.length; i++) sobe(acoes[i], 3750, 400, 8);
-    surge($('.louvor-sig--hero'), 3850, 350);
-    surge($('.home__more'), 3850, 350); surge($('.home__list'), 3850, 350); surge($('.home__bar'), 3850, 350);
+    for (var i = 0; i < acoes.length; i++) sobe(acoes[i], 4550, 5000, 8);
+    surge($('.louvor-sig--hero'), 4650, 5100); surge($('.home__more'), 4650, 5100); surge($('.home__list'), 4650, 5100); surge($('.home__bar'), 4650, 5100);
+    artImg = $('.home__arte-img');
   }
   function posiciona(t) { for (var i = 0; i < anims.length; i++) anims[i].currentTime = Math.min(FIM, t); }
+  // continuidade: a foto oficial respira 1,00 → 1,02 em 12 s, uma vez, ancorada no rosto; para se a pessoa navegar
+  function respira() {
+    if (fotoAnim || !artImg || !artImg.animate) return;
+    try {
+      artImg.style.transformOrigin = '50% 24%';
+      fotoAnim = artImg.animate([{ scale: '1' }, { scale: '1.02' }], { duration: 12000, easing: 'ease-out', fill: 'forwards' });
+      var home = $('#home'), para = function () { if (fotoAnim && home.scrollTop > 24) { fotoAnim.pause(); home.removeEventListener('scroll', para); } };
+      home.addEventListener('scroll', para, { passive: true });
+      new MutationObserver(function (m, ob) { if (home.classList.contains('is-hidden')) { if (fotoAnim) fotoAnim.pause(); ob.disconnect(); } }).observe(home, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) { fotoAnim = null; }
+  }
 
   var t = 0, tIni = 0, comecou = false, acabou = false, raf = 0, espera = 0;
   function quadro() {
     if (acabou) return;
     var agora = performance.now();
     if (!video.ended && !video.paused && video.readyState >= 2) { t = Math.max(t, video.currentTime * 1000); tIni = agora - t; }
-    else if (video.ended || t >= 3600) t = agora - tIni;       // vídeo terminou: o relógio segue sozinho até 4,2 s
-    posiciona(t);
+    else if (video.ended || t >= 3900) t = agora - tIni;       // vídeo terminou: o relógio segue sozinho até o fim
+    posiciona(t); desenha(t);
+    if (t >= 4050) respira();
     if (t >= FIM) return encerra(false);
     raf = requestAnimationFrame(quadro);
   }
   function começa() {
     if (comecou || acabou) return;
-    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", começa, { once: true }); return; }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', começa, { once: true }); return; }
     comecou = true; clearTimeout(limite);
     monta(); tIni = performance.now() - video.currentTime * 1000;
     raf = requestAnimationFrame(quadro);
@@ -84,13 +227,15 @@
     clearTimeout(limite); clearTimeout(espera); cancelAnimationFrame(raf);
     try { sessionStorage.setItem(CHAVE, '1'); sessionStorage.setItem('rp26:abertura', '1'); } catch (e) {}
     document.removeEventListener('keydown', tecla); document.removeEventListener('visibilitychange', aba);
-    removeEventListener('resize', posicionaLuz);
+    removeEventListener('resize', ajusta);
     var some = function () {
       try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {}
+      try { cv.width = cv.height = 0; } catch (e) {}
       box.remove(); if (pular) pular.remove();
     };
-    if (rapido) {        // pular / falha: a página aparece em ≤200 ms
+    if (rapido) {        // pular / falha: tudo vai para a posição definitiva em ≤200 ms, sem resíduo
       for (var i = 0; i < anims.length; i++) anims[i].cancel();
+      if (fotoAnim) { fotoAnim.cancel(); fotoAnim = null; }
       raiz.classList.remove('intro-on');
       box.style.transition = 'opacity 180ms ease'; box.style.opacity = '0'; box.style.pointerEvents = 'none';
       if (pular) pular.style.display = 'none';
@@ -114,7 +259,7 @@
   if (pular) pular.addEventListener('click', function () { encerra(true); });
   document.addEventListener('keydown', tecla);
   document.addEventListener('visibilitychange', aba);
-  addEventListener('resize', posicionaLuz);
+  addEventListener('resize', ajusta);
   // o play só sai com a página montada: assim o 1º quadro do vídeo é o instante zero da timeline
   function toca() { if (acabou) return; var p = video.play(); if (p && p.catch) p.catch(function () { encerra(true); }); }   // autoplay bloqueado → página direto
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', toca, { once: true }); else toca();

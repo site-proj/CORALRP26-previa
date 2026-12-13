@@ -1586,12 +1586,32 @@ body.entra-player .player { animation: controlesEntram 380ms var(--ease-out) bot
 /* abaixo da foto o fundo é preto quente contínuo (sem segunda imagem), com luz ambiente bem leve nas bordas */
 .home.com-arte { background: radial-gradient(ellipse 70% 40% at 0% 100%, rgba(185, 54, 33, .07), transparent 70%), radial-gradient(ellipse 70% 40% at 100% 100%, rgba(245, 130, 57, .05), transparent 70%), var(--bg-primary); background-attachment: fixed; }
 .home.com-arte .home__arte { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%); }
-/* XXVI abaixo do REMEMBER da foto (a posição do bloco vem do layoutHome, sempre abaixo do texto da arte) */
-.home__xxvi { display: none; }
-.home.com-arte .home__xxvi { display: block; width: clamp(120px, 24vw, 210px); height: auto; margin: 0 auto 12px; opacity: .9; mix-blend-mode: screen; }
-html.abertura-anim .home .home__xxvi { animation: sobe8 700ms var(--ease-out) 650ms both; }
-@media (prefers-reduced-motion: reduce) { html.abertura-anim .home .home__xxvi { animation: none; } }
-/* XXVI na mesma linha de RENASCER PRAISE quando há espaço à direita (computador/tablet largo) */
-.home__xxvi-linha { display: none; }
-.home.com-arte.xxvi-na-linha .home__xxvi-linha { display: block; position: absolute; width: auto; opacity: .95; mix-blend-mode: screen; }
-.home.com-arte.xxvi-na-linha .home__xxvi { display: none; }
+
+/* ---------- Título da abertura: RENASCER PRAISE XXVI (Higuen) + REMEMBER (Geist), centralizados ---------- */
+.home__marca { margin: 0 auto 18px; display: grid; justify-items: center; align-items: end; row-gap: 12px;
+  grid-template-areas: "rp" "rem" "xx"; filter: drop-shadow(0 2px 18px rgba(16, 11, 9, .55)); }
+.home__marca img { display: block; width: auto; height: auto; }
+.home__marca-rp { grid-area: rp; height: clamp(34px, 10.4vw, 56px) !important; max-width: 92vw; object-fit: contain; }
+.home__marca-xx { grid-area: xx; height: clamp(34px, 10.4vw, 56px) !important; }
+.home__remember { grid-area: rem; font: 500 clamp(13px, 3.4vw, 16px)/1 var(--font); text-transform: uppercase; letter-spacing: .5em; margin-right: -.5em; color: var(--text-primary); }
+@media (min-width: 700px) {
+  /* uma linha só: RENASCER PRAISE XXVI, REMEMBER embaixo; o conjunto fica no centro */
+  .home__marca { grid-template-areas: "rp xx" "rem rem"; column-gap: .34em; row-gap: 16px; font-size: clamp(52px, 5.6vw, 96px); }
+  .home__marca-rp, .home__marca-xx { height: 1em !important; max-width: none; }
+  .home__remember { font-size: clamp(15px, 1.35vw, 22px); }
+}
+/* entrada (primeira abertura da sessão) */
+@keyframes marcaRp { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes marcaXx { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes marcaRem { from { opacity: 0; letter-spacing: .62em; } to { opacity: 1; letter-spacing: .5em; } }
+html.abertura-anim .home .home__marca-rp { animation: marcaRp 900ms var(--ease-out) 200ms both; }
+html.abertura-anim .home .home__marca-xx { animation: marcaXx 950ms var(--ease-out) 350ms both; }
+html.abertura-anim .home .home__remember { animation: marcaRem 850ms var(--ease-out) 600ms both; }
+@media (prefers-reduced-motion: reduce) { html.abertura-anim .home .home__marca * { animation: none; } }
+/* REMEMBER na proporção da arte original (≈ metade da altura das maiúsculas do título) */
+.home__remember { font-size: clamp(14px, 4.3vw, 20px); }
+.home__marca { row-gap: 14px; }
+@media (min-width: 700px) {
+  .home__remember { font-size: clamp(18px, 1.85vw, 34px); }
+  .home__marca { row-gap: clamp(16px, 1.5vw, 26px); }
+}

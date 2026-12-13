@@ -1,10 +1,10 @@
 // Material de Estudo Praise 26 — funciona sem internet.
 // Páginas/letras: rede primeiro (sempre a versão nova), cópia guardada se estiver sem internet.
 // Músicas: só ficam no aparelho quando a pessoa toca em "Baixar músicas"; o player lê do aparelho, inclusive em trechos (Range).
-const APP = 'praise26previa-app-v1';
+const APP = 'praise26previa-app-v2';
 const AUDIO = 'praise26-audio';
 const BASE = ['./', 'index.html', 'css/style.css', 'js/lyrics.js', 'js/player.js', 'data/repertorio.json', 'data/ondas.json', 'manifest.webmanifest',
-  'assets/images/logo-renascer-praise26-higuen.webp', 'assets/images/background-palco.webp', 'assets/images/abertura-remember.webp', 'assets/images/xxvi.webp', 'assets/images/banner-xxvi.webp', 'assets/images/logo-louvor.webp', 'assets/images/icone-192.png'];
+  'assets/images/marca-renascer-praise26.webp', 'assets/images/background-palco.webp', 'assets/images/abertura-remember.webp', 'assets/images/abertura-remember-960.webp', 'assets/images/xxvi.webp', 'assets/images/banner-xxvi.webp', 'assets/images/banner-xxvi-800.webp', 'assets/images/logo-louvor.webp', 'assets/images/icone-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(APP).then((c) => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting()));

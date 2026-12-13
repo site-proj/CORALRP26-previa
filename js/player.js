@@ -589,12 +589,12 @@
         for (let k = Math.floor(t0 * porSeg), kf = Math.max(k + 1, Math.ceil(t1 * porSeg)); k < kf && k < picos.length; k++) v = Math.max(v, picos[k]);
         const tm = (t0 + t1) / 2;
         const dentro = st.a != null && st.b != null && tm >= st.a && tm <= st.b;
-        g.fillStyle = dentro ? '#FF9E58' : 'rgba(230, 195, 166, .5)';
+        g.fillStyle = dentro ? '#FFB65C' : '#947D74'; // trecho escolhido em dourado, resto em cinza quente
         const bh = Math.max(3, v / 100 * alto);
         g.fillRect(i * bw + bw * 0.2, meio - bh / 2, Math.max(1.5, bw * 0.6), bh);
       }
     }
-    g.fillStyle = 'rgba(230, 195, 166, .35)'; g.fillRect(0, base, w, 2);
+    g.fillStyle = 'rgba(242, 213, 190, .35)'; g.fillRect(0, base, w, 2);
     const ct = audio.currentTime || 0;
     if (d && ct >= v0 && ct <= v1) { const x = Math.min(w - 1, (ct - v0) / vs * w); g.fillStyle = 'rgba(255, 255, 255, .9)'; g.fillRect(x - 1, 2, 2, base - 2); }
     const pos = {};
@@ -815,7 +815,17 @@
     setTimeout(() => $('btnToolsClose').focus(), 50);
   }
   function closeTools(restore) {
-    if ($('tools').hidden) return;
+    if ($('tools').hidden || $('tools').classList.contains('is-saindo')) return;
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (mqMobile.matches && !reduz) {
+      // painel desce (260 ms) antes de sumir; o fundo escurecido sai junto
+      $('tools').classList.add('is-saindo'); $('backdrop').classList.add('is-saindo');
+      setTimeout(() => { $('tools').classList.remove('is-saindo'); $('tools').style.transform = ''; $('backdrop').classList.remove('is-saindo'); fecharToolsAgora(restore); }, 260);
+      return;
+    }
+    fecharToolsAgora(restore);
+  }
+  function fecharToolsAgora(restore) {
     $('tools').hidden = true;
     if (!$('queue').classList.contains('is-open')) $('backdrop').hidden = true;
     $('backdrop').classList.remove('is-tools');
@@ -826,6 +836,19 @@
   $('btnToolsM').addEventListener('click', (e) => toggleTools(e.currentTarget));
   $('btnToolsF').addEventListener('click', (e) => toggleTools(e.currentTarget));
   $('btnToolsClose').addEventListener('click', () => closeTools(true));
+  (() => {
+    const painel = $('tools'); let y0 = null, dy = 0;
+    painel.addEventListener('pointerdown', (e) => {
+      if (!mqMobile.matches || !e.target.closest('.tools__grip, .tools__head') || e.target.closest('button')) return;
+      y0 = e.clientY; dy = 0; painel.setPointerCapture(e.pointerId); painel.style.transition = 'none';
+    });
+    painel.addEventListener('pointermove', (e) => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); painel.style.transform = 'translateY(' + dy + 'px)'; });
+    const solta = () => {
+      if (y0 === null) return; y0 = null; painel.style.transition = '';
+      if (dy > 90) closeTools(true); else painel.style.transform = '';
+    };
+    painel.addEventListener('pointerup', solta); painel.addEventListener('pointercancel', solta);
+  })();
   $('backdrop').addEventListener('click', () => { closeQueue(); closeTools(); });
   document.addEventListener('pointerdown', (e) => {
     if ($('tools').hidden || mqMobile.matches) return;
@@ -1243,7 +1266,9 @@
     if (home.classList.contains("com-arte")) {
       // abertura com a arte do Remember: a arte já traz o nome; o logo só aparece na barra ao rolar
       const artH = Math.round(Math.min(util * 0.96, W * 1.3, 1100)); // celular: corta as laterais e mantém o título inteiro
-      const introTop = Math.round(artH * 0.64);
+      // a foto (1672×884) cobre a largura e a altura da área; o REMEMBER da arte termina em ~60% da altura da foto desenhada
+      const fotoH = 884 * Math.max(W / 1672, artH / 884);
+      const introTop = Math.round(Math.max(artH * 0.64, fotoH * 0.605 + 6));
       const heroH = Math.max(introTop + introH + 28, artH) - barH;
       homeHero.style.height = Math.round(heroH) + "px";
       homeHero.style.setProperty("--arte-h", artH + "px");
@@ -1272,13 +1297,26 @@
     const sc = homeGeo.s0 + (1 - homeGeo.s0) * e, dy = homeGeo.dy0 * (1 - e);
     homeLogo.style.transform = 'translate(-50%, -50%) translateY(' + dy.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
     home.style.setProperty('--p', p.toFixed(3));
+    if (homeGeo.arte) homeHero.style.setProperty('--px', (p * 12).toFixed(1) + 'px');
     if (homeGeo.arte) homeLogo.style.opacity = Math.min(1, Math.max(0, (p - 0.35) / 0.4)).toFixed(2);
     if (p > 0.25) home.classList.add('is-listed');
     home.classList.toggle('is-up', p > 0.6);
+    home.classList.toggle('luz-off', p > 0.95);
   }
   home.addEventListener('scroll', () => requestAnimationFrame(onHomeScroll), { passive: true });
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => layoutHome()).observe(home);
   homeLogo.addEventListener('load', layoutHome);
+  try {
+    // a classe é posta no <head> (sem piscar); aqui só é retirada no fim, e some se a página abriu direto numa música
+    const raiz = document.documentElement;
+    if (home.classList.contains('is-hidden')) raiz.classList.remove('abertura-anim');
+    else if (raiz.classList.contains('abertura-anim')) setTimeout(() => raiz.classList.remove('abertura-anim'), 2300);
+    sessionStorage.setItem('rp26:abertura', '1');
+  } catch (e) { /* navegação privada sem sessionStorage: segue sem a animação */ }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('visto'); io.unobserve(en.target); } }), { threshold: 0.4 });
+    ['progCard', 'progCardQ'].forEach((id) => io.observe($(id)));
+  } else ['progCard', 'progCardQ'].forEach((id) => $(id).classList.add('visto'));
   $('homeHint').addEventListener('click', () => {
     home.scrollTo({ top: $('homeListWrap').offsetTop - homeBar.offsetHeight + 4, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     home.classList.add('is-listed');
@@ -1288,7 +1326,14 @@
     home.scrollTo({ top: home.scrollTop + el.getBoundingClientRect().top - home.getBoundingClientRect().top - homeBar.offsetHeight - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   $('homeUp').addEventListener('click', () => home.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  let entraTimer = 0;
+  function animarEntrada(cls) {
+    document.body.classList.remove('entra-player', 'entra-home'); void document.body.offsetWidth;
+    document.body.classList.add(cls); clearTimeout(entraTimer);
+    entraTimer = setTimeout(() => document.body.classList.remove(cls), 450);
+  }
   function hideHome() {
+    animarEntrada('entra-player');
     document.body.classList.add('em-player');
     app.classList.remove('no-choice');
     home.classList.add('is-hidden'); home.setAttribute('aria-hidden', 'true');
@@ -1306,6 +1351,7 @@
   function goHome() { if (history.state && history.state.view === 'letra') history.back(); else showHome(); }
   function showHome() {
     if (app.classList.contains('is-immersive')) return;
+    animarEntrada('entra-home');
     home.classList.remove('is-hidden'); home.removeAttribute('aria-hidden');
     document.body.classList.remove('em-player');
     if (location.search) history.replaceState(history.state, '', location.pathname);
@@ -1390,7 +1436,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v1');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v2');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

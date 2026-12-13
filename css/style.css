@@ -1804,17 +1804,17 @@ html.intro-on .home__marca > * { opacity: 0; }
    REMEMBER (Geist 500, line-height 1): 14,5% da fonte acima das maiúsculas = 0,0608 × --rph.
    margem = espaço visual desejado − folga.  XXVI continua no mesmo lugar; RENASCER PRAISE sobe.
    ========================================================= */
-.home.com-arte .home__marca-xx { margin-bottom: calc(9px - var(--rph) * .3125); }
+.home.com-arte .home__marca-xx { margin-bottom: calc(14px - var(--rph) * .3125); }
 .home.com-arte .home__remember { margin-top: calc(11.5px - var(--rph) * .0608); }
 @media (min-width: 700px) {
-  .home.com-arte .home__marca-xx { margin-bottom: calc(10px - var(--rph) * .3125); }
+  .home.com-arte .home__marca-xx { margin-bottom: calc(16px - var(--rph) * .3125); }
   .home.com-arte .home__remember { margin-top: calc(11px - var(--rph) * .0608); }
 }
 @media (min-width: 1024px) {
-  .home.com-arte .home__marca-xx { margin-bottom: calc(12px - var(--rph) * .3125); }
+  .home.com-arte .home__marca-xx { margin-bottom: calc(20px - var(--rph) * .3125); }
   .home.com-arte .home__remember { margin-top: calc(14px - var(--rph) * .0608); }
 }
 @media (min-width: 700px) and (max-height: 720px) {
-  .home.com-arte .home__marca-xx { margin-bottom: calc(10px - var(--rph) * .3125); }
+  .home.com-arte .home__marca-xx { margin-bottom: calc(16px - var(--rph) * .3125); }
   .home.com-arte .home__remember { margin-top: calc(11px - var(--rph) * .0608); }
 }

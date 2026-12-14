@@ -2150,3 +2150,11 @@ html.intro-on .home__marca > * { opacity: 0; }
 .rep__aviso { margin: 10px 2px 0; font: 400 14px/1.45 var(--font); color: var(--study-text); }
 @keyframes gira { to { transform: rotate(360deg); } }
 @media (max-width: 699px) { .rep__head { grid-template-columns: 1fr; grid-template-areas: "tit" "busca" "mais"; } .rep__title #homeCount { display: inline; margin: 0; } }
+
+/* cabeçalho da área Vozes (substitui o banner "A história continua") */
+.vz-head { margin: 4px 0 18px; padding: 8px 2px 4px; }
+.vz-head__selo { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px 0 10px; border-radius: 999px; background: rgba(232, 120, 66, .14); border: 1px solid rgba(232, 120, 66, .45); color: #FFD9C2; font: 600 12px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; }
+.vz-head__selo .ico { width: 14px; height: 14px; color: #E87842; }
+.vz-head__tit { margin: 14px 0 6px; font: 700 40px/1 var(--font); letter-spacing: -.03em; color: #FAF7F5; }
+.vz-head__sub { margin: 0; font: 400 16px/1.4 var(--font); color: rgba(250, 247, 245, .68); }
+@media (min-width: 700px) { .vz-head__tit { font-size: 56px; } .vz-head__sub { font-size: 18px; } }

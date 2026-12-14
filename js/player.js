@@ -1330,7 +1330,8 @@
   }
   function onHomeScroll() {
     if (!homeGeo) return;
-    const p = Math.min(1, Math.max(0, home.scrollTop / homeGeo.range));
+    // início: a abertura fica parada ao rolar (sem esmaecer, sem mexer a foto); efeito só existia na página única antiga
+    const p = home.classList.contains('area-vozes') ? 1 : 0;
     const e = 1 - Math.pow(1 - p, 3);
     const sc = homeGeo.s0 + (1 - homeGeo.s0) * e, dy = homeGeo.dy0 * (1 - e);
     homeLogo.style.transform = 'translate(-50%, -50%) translateY(' + dy.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
@@ -1509,7 +1510,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = { set textContent(t) { aviso(t); } }; aviso('');
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v31');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v32');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

@@ -2178,3 +2178,6 @@ html.intro-on .home__marca > * { opacity: 0; }
 .nps { display: inline-flex; gap: 4px; }
 .nps b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: rgba(245, 130, 57, .14); color: #FFB65C; font: 700 10.5px/1 var(--font); }
 .nps-lbl { margin-left: -4px; color: rgba(250, 247, 245, .5); }
+
+/* início: sem mini player (o "Continuar ouvindo" já faz esse papel) */
+.home:not(.area-vozes) .home-mini { display: none !important; }

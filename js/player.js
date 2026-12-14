@@ -1031,16 +1031,16 @@
       const mat = document.createElement('span'); mat.className = 'song-mat';
       const temNaipe = !!(t.naipes && (t.naipes.soprano || t.naipes.contralto || t.naipes.tenor));
       mat.innerHTML = '<button type="button" class="mat-chip" data-acao="letra"><svg class="ico" aria-hidden="true"><use href="#i-lyrics"/></svg>Letra</button>' +
-        (temNaipe ? '<button type="button" class="mat-chip" data-acao="vocais"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>Vocais</button>' : '');
+        (temNaipe ? '<button type="button" class="mat-chip" data-acao="vocais" aria-haspopup="menu" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>Vocais</button>' : '');
       mat.querySelectorAll('.mat-chip').forEach((c) => {
-        c.setAttribute('aria-label', (c.dataset.acao === 'letra' ? 'Letra de ' : 'Vocais (soprano, contralto e tenor) de ') + t.titulo);
+        c.setAttribute('aria-label', (c.dataset.acao === 'letra' ? 'Ler a letra de ' : 'Escolher o naipe para ouvir ') + t.titulo);
         c.addEventListener('click', (ev) => {
           ev.stopPropagation();
-          const vocais = c.dataset.acao === 'vocais';
-          if (i !== st.index) loadTrack(i, { autoplay: vocais && !!t.audio, startAt: 0 });
-          else if (vocais && audio.paused && t.audio) togglePlay();
-          hideHome();
-          if (vocais) destacaNaipes();
+          if (c.dataset.acao === 'vocais') { abreNaipeMenu(c, i); return; }
+          // Letra: abre só a letra, grande, para ler (modo foco), sem tocar
+          if (!audio.paused) audio.pause();   // pausa antes de trocar (o botão central mostra play)
+          if (i !== st.index) loadTrack(i, { autoplay: false, startAt: 0 });
+          hideHome(); setImmersive(true);
         });
       });
       li.dataset.index = i;
@@ -1075,7 +1075,43 @@
     if (f > (prefs.pct[t.id] || 0) + 0.005) { prefs.pct[t.id] = f; if (Date.now() - pctSalvo > 5000) { pctSalvo = Date.now(); save(); } }
   });
   audio.addEventListener('ended', () => { const t = st.tracks[st.index]; if (t && t.audio) { prefs.pct[t.id] = 1; save(); } });
-  // botão Vocais: chama atenção para a escolha do naipe no player
+  /* botão Vocais: menu na própria lista para escolher com qual voz ouvir; abre o player já tocando nesse naipe */
+  const naipeMenu = document.createElement('div');
+  naipeMenu.className = 'naipe-menu'; naipeMenu.id = 'naipeMenu'; naipeMenu.setAttribute('role', 'menu'); naipeMenu.hidden = true;
+  document.body.appendChild(naipeMenu);
+  let naipeDono = null;
+  function fechaNaipeMenu(foco) { if (naipeMenu.hidden) return; naipeMenu.hidden = true; if (naipeDono) { naipeDono.setAttribute('aria-expanded', 'false'); if (foco) naipeDono.focus(); } naipeDono = null; }
+  function abreNaipeMenu(chip, i) {
+    if (naipeDono === chip) { fechaNaipeMenu(true); return; }
+    fechaNaipeMenu(false);
+    const t = st.tracks[i];
+    naipeMenu.innerHTML = '<p class="naipe-menu__tit">Ouvir ' + '<span></span> com</p>';
+    naipeMenu.querySelector('span').textContent = t.titulo;
+    availableVoices(t).forEach((v) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.className = 'naipe-menu__op';
+      b.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#' + (v === 'todos' ? 'i-bars' : 'i-mic') + '"/></svg><span></span>';
+      b.querySelector('span').textContent = VOICE_LABEL[v];
+      b.addEventListener('click', () => {
+        fechaNaipeMenu(false);
+        prefs.voice[t.id] = v; save();
+        if (i !== st.index) loadTrack(i, { autoplay: true, startAt: 0 });
+        else { switchVoice(v); if (audio.paused) togglePlay(); }
+        hideHome();
+      });
+      naipeMenu.appendChild(b);
+    });
+    naipeMenu.hidden = false; naipeDono = chip; chip.setAttribute('aria-expanded', 'true'); naipeY = home.scrollTop;
+    const r = chip.getBoundingClientRect(), w = naipeMenu.offsetWidth, h = naipeMenu.offsetHeight;
+    const left = Math.max(12, Math.min(r.left, innerWidth - w - 12));
+    const top = r.bottom + 8 + h > innerHeight - 12 ? r.top - h - 8 : r.bottom + 8;
+    naipeMenu.style.left = Math.round(left) + 'px'; naipeMenu.style.top = Math.round(top) + 'px';
+    requestAnimationFrame(() => { const p = naipeMenu.querySelector('.naipe-menu__op'); if (p) p.focus({ preventScroll: true }); });
+  }
+  document.addEventListener('pointerdown', (e) => { if (!naipeMenu.hidden && !naipeMenu.contains(e.target) && e.target.closest('.mat-chip') !== naipeDono) fechaNaipeMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !naipeMenu.hidden) { e.stopPropagation(); fechaNaipeMenu(true); } }, true);
+  let naipeY = 0;   // só fecha com rolagem de verdade (um toque com leve arrasto não fecha)
+  home.addEventListener('scroll', () => { if (!naipeMenu.hidden && Math.abs(home.scrollTop - naipeY) > 40) fechaNaipeMenu(false); }, { passive: true });
+  addEventListener('resize', () => fechaNaipeMenu(false));
   function destacaNaipes() {
     const v = $('voiceTabs'); if (!v) return;
     v.classList.remove('destaca'); void v.offsetWidth; v.classList.add('destaca');
@@ -1451,7 +1487,7 @@
   });
   function goHome() { if (history.state && history.state.view === 'letra') history.back(); else showHome(); }
   function showHome() {
-    if (app.classList.contains('is-immersive')) return;
+    if (app.classList.contains('is-immersive')) setImmersive(false);   // voltar a partir da Letra (modo foco) cai na lista
     animarEntrada('entra-home');
     home.classList.remove('is-hidden'); home.removeAttribute('aria-hidden'); tituloAba();
     document.body.classList.remove('em-player');
@@ -1548,7 +1584,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = { set textContent(t) { aviso(t); } }; aviso('');
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v33');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v34');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

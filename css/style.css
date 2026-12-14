@@ -2236,3 +2236,13 @@ html.intro-on .home__marca > * { opacity: 0; }
 #voiceTabs.destaca { animation: destacaNaipe 850ms ease-in-out 3; border-radius: 999px; }
 @keyframes destacaNaipe { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 120, 66, 0); } 50% { box-shadow: 0 0 0 4px rgba(232, 120, 66, .55); } }
 @media (prefers-reduced-motion: reduce) { #voiceTabs.destaca { animation: none; outline: 2px solid #E87842; outline-offset: 4px; } }
+
+/* menu "Vocais": escolher o naipe na lista */
+.naipe-menu { position: fixed; z-index: 60; min-width: 220px; padding: 8px; border-radius: 16px; background: #22160F; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 18px 48px rgba(0, 0, 0, .6); }
+.naipe-menu[hidden] { display: none; }
+.naipe-menu__tit { margin: 4px 8px 8px; font: 400 12.5px/1.3 var(--font); color: rgba(250, 247, 245, .6); }
+.naipe-menu__tit span { color: #FAF7F5; font-weight: 600; }
+.naipe-menu__op { display: flex; align-items: center; gap: 10px; width: 100%; height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: #FAF7F5; font: 600 15px/1 var(--font); text-align: left; cursor: pointer; }
+.naipe-menu__op .ico { width: 17px; height: 17px; color: #E87842; }
+.naipe-menu__op:hover, .naipe-menu__op:focus-visible { background: rgba(232, 120, 66, .16); outline: none; }
+.mat-chip[aria-expanded="true"] { background: rgba(232, 120, 66, .2); border-color: rgba(232, 120, 66, .7); }

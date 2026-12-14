@@ -2158,3 +2158,23 @@ html.intro-on .home__marca > * { opacity: 0; }
 .vz-head__tit { margin: 14px 0 6px; font: 700 40px/1 var(--font); letter-spacing: -.03em; color: #FAF7F5; }
 .vz-head__sub { margin: 0; font: 400 16px/1.4 var(--font); color: rgba(250, 247, 245, .68); }
 @media (min-width: 700px) { .vz-head__tit { font-size: 56px; } .vz-head__sub { font-size: 18px; } }
+
+/* área Vozes: fundo com luz de palco + grão sutil */
+.home.area-vozes { background:
+  radial-gradient(ellipse 60% 38% at 85% 0%, rgba(245, 130, 57, .22), transparent 70%),
+  radial-gradient(ellipse 55% 35% at 0% 28%, rgba(185, 54, 33, .20), transparent 70%),
+  radial-gradient(ellipse 70% 45% at 100% 70%, rgba(255, 182, 92, .08), transparent 70%),
+  linear-gradient(180deg, #1A100C 0%, #100B09 45%, #140D0A 100%); background-attachment: fixed; }
+.home.area-vozes::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* músicas em cartões */
+.home.area-vozes .home__songs { display: grid; gap: 10px; }
+.home.area-vozes .home-song { background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .025)); border: 1px solid rgba(255, 255, 255, .07); border-radius: 18px; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .8); }
+.home.area-vozes .home-song::after { display: none; }
+.home.area-vozes .home-song[aria-current="true"] { background: linear-gradient(90deg, rgba(245, 130, 57, .26), rgba(245, 130, 57, .08) 60%, rgba(255, 255, 255, .03)); border-color: rgba(245, 130, 57, .5); box-shadow: 0 14px 40px -20px rgba(245, 130, 57, .6); }
+@media (hover: hover) { .home.area-vozes .home-song:not([aria-current="true"]):hover { background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .04)); border-color: rgba(255, 255, 255, .12); } }
+.home.area-vozes .home-song__onda { background: linear-gradient(150deg, #3A2018, #1D1411); border: 1px solid rgba(245, 130, 57, .25); border-radius: 14px; }
+/* etiquetas de naipes */
+.nps { display: inline-flex; gap: 4px; }
+.nps b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: rgba(245, 130, 57, .14); color: #FFB65C; font: 700 10.5px/1 var(--font); }
+.nps-lbl { margin-left: -4px; color: rgba(250, 247, 245, .5); }

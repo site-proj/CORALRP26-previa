@@ -1067,6 +1067,9 @@
       const fv = !!prefs.favs[tt.id], es = estadoDe(tt);
       const partes = [];
       if (!tt.audio) partes.push('<span class="st st--letra">Só letra</span>');
+      // etiquetas dos naipes que a música tem (S · C · T)
+      const nps = [['soprano', 'S'], ['contralto', 'C'], ['tenor', 'T']].filter(([k]) => tt.naipes && tt.naipes[k]);
+      if (nps.length) partes.push('<span class="nps" aria-hidden="true">' + nps.map(([, l]) => '<b>' + l + '</b>').join('') + '</span><span class="nps-lbl" aria-hidden="true">naipes</span>');
       if (es) partes.push('<span class="st st--' + es + '">' + ESTUDO[es] + '</span>');
       sub.innerHTML = partes.join(''); sub.hidden = !partes.length;
       const fb = b.parentNode.querySelector('.song-fav');
@@ -1506,7 +1509,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = { set textContent(t) { aviso(t); } }; aviso('');
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v30');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v31');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

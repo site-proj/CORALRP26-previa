@@ -1067,25 +1067,6 @@ body:has(.app.is-immersive) .bg::after { background: rgba(12, 8, 7, .94); }   /*
 .tag--estudo { color: var(--lilac); }
 .tag--dominada { color: #7BE0A4; }
 
-/* mini-player preso embaixo do repertório */
-.home-mini {
-  position: sticky; z-index: 6; bottom: calc(12px + var(--safe-b));
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px;
-  margin: 18px clamp(12px, 4vw, 28px) 0; padding: 8px 8px 8px 16px;
-  border-radius: 18px; background: rgba(37, 20, 15, .94); border: 1px solid rgba(242, 213, 190, .2);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 12px 34px rgba(0, 0, 0, .45);
-  max-width: 720px;
-}
-.home-mini[hidden] { display: none; }
-.home-mini__open { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 14px; min-height: 48px; background: none; border: 0; color: var(--w-100); text-align: left; padding: 0; font: inherit; }
-.home-mini__open .eq { height: 18px; }
-.home-mini__open .eq i { width: 4px; }
-.home-mini__txt { display: grid; gap: 8px; min-width: 0; }
-.home-mini__txt strong { font-weight: 600; font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.home-mini__bar { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .16); overflow: hidden; }
-.home-mini__bar i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 2px; }
-.home-mini__pp { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold); background: none; color: var(--gold); display: grid; place-items: center; }
-.home-mini__pp .ico { width: 18px; height: 18px; }
 
 /* ---------- Ferramentas: lista ---------- */
 .tools__head { gap: 8px; }
@@ -2179,8 +2160,6 @@ html.intro-on .home__marca > * { opacity: 0; }
 .nps b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: rgba(245, 130, 57, .14); color: #FFB65C; font: 700 10.5px/1 var(--font); }
 .nps-lbl { margin-left: -4px; color: rgba(250, 247, 245, .5); }
 
-/* início: sem mini player (o "Continuar ouvindo" já faz esse papel) */
-.home:not(.area-vozes) .home-mini { display: none !important; }
 
 /* ===== Lista de músicas em colunas (modelo da referência, sem imagens) ===== */
 .home.area-vozes .home-song__onda, .home.area-vozes .home-song__capa-box { display: none; }

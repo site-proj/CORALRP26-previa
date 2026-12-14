@@ -291,7 +291,6 @@
       const seek = $('seek');
       seek.value = t;
       setFill(seek, (t / d) * 100);
-      $('homeMiniFill').style.width = (t / d * 100).toFixed(2) + '%';
     }
     const sec = Math.floor(t);
     if (sec !== st.lastSec) {
@@ -325,7 +324,6 @@
   audio.addEventListener('pause', () => { app.classList.remove('is-playing'); stopLoop(); sync(); savePosition(true); updateStatus(); abPlayIcon(); });
   function abPlayIcon() {
     const b = $('abPlay'); b.querySelector('use').setAttribute('href', audio.paused ? '#i-play' : '#i-pause'); b.setAttribute('aria-label', audio.paused ? 'Reproduzir' : 'Pausar');
-    $('homeMiniIco').setAttribute('href', audio.paused ? '#i-play' : '#i-pause'); $('homeMiniPP').setAttribute('aria-label', audio.paused ? 'Reproduzir' : 'Pausar');
   }
   $('abPlay').addEventListener('click', () => togglePlay());
   $('abBack10').addEventListener('click', () => skip(-10));
@@ -1012,7 +1010,9 @@
       b.setAttribute('aria-label', b.dataset.rotulo);
       li.dataset.busca = norm(t.titulo + ' ' + (t.subtitulo || ''));
       if (i === st.index) b.setAttribute('aria-current', 'true');
-      b.addEventListener('click', () => {
+      b.addEventListener('click', (ev) => {
+        // música atual: o botão redondo pausa/continua ali mesmo, sem abrir o player (substitui o mini player)
+        if (i === st.index && t.audio && ev.target.closest('.home-song__go')) { togglePlay(); return; }
         if (i !== st.index) loadTrack(i, { autoplay: true, startAt: 0 });
         else if (audio.paused) togglePlay();
         hideHome();
@@ -1274,15 +1274,8 @@
   document.addEventListener('visibilitychange', () => aplicarWake(false));
   aplicarWake(false);
 
-  /* mini-player no repertório */
-  function pintarMini() {
-    const t = st.tracks[st.index];
-    const on = !!(t && t.audio && !app.classList.contains('no-choice'));
-    $('homeMini').hidden = !on;
-    if (on) $('homeMiniTitle').textContent = t.titulo;
-  }
-  $('homeMiniOpen').addEventListener('click', () => hideHome());
-  $('homeMiniPP').addEventListener('click', () => togglePlay());
+  // mini player removido (repetia a música destacada na lista); a função fica vazia para as chamadas existentes
+  function pintarMini() {}
   /* busca no repertório da abertura: tempo real, sem acento e sem maiúsculas; numeração original mantida */
   const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   let filtro = '';
@@ -1526,7 +1519,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = { set textContent(t) { aviso(t); } }; aviso('');
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v35');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v36');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

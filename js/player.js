@@ -1291,26 +1291,10 @@
   $('homeSearchClear').addEventListener('click', limparBusca);
   $('homeEmptyClear').addEventListener('click', () => { if ($('homeSearch').value.trim()) limparBusca(); else aplicaFiltro(''); });
 
-  /* menu ⋯ do repertório: ouvir sem internet e instalar (popover no computador, painel de baixo no celular) */
-  const repMenu = $('repMenu'), repMoreBtn = $('repMoreBtn');
-  function abreRepMenu() {
-    const caixa = repMenu.querySelector('.rep-menu__caixa');
-    repMenu.hidden = false; repMoreBtn.setAttribute('aria-expanded', 'true');
-    if (!mqMobile.matches) { const r = repMoreBtn.getBoundingClientRect(); caixa.style.top = Math.round(r.bottom + 8) + 'px'; caixa.style.right = Math.round(innerWidth - r.right) + 'px'; }
-    else { caixa.style.top = ''; caixa.style.right = ''; }
-    const p2 = $('offlinePanel'); if (p2.hidden) $('btnOffline').click();   // abre já com a explicação e o botão de baixar
-    requestAnimationFrame(() => $('btnOffline').focus());
-  }
-  function fechaRepMenu(devolveFoco) {
-    if (repMenu.hidden) return;
-    repMenu.hidden = true; repMoreBtn.setAttribute('aria-expanded', 'false');
-    if (devolveFoco) repMoreBtn.focus();
-  }
-  repMoreBtn.addEventListener('click', () => (repMenu.hidden ? abreRepMenu() : fechaRepMenu(true)));
-  repMenu.addEventListener('click', (e) => { if (e.target.closest('[data-fecha]')) fechaRepMenu(true); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !repMenu.hidden) { e.stopPropagation(); fechaRepMenu(true); } }, true);
-  home.addEventListener('scroll', () => { if (!mqMobile.matches) fechaRepMenu(false); }, { passive: true });
-  addEventListener('resize', () => fechaRepMenu(false));
+  /* ações do repertório (Baixar músicas / Instalar app): botões diretos, sem painel */
+  const repMoreBtn = $('repMoreBtn'), repAviso = $('repAviso');
+  const aviso = (t) => { repAviso.textContent = t || ''; repAviso.hidden = !t; };
+  function fechaRepMenu() {}
   let homeGeo = null;
   function layoutHome() {
     const H = home.clientHeight, W = home.clientWidth, barH = homeBar.offsetHeight;
@@ -1483,8 +1467,7 @@
   if (ehIOS && !instalado()) $('btnInstall').hidden = false;
   $('btnInstall').addEventListener('click', async () => {
     if (pedidoInstalar) { pedidoInstalar.prompt(); const r = await pedidoInstalar.userChoice; if (r.outcome === 'accepted') $('btnInstall').hidden = true; pedidoInstalar = null; return; }
-    const m = $('installMsg'); m.hidden = false;
-    m.textContent = ehIOS ? 'No iPhone: toque em Compartilhar (quadrado com seta) e depois em "Adicionar à Tela de Início".' : 'No menu do navegador (⋮), toque em "Instalar app" ou "Adicionar à tela inicial".';
+    aviso(ehIOS ? 'No iPhone: toque em Compartilhar (quadrado com seta) e depois em "Adicionar à Tela de Início".' : 'No menu do navegador (⋮), toque em "Instalar app" ou "Adicionar à tela inicial".');
   });
 
   /* ---------- Ouvir sem internet ---------- */
@@ -1494,46 +1477,36 @@
   const MB = 34;
   function pintarOffline() {
     const { n, total, baixando: b, erro } = offline;
-    const pill = $('btnOffline'), ico = pill.querySelector('use'), txt = $('offlineTxt');
     const completo = total > 0 && n === total, semRede = navigator.onLine === false;
-    let estado = 'nenhum', rotulo = 'Ouvir sem internet', icone = '#i-download';
-    if (b) { estado = 'preparando'; rotulo = 'Preparando músicas · ' + offline.i + ' de ' + total; icone = '#i-loader'; }
-    else if (erro) { estado = 'erro'; rotulo = 'Erro ao salvar · tentar de novo'; icone = '#i-alert'; }
+    let estado = 'nenhum', rotulo = 'Baixar músicas', icone = '#i-download';
+    if (b) { estado = 'preparando'; rotulo = 'Baixando ' + offline.i + ' de ' + total; icone = '#i-loader'; }
+    else if (erro) { estado = 'erro'; rotulo = 'Tentar de novo'; icone = '#i-alert'; }
     else if (completo) { estado = 'ok'; rotulo = 'Disponível offline'; icone = '#i-check'; }
-    else if (semRede) { estado = 'semrede'; rotulo = n ? 'Sem conexão · ' + n + ' de ' + total + ' salvas' : 'Sem conexão'; icone = '#i-wifi-off'; }
-    else if (n) { estado = 'parcial'; rotulo = 'Parcialmente disponível · ' + n + ' de ' + total; icone = '#i-download'; }
-    pill.dataset.estado = estado; ico.setAttribute('href', icone); txt.textContent = rotulo;
-    $('repMoreOk').hidden = estado !== 'ok';
-    $('offlineBar').hidden = !b; $('offlineBarFill').style.width = (total ? (offline.i / total) * 100 : 0) + '%';
-    const go = $('btnOfflineGo');
-    go.hidden = completo && !b; go.disabled = b || semRede;
-    $('offlineGoTxt').textContent = b ? 'Baixando…' : (n ? 'Baixar as ' + (total - n) + ' que faltam' : 'Baixar ' + total + ' músicas (~' + MB + ' MB)');
-    $('offlinePanelTxt').textContent = completo
-      ? 'As ' + total + ' músicas e as letras estão guardadas neste aparelho, dentro do app. Funcionam no modo avião ou sem sinal. Se você limpar os dados do navegador, é só baixar de novo.'
-      : 'Baixe as músicas e as letras para este aparelho (~' + MB + ' MB). Elas ficam guardadas dentro do app e tocam mesmo sem internet.' + (semRede ? ' Conecte-se à internet para baixar.' : '');
+    else if (semRede) { estado = 'semrede'; rotulo = 'Sem conexão'; icone = '#i-wifi-off'; }
+    else if (n) { estado = 'parcial'; rotulo = 'Baixar as ' + (total - n) + ' que faltam'; icone = '#i-download'; }
+    repMoreBtn.dataset.estado = estado; $('repMoreIco').setAttribute('href', icone); $('repMoreTxt').textContent = rotulo;
+    repMoreBtn.disabled = b || (semRede && !completo);
+    repMoreBtn.setAttribute('aria-label', estado === 'nenhum' ? 'Baixar as ' + total + ' músicas para ouvir sem internet (~' + MB + ' MB)' : rotulo);
   }
   async function estadoOffline() {
-    if (!('caches' in window) || !('serviceWorker' in navigator)) { $('btnOffline').hidden = true; return; }
+    if (!('caches' in window) || !('serviceWorker' in navigator)) { repMoreBtn.hidden = true; return; }
+    repMoreBtn.hidden = false;
     const c = await caches.open(CACHE_AUDIO);
     let n = 0; for (const t of comAudio()) if (await c.match(new URL(t.audio, location.href).href)) n++;
     offline.n = n; offline.total = comAudio().length;
     pintarOffline();
     return { n, total: offline.total };
   }
-  $('btnOffline').addEventListener('click', () => {
-    const p2 = $('offlinePanel'), abrir = p2.hidden;
-    p2.hidden = !abrir; $('btnOffline').setAttribute('aria-expanded', String(abrir));
-  });
   window.addEventListener('online', pintarOffline);
   window.addEventListener('offline', pintarOffline);
-  $('btnOfflineGo').addEventListener('click', async () => {
+  repMoreBtn.addEventListener('click', async () => {
     if (offline.baixando) return;
     const est = await estadoOffline();
-    if (est && est.n === est.total) return;
+    if (est && est.n === est.total) { aviso('As ' + est.total + ' músicas e as letras estão salvas neste aparelho e tocam sem internet.'); return; }
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
-    const msg = $('offlineMsg'); msg.textContent = '';
+    const msg = { set textContent(t) { aviso(t); } }; aviso('');
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v28');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v29');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {
@@ -1550,8 +1523,8 @@
     } catch (e) { offline.erro = true; msg.textContent = 'O download parou (internet ou espaço do aparelho). Toque em baixar para continuar de onde parou.'; }
     offline.baixando = false; estadoOffline();
   });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => estadoOffline()).catch(() => { $('btnOffline').hidden = true; });
-  else $('btnOffline').hidden = true;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => estadoOffline()).catch(() => { repMoreBtn.hidden = true; });
+  else repMoreBtn.hidden = true;
 
   $('homeContinue').addEventListener('click', () => { hideHome(); if (st.tracks[st.index] && st.tracks[st.index].audio && audio.paused) togglePlay(); });
   $('repCont').addEventListener('click', () => { hideHome(); if (st.tracks[st.index] && st.tracks[st.index].audio && audio.paused) togglePlay(); });   // mesmo áudio, mesma posição salva

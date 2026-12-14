@@ -2126,3 +2126,27 @@ html.intro-on .home__marca > * { opacity: 0; }
 .home:not(.area-vozes) .home__more { display: none; }
 .home.area-vozes .home__hero { display: none; }
 .home.area-vozes .home__up { opacity: 1; pointer-events: auto; }
+
+/* botão "Ouvir offline" do repertório: com texto e cor, fácil de achar (antes era só ⋯) */
+.rep__more { width: auto; height: 44px; padding: 0 16px 0 13px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232, 120, 66, .14); border-color: rgba(232, 120, 66, .55); color: #FFD9C2; font: 600 14px/1 var(--font); white-space: nowrap; }
+.rep__more .ico { width: 18px; height: 18px; color: var(--brand-primary, #E87842); }
+.rep__more[data-estado="ok"] { background: rgba(255, 255, 255, .04); border-color: var(--study-border); color: var(--study-text); }
+.rep__more[data-estado="ok"] .ico { color: var(--study-success); }
+@media (hover: hover) { .rep__more:hover { background: rgba(232, 120, 66, .22); } }
+@media (max-width: 520px) { .rep__title #homeCount { display: block; margin-top: 4px; } }
+
+/* ações diretas do repertório */
+.rep__acoes { grid-area: mais; display: flex; flex-wrap: wrap; gap: 8px; }
+.rep__acao { height: 44px; padding: 0 16px 0 13px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  background: rgba(232, 120, 66, .14); border: 1px solid rgba(232, 120, 66, .55); color: #FFD9C2; font: 600 14px/1 var(--font); white-space: nowrap; transition: background 200ms ease; }
+.rep__acao .ico { width: 18px; height: 18px; color: #E87842; }
+.rep__acao--sec, .rep__acao[data-estado="ok"] { background: rgba(255, 255, 255, .04); border-color: var(--study-border); color: var(--study-text); }
+.rep__acao--sec .ico { color: var(--study-text); }
+.rep__acao[data-estado="ok"] .ico { color: var(--study-success); }
+.rep__acao[data-estado="preparando"] .ico { animation: gira 1s linear infinite; }
+.rep__acao:disabled { cursor: default; opacity: .8; }
+@media (hover: hover) { .rep__acao:not(:disabled):hover { background: rgba(232, 120, 66, .22); } }
+.rep__aviso { margin: 10px 2px 0; font: 400 14px/1.45 var(--font); color: var(--study-text); }
+@keyframes gira { to { transform: rotate(360deg); } }
+@media (max-width: 699px) { .rep__head { grid-template-columns: 1fr; grid-template-areas: "tit" "busca" "mais"; } .rep__title #homeCount { display: inline; margin: 0; } }

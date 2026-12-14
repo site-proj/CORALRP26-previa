@@ -210,8 +210,9 @@
               <input id="homeSearch" type="search" placeholder="Buscar música" autocomplete="off" enterkeyhint="search">
               <button class="search__clear" id="homeSearchClear" type="button" aria-label="Limpar busca" hidden><svg class="ico"><use href="#i-x"/></svg></button>
             </label>
-            <button class="rep__more" id="repMoreBtn" type="button" aria-label="Opções: ouvir sem internet e instalar" aria-haspopup="dialog" aria-expanded="false" aria-controls="repMenu"><svg class="ico" aria-hidden="true"><use href="#i-more"/></svg><i class="rep__more-ok" id="repMoreOk" title="Disponível offline" hidden></i></button>
+            <div class="rep__acoes"><button class="rep__acao" id="repMoreBtn" type="button" hidden><svg class="ico" aria-hidden="true"><use id="repMoreIco" href="#i-download"/></svg><span id="repMoreTxt">Baixar músicas</span></button><button class="rep__acao rep__acao--sec" id="btnInstall" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Instalar app</span></button></div>
           </div>
+          <p class="rep__aviso" id="repAviso" role="status" aria-live="polite" hidden></p>
           <div class="rep__filtros" id="repFiltros" role="group" aria-label="Filtrar músicas">
             <button class="chip" type="button" data-f="" aria-pressed="true">Todas</button>
             <button class="chip" type="button" data-f="fav" aria-pressed="false">Favoritas</button>
@@ -222,48 +223,7 @@
         </div>
         <ol class="home__songs" id="homeList"></ol>
         <p class="home__empty" id="homeEmpty" hidden><span id="homeEmptyTxt">Nenhuma música encontrada.</span> <button class="text-link" id="homeEmptyClear" type="button">Limpar busca</button></p>
-
-        <h2 class="home__title home__title--videos" id="ensaios">Ensaios gravados</h2>
-        <ul class="videos">
-          <li class="video">
-            <h3 class="video__title">Ensaio 01</h3>
-            <div class="video__frame">
-              <button class="video__poster" type="button" data-yt="2RpSHi7jypg" aria-label="Assistir ao ensaio 1">
-                <img src="assets/images/ensaios/ensaio-01.webp" alt="" loading="lazy" width="960" height="540">
-                <span class="video__play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span>
-              </button>
-            </div>
-            <a class="video__link" href="https://www.youtube.com/watch?v=2RpSHi7jypg" target="_blank" rel="noopener">Abrir no YouTube</a>
-          </li>
-          <li class="video">
-            <h3 class="video__title">Ensaio 02</h3>
-            <div class="video__frame">
-              <button class="video__poster" type="button" data-yt="GWb9P1NPs5U" aria-label="Assistir ao ensaio 2">
-                <img src="assets/images/ensaios/ensaio-02.webp" alt="" loading="lazy" width="960" height="540">
-                <span class="video__play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span>
-              </button>
-            </div>
-            <a class="video__link" href="https://www.youtube.com/watch?v=GWb9P1NPs5U" target="_blank" rel="noopener">Abrir no YouTube</a>
-          </li>
-        </ul>
         <footer class="home__foot"><div class="louvor-sig louvor-sig--foot"><img src="assets/images/logo-louvor.webp" alt="Louvor Nacional e Internacional" width="480" height="122" loading="lazy"><span>Nacional e Internacional</span></div></footer>
-      </div>
-      <div class="rep-menu" id="repMenu" hidden>
-        <div class="rep-menu__fundo" data-fecha></div>
-        <div class="rep-menu__caixa" role="dialog" aria-modal="true" aria-labelledby="repMenuTit">
-          <div class="rep-menu__topo"><p class="rep-menu__tit" id="repMenuTit">Opções do repertório</p><button class="rep-menu__x" type="button" data-fecha aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-            <div class="status-row">
-              <button class="status-pill" id="btnOffline" type="button" aria-expanded="false" aria-controls="offlinePanel"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="offlineTxt">Ouvir sem internet</span><svg class="ico status-pill__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-              <button class="status-link" id="btnInstall" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Instalar no celular</span></button>
-            </div>
-            <p class="install-msg" id="installMsg" role="status" hidden></p>
-            <div class="offline-panel" id="offlinePanel" hidden>
-              <p class="offline-panel__txt" id="offlinePanelTxt">Baixe as músicas e as letras para este aparelho. Depois, o repertório toca mesmo sem internet.</p>
-              <div class="offline-bar" id="offlineBar" hidden><i id="offlineBarFill"></i></div>
-              <button class="btn-small" id="btnOfflineGo" type="button"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="offlineGoTxt">Baixar músicas</span></button>
-              <p class="offline-panel__msg" id="offlineMsg" aria-live="polite"></p>
-            </div>
-        </div>
       </div>
       <div class="home-mini" id="homeMini" hidden>
         <button class="home-mini__open" id="homeMiniOpen" type="button">

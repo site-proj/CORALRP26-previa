@@ -22,7 +22,7 @@
   const mqMobile = matchMedia('(max-width: 767px)');
 
   /* ---------- Preferências ---------- */
-  const defaults = { last: null, pos: {}, volume: 0.9, muted: false, rate: 1, fontScale: 1, autoScroll: true, offsets: {}, voice: {}, shuffle: false, repeat: 'off', queueHidden: false, favs: {}, estudo: {}, ouvido: {}, wake: false };
+  const defaults = { last: null, pos: {}, volume: 0.9, muted: false, rate: 1, fontScale: 1, autoScroll: true, offsets: {}, voice: {}, shuffle: false, repeat: 'off', queueHidden: false, favs: {}, estudo: {}, ouvido: {}, pct: {}, wake: false };
   let prefs = defaults;
   try { prefs = Object.assign({}, defaults, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (e) { /* armazenamento indisponível */ }
   prefs.rate = ajustaRate(prefs.rate); // velocidade salva fora da faixa volta para o limite
@@ -997,10 +997,11 @@
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'home-song'; b.dataset.index = i; b.style.setProperty('--i', i);
-      b.innerHTML = '<span class="home-song__lead"><span class="home-song__num"></span></span>' +
-        // sem capa: no lugar, uma animação de áudio (barras); forte só na música que está tocando
-        '<span class="home-song__capa-box home-song__onda" aria-hidden="true"><span class="onda"><i></i><i></i><i></i><i></i><i></i></span></span>' +
+      // linha sem imagens: número (vira ícone de áudio na música atual), nome, material de estudo, progresso, duração
+      b.innerHTML = '<span class="home-song__lead"><span class="home-song__num"></span><svg class="ico home-song__eqi" aria-hidden="true"><use href="#i-bars"/></svg></span>' +
         '<span class="home-song__main"><span class="home-song__title"></span><span class="home-song__sub"></span></span>' +
+        '<span class="home-song__chipslot" aria-hidden="true"></span>' +
+        '<span class="home-song__prog" aria-hidden="true"><span class="home-song__pct"></span><i><b></b></i></span>' +
         '<span class="home-song__favslot" aria-hidden="true"></span>' +
         '<span class="home-song__dur"></span><span class="home-song__go" aria-hidden="true"><svg class="ico"><use href="#' + (t.audio ? 'i-play' : 'i-lyrics') + '"/></svg></span>';
       b.querySelector('.home-song__num').textContent = i + 1;
@@ -1026,8 +1027,24 @@
         if (prefs.favs[t.id]) delete prefs.favs[t.id]; else prefs.favs[t.id] = true;
         save(); pintarMarcas(); if (filtro === 'fav') filtrarHome();
       });
+      // material de estudo: Letra (abre a música sem tocar) e Vocais (abre e destaca a escolha do naipe)
+      const mat = document.createElement('span'); mat.className = 'song-mat';
+      const temNaipe = !!(t.naipes && (t.naipes.soprano || t.naipes.contralto || t.naipes.tenor));
+      mat.innerHTML = '<button type="button" class="mat-chip" data-acao="letra"><svg class="ico" aria-hidden="true"><use href="#i-lyrics"/></svg>Letra</button>' +
+        (temNaipe ? '<button type="button" class="mat-chip" data-acao="vocais"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>Vocais</button>' : '');
+      mat.querySelectorAll('.mat-chip').forEach((c) => {
+        c.setAttribute('aria-label', (c.dataset.acao === 'letra' ? 'Letra de ' : 'Vocais (soprano, contralto e tenor) de ') + t.titulo);
+        c.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const vocais = c.dataset.acao === 'vocais';
+          if (i !== st.index) loadTrack(i, { autoplay: vocais && !!t.audio, startAt: 0 });
+          else if (vocais && audio.paused && t.audio) togglePlay();
+          hideHome();
+          if (vocais) destacaNaipes();
+        });
+      });
       li.dataset.index = i;
-      li.appendChild(b); li.appendChild(fav); list.appendChild(li);
+      li.appendChild(b); li.appendChild(mat); li.appendChild(fav); list.appendChild(li);
     });
     filtrarHome();
     pintarMarcas();
@@ -1042,6 +1059,28 @@
     else if (!ESTUDO[prefs.estudo[id]]) delete prefs.estudo[id];
   });
   const estadoDe = (t) => (t && prefs.estudo[t.id]) || '';
+  if (!prefs.pct) prefs.pct = {};
+  function pintarPct(b, t) {
+    const el = b.querySelector('.home-song__prog'); if (!el) return;
+    if (!t.audio) { el.classList.add('sem'); b.querySelector('.home-song__pct').textContent = 'Só letra'; return; }
+    const p = Math.round(Math.min(1, (prefs.pct && prefs.pct[t.id]) || 0) * 100);
+    b.querySelector('.home-song__pct').textContent = p + '%';
+    el.querySelector('b').style.width = p + '%';
+  }
+  let pctSalvo = 0;
+  audio.addEventListener('timeupdate', () => {
+    const t = st.tracks[st.index]; if (!t || !t.audio || audio.paused) return;
+    const dur = t.duracao > 0 ? t.duracao : audio.duration; if (!(dur > 0)) return;
+    const f = Math.min(1, audio.currentTime / dur);
+    if (f > (prefs.pct[t.id] || 0) + 0.005) { prefs.pct[t.id] = f; if (Date.now() - pctSalvo > 5000) { pctSalvo = Date.now(); save(); } }
+  });
+  audio.addEventListener('ended', () => { const t = st.tracks[st.index]; if (t && t.audio) { prefs.pct[t.id] = 1; save(); } });
+  // botão Vocais: chama atenção para a escolha do naipe no player
+  function destacaNaipes() {
+    const v = $('voiceTabs'); if (!v) return;
+    v.classList.remove('destaca'); void v.offsetWidth; v.classList.add('destaca');
+    setTimeout(() => v.classList.remove('destaca'), 2600);
+  }
   const ST_ICO = { estudada: 'i-check-circle', estudo: 'i-book' };
   function iconeStatus(alvo, es) {
     if (!alvo) return;
@@ -1066,12 +1105,11 @@
       const tt = st.tracks[b.dataset.index], sub = b.querySelector('.home-song__sub');
       const fv = !!prefs.favs[tt.id], es = estadoDe(tt);
       const partes = [];
+      partes.push('<span class="sub-album">Renascer Praise XXVI</span>');
       if (!tt.audio) partes.push('<span class="st st--letra">Só letra</span>');
-      // etiquetas dos naipes que a música tem (S · C · T)
-      const nps = [['soprano', 'S'], ['contralto', 'C'], ['tenor', 'T']].filter(([k]) => tt.naipes && tt.naipes[k]);
-      if (nps.length) partes.push('<span class="nps" aria-hidden="true">' + nps.map(([, l]) => '<b>' + l + '</b>').join('') + '</span><span class="nps-lbl" aria-hidden="true">naipes</span>');
       if (es) partes.push('<span class="st st--' + es + '">' + ESTUDO[es] + '</span>');
       sub.innerHTML = partes.join(''); sub.hidden = !partes.length;
+      pintarPct(b, tt);
       const fb = b.parentNode.querySelector('.song-fav');
       if (fb) { fb.setAttribute('aria-pressed', String(fv)); fb.setAttribute('aria-label', (fv ? 'Remover dos favoritos: ' : 'Favoritar: ') + tt.titulo); }
       b.setAttribute('aria-label', b.dataset.rotulo + (fv ? ', favorita' : '') + (es ? ', ' + ESTUDO[es] : ''));
@@ -1418,7 +1456,7 @@
     home.classList.remove('is-hidden'); home.removeAttribute('aria-hidden'); tituloAba();
     document.body.classList.remove('em-player');
     if (location.search) history.replaceState(history.state, '', location.pathname);
-    updateContinue(); pintarMini(); filtrarHome();   // um status pode ter mudado no player
+    updateContinue(); pintarMini(); filtrarHome(); pintarMarcas();   // um status ou o progresso pode ter mudado no player
     // volta mostrando a lista (o logo já pequeno)
     // quem abriu uma música direto pelo link volta para a lista de Vozes
     if (!home.dataset.area) { home.dataset.area = 'vozes'; home.classList.add('area-vozes'); }
@@ -1510,7 +1548,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = { set textContent(t) { aviso(t); } }; aviso('');
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v32');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v33');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

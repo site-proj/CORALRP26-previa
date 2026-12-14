@@ -2181,3 +2181,58 @@ html.intro-on .home__marca > * { opacity: 0; }
 
 /* início: sem mini player (o "Continuar ouvindo" já faz esse papel) */
 .home:not(.area-vozes) .home-mini { display: none !important; }
+
+/* ===== Lista de músicas em colunas (modelo da referência, sem imagens) ===== */
+.home.area-vozes .home-song__onda, .home.area-vozes .home-song__capa-box { display: none; }
+.home.area-vozes .home-song__lead { display: grid !important; place-items: center; font: 500 15px var(--font); color: var(--study-muted); }
+.home-song__eqi { display: none; width: 20px; height: 20px; color: var(--study-accent); }
+.home.area-vozes .home-song[aria-current="true"] .home-song__num { display: none; }
+.home.area-vozes .home-song[aria-current="true"] .home-song__eqi { display: block; }
+.home.area-vozes .home-song__title { font: 600 17px/1.2 var(--font); }
+.sub-album { color: rgba(250, 247, 245, .5); }
+.home-song__prog { display: grid; gap: 7px; }
+.home-song__pct { font: 600 12px/1 var(--font); color: rgba(250, 247, 245, .72); font-variant-numeric: tabular-nums; }
+.home-song__prog i { display: block; height: 5px; border-radius: 9px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.home-song__prog b { display: block; height: 100%; width: 0; border-radius: 9px; background: linear-gradient(90deg, #E87842, #FFB65C); transition: width 400ms var(--ease-rep); }
+.home-song__prog.sem i { display: none; }
+.home-song__prog.sem .home-song__pct { font-weight: 400; color: var(--study-muted); }
+.song-mat { position: absolute; z-index: 1; display: flex; gap: 8px; }
+.mat-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .04);
+  color: #FAF7F5; font: 600 13px/1 var(--font); white-space: nowrap; cursor: pointer; transition: background 180ms ease, border-color 180ms ease; }
+.mat-chip .ico { width: 15px; height: 15px; color: #E87842; }
+@media (hover: hover) { .mat-chip:hover { background: rgba(232, 120, 66, .16); border-color: rgba(232, 120, 66, .6); } }
+.mat-chip:active { transform: scale(.96); }
+.lista-cab { display: none; }
+/* computador: colunas fixas (botões e favorito ficam sobre as colunas reservadas) */
+@media (min-width: 900px) {
+  .lista-cab { display: grid; grid-template-columns: 34px minmax(0, 1fr) 200px 170px 52px 40px 44px; gap: 0 18px; padding: 4px 14px 10px 8px; margin-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08); font: 600 13px var(--font); color: rgba(250, 247, 245, .55); }
+  .lista-cab span:first-child { text-align: center; }
+  .home.area-vozes .home-song { grid-template-columns: 34px minmax(0, 1fr) 200px 170px 52px 40px 44px; gap: 0 18px; min-height: 76px; padding: 10px 14px 10px 8px; }
+  .home.area-vozes .home-song__dur { width: auto; font-size: 14px; }
+  .home.area-vozes .home-song__go { width: 44px; height: 44px; order: 3; }
+  .home.area-vozes .home-song__dur { order: 1; }
+  .home.area-vozes .home-song__favslot { order: 2; }
+  .song-mat { top: 50%; transform: translateY(-50%); right: calc(14px + 44px + 18px + 40px + 18px + 52px + 18px + 170px + 18px); width: 200px; }
+  .home.area-vozes .song-fav { right: calc(14px + 44px + 18px); }
+}
+/* celular e tablet: cada música é um cartão (nome em cima, material no meio, progresso embaixo) */
+@media (max-width: 899px) {
+  .home.area-vozes .home-song { grid-template-columns: 22px minmax(0, 1fr) 40px 44px; grid-template-areas: "lead main fav go" "chips chips chips chips" "prog prog prog prog";
+    gap: 10px 12px; min-height: 0; padding: 12px; align-items: center; }
+  .home.area-vozes .home-song__lead { grid-area: lead; height: 52px; }
+  .home.area-vozes .home-song__main { grid-area: main; }
+  .home.area-vozes .home-song__favslot { grid-area: fav; }
+  .home.area-vozes .home-song__go { grid-area: go; width: 44px; height: 44px; }
+  .home.area-vozes .home-song__chipslot { grid-area: chips; height: 32px; }
+  .home.area-vozes .home-song__prog { grid-area: prog; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+  .home.area-vozes .home-song__prog .home-song__pct { order: 2; }
+  .home.area-vozes .home-song__dur { display: none; }
+  .home.area-vozes .home-song[aria-current="true"]::before { top: 18px; bottom: auto; height: 40px; }
+  .song-mat { left: calc(12px + 22px + 12px); top: calc(12px + 52px + 10px); }
+  .home.area-vozes .song-fav { top: calc(12px + 26px); right: calc(12px + 44px + 12px); }
+}
+/* Vocais: destaca a escolha do naipe ao abrir a música */
+#voiceTabs.destaca { animation: destacaNaipe 850ms ease-in-out 3; border-radius: 999px; }
+@keyframes destacaNaipe { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 120, 66, 0); } 50% { box-shadow: 0 0 0 4px rgba(232, 120, 66, .55); } }
+@media (prefers-reduced-motion: reduce) { #voiceTabs.destaca { animation: none; outline: 2px solid #E87842; outline-offset: 4px; } }

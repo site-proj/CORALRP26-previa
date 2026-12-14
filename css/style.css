@@ -2120,3 +2120,9 @@ html.intro-on .home__marca > * { opacity: 0; }
 .home.com-arte .home__actions .btn-area { width: 76%; max-width: 320px; }
 @media (min-width: 700px) { .home.com-arte .home__actions .btn-area { width: auto; max-width: none; padding: 0 28px; } }
 @media (min-width: 1024px) { .home.com-arte .home__actions .btn-area { min-height: 56px; padding: 0 32px; font-size: 17px; } }
+
+/* Áreas: início só com a abertura; o conteúdo de hoje abre em Vozes */
+.home:not(.area-vozes) .home__list { display: none; }
+.home:not(.area-vozes) .home__more { display: none; }
+.home.area-vozes .home__hero { display: none; }
+.home.area-vozes .home__up { opacity: 1; pointer-events: auto; }

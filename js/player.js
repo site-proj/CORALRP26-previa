@@ -1350,6 +1350,7 @@
     home.style.setProperty('--p', p.toFixed(3));
     if (homeGeo.arte) homeHero.style.setProperty('--px', (p * 12).toFixed(1) + 'px');
     if (homeGeo.arte) homeLogo.style.opacity = Math.min(1, Math.max(0, (p - 0.35) / 0.4)).toFixed(2);
+    if (home.classList.contains('area-vozes')) { homeLogo.style.opacity = '1'; home.style.setProperty('--p', '1'); home.classList.add('is-listed', 'is-up', 'luz-off'); return; }
     if (p > 0.25) home.classList.add('is-listed');
     home.classList.toggle('is-up', p > 0.6);
     home.classList.toggle('luz-off', p > 0.95);
@@ -1378,16 +1379,19 @@
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('visto'); io.unobserve(en.target); } }), { threshold: 0.4 });
     ['progCard', 'progCardQ'].forEach((id) => io.observe($(id)));
   } else ['progCard', 'progCardQ'].forEach((id) => $(id).classList.add('visto'));
-  $('homeHint').addEventListener('click', () => {
-    const alvo = home.scrollTop + $('repertorio').getBoundingClientRect().top - home.getBoundingClientRect().top - homeBar.offsetHeight - 12;
-    home.scrollTo({ top: Math.max(0, Math.round(alvo)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    home.classList.add('is-listed');
-  });
-  $('homeVideos').addEventListener('click', () => {
-    const el = $('ensaios');
-    home.scrollTo({ top: home.scrollTop + el.getBoundingClientRect().top - home.getBoundingClientRect().top - homeBar.offsetHeight - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  });
-  $('homeUp').addEventListener('click', () => home.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  /* Áreas: a página inicial mostra só a abertura; o conteúdo de hoje (músicas, progresso, ensaios) fica na área Vozes.
+     A Banda terá a sua área quando for lançada. O botão Voltar do celular fecha a área. */
+  function abrirVozes() {
+    home.dataset.area = 'vozes'; animarEntrada('entra-home');
+    home.classList.add('area-vozes'); home.scrollTop = 0; onHomeScroll(); bannerScroll();
+    if (!history.state || history.state.view !== 'vozes') history.pushState({ view: 'vozes' }, '', location.href);
+  }
+  function fecharVozes() {
+    home.dataset.area = 'inicio'; animarEntrada('entra-home');
+    home.classList.remove('area-vozes', 'is-up', 'luz-off'); home.scrollTop = 0; layoutHome();
+  }
+  $('homeHint').addEventListener('click', () => abrirVozes());
+  $('homeUp').addEventListener('click', () => { if (history.state && history.state.view === 'vozes') history.back(); else fecharVozes(); });
   let entraTimer = 0;
   function animarEntrada(cls) {
     document.body.classList.remove('entra-player', 'entra-home'); void document.body.offsetWidth;
@@ -1415,7 +1419,9 @@
     if (ignorarPop) { ignorarPop = false; return; }
     if (!$('progPage').hidden) { fecharProg('historico'); return; }
     if (home.classList.contains('is-hidden')) showHome();
-    else if (history.state && history.state.view === 'letra') hideHome(); // botão Avançar do navegador reabre a letra
+    else if (history.state && history.state.view === 'letra') hideHome();
+    else if (history.state && history.state.view === 'vozes') { if (!home.classList.contains('area-vozes')) abrirVozes(); }
+    else if (home.classList.contains('area-vozes')) fecharVozes(); // botão Avançar do navegador reabre a letra
   });
   function goHome() { if (history.state && history.state.view === 'letra') history.back(); else showHome(); }
   function showHome() {
@@ -1426,6 +1432,9 @@
     if (location.search) history.replaceState(history.state, '', location.pathname);
     updateContinue(); pintarMini(); filtrarHome();   // um status pode ter mudado no player
     // volta mostrando a lista (o logo já pequeno)
+    // quem abriu uma música direto pelo link volta para a lista de Vozes
+    if (!home.dataset.area) { home.dataset.area = 'vozes'; home.classList.add('area-vozes'); }
+    if (home.classList.contains('area-vozes')) { requestAnimationFrame(() => { layoutHome(); home.scrollTop = homeScrollSalvo; onHomeScroll(); bannerScroll(); }); return; }
     requestAnimationFrame(() => { layoutHome(); if (homeScrollSalvo > homeGeo.range) home.scrollTop = homeScrollSalvo; else if (home.scrollTop < homeGeo.range) home.scrollTop = $('homeListWrap').offsetTop - homeBar.offsetHeight + 4; onHomeScroll(); });
   }
   /* card "Continue de onde parou": só com histórico real (já tocou algo); dados vêm do que está salvo neste aparelho */
@@ -1524,7 +1533,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = $('offlineMsg'); msg.textContent = '';
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v27');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v28');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

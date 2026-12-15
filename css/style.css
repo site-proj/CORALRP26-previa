@@ -1134,6 +1134,10 @@ button.trow:hover { background: rgba(255, 255, 255, .03); }
 .ab-step:disabled { opacity: .3; }
 .ab-card__now { min-height: 36px; background: none; border: 0; color: var(--gold); font: inherit; font-size: .85rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .ab__len { text-align: center; margin: 16px 0 0; color: var(--w-80); font-size: .98rem; }
+.ab__now { display: flex; justify-content: center; align-items: baseline; gap: 10px; margin: 14px 0 0; font-variant-numeric: tabular-nums; }
+.ab__now-lbl { color: var(--w-72); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.ab__now-clock { color: var(--w-72); font-size: 1.05rem; }
+.ab__now-clock strong { color: var(--w-100); font-size: 1.6rem; font-weight: 700; }
 .ab__ctl { display: flex; justify-content: center; align-items: center; gap: clamp(28px, 10vw, 48px); margin-top: 14px; }
 .ab__skip { width: 52px; height: 52px; color: var(--w-100); }
 .ab__skip .ico { width: 34px; height: 34px; }

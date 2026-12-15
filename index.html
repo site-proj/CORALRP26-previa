@@ -434,7 +434,7 @@
           <button class="wave__h" id="hA" type="button" aria-label="Início do trecho (A). Use as setas para ajustar." hidden><span>A</span></button>
           <button class="wave__h" id="hB" type="button" aria-label="Fim do trecho (B). Use as setas para ajustar." hidden><span>B</span></button>
         </div>
-        <div class="wave__times"><span id="waveIni">0:00</span><button class="wave__zoom" id="waveZoom" type="button" hidden>Ver música inteira</button><span id="waveFim">0:00</span><span id="abDur" hidden></span></div>
+        <div class="wave__times"><span id="waveIni">0:00</span><button class="wave__zoom" id="waveZoom" type="button" hidden>Ver música inteira</button><span id="waveFim">0:00</span></div>
         <div class="ab-cards">
           <div class="ab-card">
             <label class="ab-card__lbl" for="abIni">Início · A</label>
@@ -450,6 +450,7 @@
           </div>
         </div>
         <p class="ab__len" id="abLen" aria-live="polite"></p>
+        <p class="ab__now"><span class="ab__now-lbl">Tocando agora</span><span class="ab__now-clock"><strong id="abNow">0:00</strong> / <span id="abDur">0:00</span></span></p>
         <div class="ab__ctl">
           <button class="icon-btn ab__skip" id="abBack10" type="button" aria-label="Voltar 10 segundos"><svg class="ico"><use href="#i-back10"/></svg></button>
           <button class="ab__play" id="abPlay" type="button" aria-label="Reproduzir"><svg class="ico"><use href="#i-play"/></svg></button>
@@ -458,7 +459,6 @@
         <button class="ab__go" id="abGo" type="button" aria-pressed="false" disabled><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span id="abGoTxt">Ativar repetição</span></button>
         <button class="text-link ab__clear" id="btnClearAB" type="button">Limpar marcações</button>
         <p class="tool__hint ab-msg" id="abMsg" aria-live="polite"></p>
-        <span id="abNow" hidden></span>
       </div>
 
       <div class="tool" id="voiceTool" hidden>

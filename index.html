@@ -3,15 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
   <style>/* sem clarão branco */html,body{background:#100B09;color:#FAF7F5}</style>
-  <script>/* abertura: vídeo (1ª vez na sessão) ou animação leve; nunca em link de música, rota interna, movimento reduzido ou economia de dados */
-  (function(){var r=document.documentElement,q=location.search,ss=null;try{ss=sessionStorage}catch(e){}
-  var direto=/[?&]musica=/.test(q)||!!location.hash,forca=/[?&]intro=1(&|$)/.test(q);
-  var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches,c=navigator.connection||{},leve=c.saveData||/(^|-)2g$/.test(c.effectiveType||"");
-  if(!direto&&!calmo&&!leve){r.classList.add("intro-on");   /* a abertura aparece a cada carregamento da página */
-    /* o vídeo começa a baixar já aqui, em paralelo com CSS e fontes (um arquivo só: vertical ou 16:9) */
-    try{var ret=innerHeight>innerWidth,v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";
-    v.src="assets/video/intro-"+(ret?"mobile":"desktop")+".mp4";window.__rp26intro={v:v,ret:ret,ini:performance.now()}}catch(e){}return}
-  try{if(ss&&!ss.getItem("rp26:abertura")&&!direto)r.classList.add("abertura-anim")}catch(e){}})();</script>
+  <script src="js/abertura-inicio.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100B09">
@@ -145,36 +137,7 @@
           <span class="home__more" aria-hidden="true"><svg class="ico"><use href="#i-chevron-down"/></svg></span>
         </div>
       </div>
-      <script>/* posiciona a abertura da página ANTES da primeira pintura (a mesma função é usada depois pelo player.js):
-         sem isso a marca e a foto apareciam num lugar e pulavam para outro quando o JS terminava de carregar.
-         Fica LOGO DEPOIS da foto/marca: o navegador pinta a página antes de terminar de ler o HTML; no fim da seção
-         (depois do repertório) ele rodava tarde demais e a marca pulava ~150 px */
-      (function () {
-        window.rp26PosicionaArte = function (home, bar, hero, intro) {
-          var H = home.clientHeight, W = home.clientWidth, barH = bar.offsetHeight, introH = intro.offsetHeight;
-          var peek = H > 640 ? Math.round(Math.min(72, H * 0.07)) : 0, util = H - peek;
-          var artH = Math.round(Math.min(util * 0.96, W * 1.3, 1100));      // celular: corta as laterais e mantém o título inteiro
-          var fotoH = 884 * Math.max(W / 1672, artH / 884);                 // foto sem textos 1672×884
-          var introTop = Math.round(Math.max(fotoH * 0.44, artH * 0.40));   // nunca sobe para cima do rosto
-          var heroH = Math.max(introTop + introH + 28, artH) - barH;
-          hero.style.height = Math.round(heroH) + "px";
-          hero.style.setProperty("--arte-h", artH + "px");
-          hero.style.setProperty("--bar-h", barH + "px");
-          intro.style.top = (introTop - barH) + "px";
-          return heroH;
-        };
-        try {
-          var home = document.getElementById("home"), app = document.getElementById("app");
-          // tela inicial: o player só aparece depois de escolher uma música (o player.js faz o mesmo ao iniciar);
-          // marcando já aqui, a área inicial nasce com a altura certa em vez de encolher 120 px depois
-          if (app && !/[?&]musica=/.test(location.search) && !location.hash) {
-            app.classList.add("no-choice"); document.documentElement.style.setProperty("--player-h", "0px");
-          }
-          if (home && home.classList.contains("com-arte")) window.rp26PosicionaArte(home, document.getElementById("homeBar"), document.getElementById("homeHero"), document.getElementById("homeIntro"));
-        } catch (e) {}
-        if (home) home.classList.add("pos-ok");   // só agora a foto e a marca aparecem (já no lugar)
-      })();
-      </script>
+      <script src="js/abertura-posicao.js"></script>
       <div class="home__list" id="homeListWrap">
         <div class="vz-head"><span class="vz-head__selo"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>Área</span><h2 class="vz-head__tit">Vozes</h2><p class="vz-head__sub">Soprano, contralto e tenor · 13 músicas para estudar</p></div>
         <div class="rep-topo" id="repTopo">

@@ -182,7 +182,12 @@
         <div class="lista-cab" aria-hidden="true"><span>#</span><span>Música</span><span>Meu progresso</span><span>Duração</span></div>
         <ol class="home__songs" id="homeList"></ol>
         <p class="home__empty" id="homeEmpty" hidden><span id="homeEmptyTxt">Nenhuma música encontrada.</span> <button class="text-link" id="homeEmptyClear" type="button">Limpar busca</button></p>
-        <footer class="home__foot"><div class="louvor-sig louvor-sig--foot"><img src="assets/images/logo-louvor.webp" alt="Louvor Nacional e Internacional" width="480" height="122" loading="lazy"><span>Nacional e Internacional</span></div></footer>
+        <footer class="home__foot"><div class="louvor-sig louvor-sig--foot"><img src="assets/images/logo-louvor.webp" alt="Louvor Nacional e Internacional" width="480" height="122" loading="lazy"><span>Nacional e Internacional</span></div>
+          <div class="legal-foot">
+            <p class="legal-foot__copy">© 2026 Renascer Praise. Todos os direitos reservados.</p>
+            <nav class="legal-foot__links" aria-label="Informações legais"><button class="legal-foot__link" type="button" data-legal="termos" aria-haspopup="dialog" aria-controls="legalSheet">Termos de Uso</button><span aria-hidden="true">•</span><button class="legal-foot__link" type="button" data-legal="privacidade" aria-haspopup="dialog" aria-controls="legalSheet">Privacidade</button><span aria-hidden="true">•</span><button class="legal-foot__link" type="button" data-legal="direitos" aria-haspopup="dialog" aria-controls="legalSheet">Direitos Autorais</button></nav>
+          </div>
+        </footer>
       </div>
     </section>
 
@@ -377,6 +382,39 @@
       <button class="btn-primary sheet__save" id="btnStatusSave" type="button">Salvar</button>
       <p class="tool__hint sheet__note">Seu progresso fica salvo neste aparelho.</p>
     </section>
+    <!-- Informações legais (minutas): abre pelo rodapé da área Vozes -->
+    <div class="sheet-backdrop legal-backdrop" id="legalBackdrop" hidden></div>
+    <section class="sheet legal" id="legalSheet" role="dialog" aria-modal="true" aria-labelledby="legalTitle" hidden>
+      <div class="tools__grip" aria-hidden="true"></div>
+      <div class="sheet__head legal__head">
+        <h2 id="legalTitle" tabindex="-1">Termos de Uso</h2>
+        <button class="icon-btn" id="btnLegalClose" type="button" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="legal__body" tabindex="0" aria-label="Texto">
+        <article data-doc="termos" data-titulo="Termos de Uso">
+          <p>Esta plataforma destina-se ao estudo musical, à preparação vocal e instrumental e à organização dos integrantes do ministério de louvor.</p>
+          <p>Os materiais disponibilizados destinam-se a estudos e ensaios. Sua reprodução, comercialização ou distribuição para outras finalidades depende da autorização dos respectivos titulares.</p>
+          <p>O uso da plataforma não exige cadastro, login ou aceite prévio.</p>
+        </article>
+        <article data-doc="privacidade" data-titulo="Privacidade" hidden>
+          <p>A plataforma não exige cadastro ou login e não pede nome, e-mail ou outros dados pessoais.</p>
+          <h3>O que fica guardado no seu aparelho</h3>
+          <p>O progresso de estudo (quanto de cada música foi ouvido e o status “Em estudo” ou “Estudada”), as músicas favoritas e as preferências (velocidade, tamanho da letra, volume, voz escolhida e ponto onde a música parou) ficam salvos apenas no navegador deste aparelho. Esses dados não são enviados para nós e não acompanham você em outro aparelho.</p>
+          <p>Ao usar “Baixar músicas”, os áudios e arquivos do app são guardados no próprio navegador para funcionar sem internet.</p>
+          <h3>Cookies e análise de uso</h3>
+          <p>A plataforma não usa cookies, ferramentas de análise de acesso nem publicidade.</p>
+          <h3>Serviços de terceiros</h3>
+          <p>Para funcionar, a página é carregada de um serviço de hospedagem e usa uma fonte tipográfica do Google Fonts. Como em qualquer site, esses serviços recebem dados técnicos da conexão, como o endereço IP e o tipo de navegador, conforme as políticas de privacidade deles.</p>
+          <p>Ao compartilhar uma música, o link é enviado pelo recurso de compartilhamento do seu próprio aparelho, para o aplicativo que você escolher.</p>
+          <h3>Como apagar</h3>
+          <p>Para apagar o progresso, os favoritos, as preferências e as músicas baixadas, limpe os dados deste site nas configurações do navegador ou desinstale o app.</p>
+        </article>
+        <article data-doc="direitos" data-titulo="Direitos Autorais" hidden>
+          <p>As músicas, letras, gravações, imagens e marcas disponibilizadas nesta plataforma pertencem aos seus respectivos titulares.</p>
+          <p>Os conteúdos são destinados ao estudo e à preparação musical, respeitando os limites das autorizações concedidas. Qualquer utilização para outras finalidades deverá respeitar os direitos dos respectivos titulares.</p>
+        </article>
+      </div>
+    </section>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <!-- Ferramentas de ensaio: lista; cada item abre a sua tela -->
@@ -476,5 +514,6 @@
 
   <script src="js/lyrics.js"></script>
   <script src="js/player.js"></script>
+  <script src="js/legal.js"></script>
 </body>
 </html>

@@ -958,7 +958,7 @@
         title: track.titulo,
         artist: 'Renascer Praise 26',
         album: 'Remember — Ensaio',
-        artwork: [track.capa ? { src: new URL(track.capa, location.href).href, sizes: '240x240', type: 'image/webp' } : { src: new URL('assets/images/logo-renascer-praise26.webp', location.href).href, sizes: '1743x636', type: 'image/webp' }],
+        artwork: [track.capa ? { src: new URL(track.capa, location.href).href, sizes: '240x240', type: 'image/webp' } : { src: new URL('assets/images/icone-512.png?v=3', location.href).href, sizes: '512x512', type: 'image/png' }],
       });
     } catch (e) { /* sem suporte a MediaMetadata */ }
   }
@@ -1529,7 +1529,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = { set textContent(t) { aviso(t); } }; aviso('');
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v39');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v40');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {

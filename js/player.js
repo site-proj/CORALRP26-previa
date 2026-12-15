@@ -343,9 +343,19 @@
   });
   audio.addEventListener('error', () => {
     if (!audio.getAttribute('src')) return;
+    const t = st.tracks[st.index], vz = st.voice;
+    // naipe que não carregou (ex.: sem internet; o download offline guarda só 'Todas as vozes'): cai para Todas as vozes
+    // sem apagar a escolha da pessoa (prefs.voice fica como está para quando a internet voltar)
+    if (t && vz !== 'todos' && t.audio && srcFor(t, vz) !== t.audio) {
+      const pos = audio.currentTime || 0;
+      st.voice = 'todos'; st.audioError = false; setPlayable(true);
+      st.pendingSeek = pos; audio.src = t.audio; audio.load();
+      renderVoices(); updateSub(); updateStatus();
+      showNotice((navigator.onLine === false ? 'Sem internet: a voz ' : 'Não deu para carregar a voz ') + VOICE_LABEL[vz] + (navigator.onLine === false ? ' não foi baixada' : '') + '. Tocando todas as vozes.');
+      return;
+    }
     st.audioError = true;
     stopLoop(); app.classList.remove('is-playing');
-    const t = st.tracks[st.index];
     showNotice('Não foi possível carregar o áudio desta faixa (' + (t ? srcFor(t, st.voice) : '') + '). Verifique se o arquivo existe.');
     setPlayable(false);
     updateStatus();
@@ -1519,7 +1529,7 @@
     offline.baixando = true; offline.erro = false; offline.i = 0; pintarOffline();
     const msg = { set textContent(t) { aviso(t); } }; aviso('');
     try {
-      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v38');
+      const c = await caches.open(CACHE_AUDIO), appC = await caches.open('praise26previa-app-v39');
       for (const t of st.tracks) for (const l of [t.letra, t.texto]) { if (l) { try { const r = await fetch(l); if (r.ok) await appC.put(new URL(l, location.href).href, r); } catch (e) { /* */ } } }
       const lista = comAudio();
       for (const t of lista) {
